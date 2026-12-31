@@ -1,5 +1,6 @@
 // Everything that is read or pressed is HTML above the drawing, so it stays sharp and reachable by keyboard.
 import { sign } from './cast.js';
+import { scrap, signature } from './paper.js';
 const $ = s => document.querySelector(s);
 const caption = $('#caption'), who = $('#who'), line = $('#line'), choices = $('#choices'), strip = $('#strip'), act = $('#act'), hide = $('#hide'), whispers = $('#whispers'), panel = $('#panel'), next = $('#next'), before = $('#before'), tail = $('#tail'), stage = $('#stage');
 let T = null, waiting = null, timer = 0;
@@ -17,8 +18,8 @@ function hush() { caption.hidden = tail.hidden = true; talking = null; }
 function stand(still = false) {
   if (!talking) return; const W = stage.clientWidth, H = stage.clientHeight, right = (next.hidden ? W * .97 : next.offsetLeft - W * .015), mine = talking === 'matei', w = caption.offsetWidth, at = speaker() && spot(...speaker()), [x, y] = at ? at.map(v => v * W / 1920) : [mine ? W : 0, 0];
   const lean = at && typeof places[talking][2] === 'number' ? places[talking][2] * W / 1920 : 0, from = W * (mine ? .36 : .03), to = mine || lean ? right : Math.min(right, W * .66), left = still ? caption.offsetLeft : Math.max(W * .03, Math.min(Math.max(from, x + lean - w / 2), to - w)); if (!still) caption.style.left = left + 'px'; aim = x + y;
-  const top = caption.offsetTop, low = top + caption.offsetHeight, up = y < top - H * .03, edge = up ? top + 2 : low - 2; tail.hidden = !at || !up && y < low + H * .03; if (tail.hidden) return;
-  const b = W * .013, base = Math.max(left + b * 1.6, Math.min(left + w - b * 1.6, x + lean)), far = Math.hypot(x - base, y - edge), k = Math.min(.7, H * .13 / far); tail.style.clipPath = `polygon(${base - b}px ${edge}px, ${base + b}px ${edge}px, ${base + (x - base) * k}px ${edge + (y - edge) * k}px)`;
+  const top = caption.offsetTop, low = top + caption.offsetHeight, up = y < top - H * .03, edge = up ? top : low, b = W * .013, base = Math.max(left + b * 2.6, Math.min(left + w - b * 2.2, x + lean)), far = Math.hypot(x - base, y - edge) || 1, k = Math.min(.7, H * .13 / far);
+  tail.hidden = false; scrap(tail, [left, top, w, low - top], at && (up || y > low + H * .03) ? [base + (x - base) * k, edge + (y - edge) * k] : null, base, H / 768, line.textContent.length, before.hidden ? 0 : top + before.offsetTop + before.offsetHeight);
 }
 addEventListener('resize', () => stand());
 /** The picture moves slowly; the point of the box moves with it. */
@@ -27,7 +28,7 @@ function show(name, text, kind) {
   const id = kind === 'speech' && known(name); talking = id || null; tail.hidden = true; caption.style.left = ''; before.hidden = true; who.textContent = name || '';
   if (id) {
     kind = 'speech voice'; if (heard && heard.id !== id) { before.textContent = `${called(heard.id)}: ${heard.text}`; before.hidden = false; } heard = { id, text };
-    const note = [met.has(id) ? '' : T.cast[id].role, places[id]?.find(v => typeof v === 'string')].filter(Boolean).join(', '), mark = sign(id); met.add(id); who.textContent = ''; if (mark) who.append(mark); who.append(el('b', called(id))); if (note) who.append(el('i', note));
+    const note = [met.has(id) ? '' : T.cast[id].role, places[id]?.find(v => typeof v === 'string')].filter(Boolean).join(', '), mark = sign(id); met.add(id); who.textContent = ''; if (mark) who.append(mark); const own = signature(id, T.cast[id].name, parseFloat(getComputedStyle(caption).fontSize)); if (own) { who.append(own, el('span', T.cast[id].name, 'unseen')); if (id === 'matei') who.append(el('span', `(${T.you})`)); } else who.append(el('b', called(id), 'typed')); if (note) who.append(el('i', note));
   } else heard = null;
   line.textContent = text; caption.className = kind; caption.hidden = false; caption.style.animation = 'none'; void caption.offsetWidth; caption.style.animation = ''; }
 /** A line that waits for the reader. */
