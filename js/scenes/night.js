@@ -49,10 +49,16 @@ function car(scene, t) {
     carImg = carImg || await layer('car', 345); ui.flash(t.car, 'alarm', 4200); note('car'); const roar = audio.play('passing_car', { level: .95, pan: -.7, from: .6 }), rise = audio.play('riser', { level: .5 }); audio.music(.85, 1.4); scene.tension = .8;
     scene.lights.push(scene.dawnLight = { x: 40, y: 800, r: 700, a: 0, still: true });
     for (let i = 0; i < 40; i++) { scene.dawnLight.a = i / 40 * .8; await game.wait(.105); }
-    state = Object.assign(state, { on: 1, x: scene.cam - 900, front: scene.cam - 60, v: 1350 }); scene.dawnLight.a = 0; let judged = false, caught = false;
+    state = Object.assign(state, { on: 1, x: scene.cam - 900, front: scene.cam - 60, v: 1350, reach: 1150 }); scene.dawnLight.a = 0; let judged = false, caught = false;
     while (state.x < scene.cam + W + 1300) {
-      await game.wait(0); const dt = scene.dt; state.x += state.v * dt; state.front = state.x + 1150; const me = scene.x * 180 + 2400;
-      if (!judged && state.front > me) { judged = true; caught = scene.mode !== 'hide'; if (caught) { audio.hush(.06); audio.loop('pulse', .9, .1, 1.35); audio.play('hit', { level: .8 }); } }
+      await game.wait(0); const dt = scene.dt; state.x += state.v * dt; state.reach += ((judged && !caught && !state.over ? 560 : 1150) - state.reach) * Math.min(1, dt * 7); state.front = state.x + state.reach; const me = scene.x * 180 + 2400;
+      const found = () => { caught = true; audio.hush(.06); audio.loop('pulse', .9, .1, 1.35); audio.play('hit', { level: .8 }); };
+      if (!judged && state.front > me) { judged = true; if (scene.mode !== 'hide') found(); }
+      if (judged && !caught && !state.over) {          // it stops for the hidden one too, and waits; whoever comes out too early is seen
+        state.v = Math.max(0, state.v - 2700 * dt); if (scene.mode !== 'hide') { found(); continue; } if (state.v >= 30) continue;
+        state.v = 0; state.stop = true; audio.loop('car', .55, .2); audio.loop('pulse', .85, .3, 1.2); watched('car'); ui.flash(game.text.fence.hold, 'alarm', 3400); let left = 3.8; while (left > 0 && scene.mode === 'hide') { await game.wait(0); left -= scene.dt; }
+        if (scene.mode !== 'hide') { found(); continue; } state.over = true; state.stop = false; audio.loop('car', 0, 2.4); continue;
+      }
       if (caught && !state.over) { state.v = Math.max(0, state.v - 900 * dt); if (state.v < 30) { state.over = true; state.stop = true; state.v = 0; scene.locked = true; ui.button('hide', null); ui.typing(null); seen(scene, 'car'); audio.loop('car', .55, .2); await ui.tell(t.seen.slice(0, 1)); await game.wait(1.1); watched('car'); await game.wait(1.7); state.stop = false; audio.loop('car', 0, 2.4); await ui.tell(t.seen.slice(1)); state.v = 700; scene.locked = false; if (scene.writing && scene.wall.next) ui.typing(scene.wall.text, scene.wall.asked); audio.loop('night', .5, 2); audio.loop('rain', .26, 2); } }
       else if (state.over || !caught) state.v = Math.min(1350, state.v + 500 * dt);
     }

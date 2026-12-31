@@ -132,6 +132,7 @@
     },
     "need": "Listen at the windows first. You want to write what people only whisper.",
     "car": "A car is coming. Finish the word or hide?",
+    "hold": "It has stopped right by you. Don't move.",
     "safe": "The headlights swept over the wall. Over the letters.",
     "seen": [
       "The car slowed down. It stopped.",
