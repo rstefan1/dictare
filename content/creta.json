@@ -1,0 +1,157 @@
+{
+  "title": "Dictare",
+  "start": {
+    "place": "România, 1985",
+    "note": "Povestea lui Matei este inventată. Lipsurile, frica și supravegherea au fost adevărate.",
+    "sound": "Pune-ți căștile, dacă ai.",
+    "begin": "Începe",
+    "resume": "Continuă",
+    "again": "Ia-o de la capăt",
+    "settings": "Setări",
+    "credits": "Sunete și surse"
+  },
+  "question": {
+    "before": "Înainte să începi, răspunde sincer.",
+    "ask": "Ai fi vrut să trăiești atunci?",
+    "answers": { "yes": "Da", "no": "Nu", "unsure": "Nu știu" },
+    "private": "Răspunsul rămâne doar pe calculatorul acesta.",
+    "after": "Aceeași întrebare, încă o dată.",
+    "first": "La început:",
+    "now": "Acum:"
+  },
+  "home": {
+    "intro": ["Octombrie 1985. Matei are 15 ani.", "S-a luat iar curentul. Tema se face la lumânare."],
+    "hand": "Așa scrie Matei. Alege-i scrisul.",
+    "sample": "Matei, clasa a noua. Caiet de lucrări.",
+    "slant": "Cum stau literele",
+    "letter": "Litera",
+    "done": "Acesta e scrisul meu",
+    "warning": "Scrisul rămâne același până la sfârșit.",
+    "task": "Tema: copiază articolul 28 din Constituție.",
+    "hint": "Scrie de la tastatură. Diacriticele se pun singure. Fără tastatură: ține apăsat pe foaie.",
+    "lines": [
+      { "own": false, "text": "Cetățenilor Republicii Socialiste România li se garantează" },
+      { "own": true, "text": "libertatea cuvîntului, a presei," },
+      { "own": false, "text": "a întrunirilor, a mitingurilor și a demonstrațiilor." }
+    ],
+    "spelling": "În 1985 se scria cu î și în mijlocul cuvintelor: cuvîntului, pîine.",
+    "talk": [
+      ["Matei", "Mamă, aici scrie că avem voie să spunem ce gândim."],
+      ["Mama", "Vorbește mai încet. Se aude prin perete."],
+      ["Matei", "Dar scrie în Constituție."],
+      ["Mama", "Am stat patru ore la coadă. Pâinea s-a terminat chiar în fața mea. Asta unde scrie?"]
+    ],
+    "thought": "Dacă toți tac, nu se schimbă nimic.",
+    "choices": { "why": "De ce ți-e frică?", "fine": "Bine, mamă." },
+    "answers": {
+      "why": [["Mama", "Mi-e frică pentru tine."], ["Mama", "Ce vorbim în casă rămâne în casă. Stinge lumânarea."]],
+      "fine": [["Mama", "Ce vorbim în casă rămâne în casă. Stinge lumânarea."]]
+    },
+    "blow": "Stinge lumânarea",
+    "after": ["Matei nu s-a culcat.", "În ghiozdan avea o bucată de cretă de la școală.", "Ce nu ai voie să spui, poți să scrii."]
+  },
+  "street": {
+    "walk": "Mergi cu săgețile ← → sau ține apăsat în partea spre care vrei să mergi.",
+    "listen": "Ascultă",
+    "write": "Scrie pe zid",
+    "hide": "Ține apăsat: ascunde-te",
+    "leave": "Mergi mai departe, spre dreapta.",
+    "pocket": "Creta e încă în buzunar.",
+    "pick": "Ce scrii?",
+    "typing": "Scrie cuvintele. Dacă greșești, creta scârțâie."
+  },
+  "fence": {
+    "intro": "Gardul șantierului, ora 23. Prin ferestre se aude tot.",
+    "windows": {
+      "bread": { "lines": ["— N-a mai venit pâine?", "— Ba da. N-a ajuns pentru toți."], "word": "pîine" },
+      "heat": { "lines": ["— Mi-e frig, mamă.", "— Culcă-te cu paltonul pe tine."], "word": "căldură" },
+      "light": { "lines": ["— Cât mai ține lumânarea?", "— Până termină copilul tema."], "word": "lumină" }
+    },
+    "slogans": { "bread": "Vrem pîine!", "heat": "Vrem căldură!", "light": "Vrem lumină!" },
+    "need": "Ascultă întâi la ferestre. Vrei să scrii ce spun oamenii doar în șoaptă.",
+    "car": "Vine o mașină. Termini cuvântul sau te ascunzi?",
+    "safe": "Farurile au trecut peste zid. Peste litere.",
+    "seen": ["Mașina a încetinit. S-a oprit.", "Nu a coborât nimeni. Apoi a plecat, încet."],
+    "done": "Mâine o să citească toată strada."
+  },
+  "school": {
+    "intro": "Zidul școlii. În curtea din stânga e un câine.",
+    "dog": "Câinele mârâie. Stai pe loc până tace.",
+    "bark": "S-a aprins o fereastră. Cineva se uită de după perdea.",
+    "windows": {
+      "fear": { "lines": ["— La grădiniță să nu spui ce vorbim noi acasă.", "— De ce?", "— Ca să nu-l ia pe tata."], "word": "frică" },
+      "lies": { "lines": ["— La radio au zis că avem de toate.", "— Oprește-l. Copilul a mâncat doar cartofi."], "word": "minciuni" }
+    },
+    "slogans": { "fear": "Nu mai vrem frică!", "lies": "Nu mai vrem minciuni!" },
+    "need": "Ascultă întâi la ferestre.",
+    "guard": "Cineva deschide poarta. Ascunde-te după coloană.",
+    "still": "Nu da drumul. Nu respira.",
+    "ask": "— E cineva acolo?",
+    "safe": "Paznicul s-a întors. N-a văzut literele. Încă.",
+    "seen": ["— Stai!", "Ai fugit până nu i-ai mai auzit pașii."],
+    "done": "Pe aici trec dimineață toți elevii."
+  },
+  "square": {
+    "intro": "Piața. Un singur felinar aprins și un om sub el.",
+    "man": "Nu poți scrie cât timp e el aici. Ascunde-te și așteaptă.",
+    "passed": "Omul nu s-a uitat la tine. S-a uitat la ceas.",
+    "gone": "A plecat. Piața e goală.",
+    "slogans": { "freedom": "Vrem libertate!", "truth": "Vrem adevăr!" },
+    "window": "Continuă să scrii.",
+    "phone": ["Undeva, sus, a sunat un telefon.", "A sunat o singură dată. Apoi s-a stins o lumină."],
+    "done": "Du-te acasă. Nu alerga."
+  },
+  "dawn": {
+    "intro": "Dimineața, înainte de școală.",
+    "talk": [["Mama", "Ai cretă pe mânecă."]],
+    "act": "Mama îți șterge mâneca cu o cârpă udă. Nu întreabă nimic.",
+    "choices": { "tell": "Mamă, eu am scris.", "quiet": "Nu mai am." },
+    "answers": { "tell": [["Mama", "N-am auzit. Să nu mai spui asta niciodată. Nici mie."]], "quiet": [["Mama", "Să nu mai ai."]] }
+  },
+  "morning": {
+    "intro": "Aceeași stradă, ora 7 și jumătate. Nu vorbește nimeni.",
+    "radu": [["Radu", "Mergi normal. Nu te uita la zid."]],
+    "wall": "L-au vopsit până la ziuă. Vopseaua e încă udă.",
+    "looked": "La poartă, un om se uită la cine se uită.",
+    "walked": "La poartă, un om se uită la fiecare elev care trece.",
+    "thought": "Eu am scris. Eu.",
+    "choices": { "tell": "Radu, eu am scris.", "ask": "Cine crezi că a scris?", "go": "Hai, întârziem." },
+    "answers": {
+      "tell": [["Radu", "N-am auzit nimic. Și nici tu n-ai spus nimic."]],
+      "ask": [["Radu", "Nu vreau să știu. Dacă știu, mă pot întreba."]],
+      "go": [["Radu", "Ai cretă sub unghii."]]
+    },
+    "sleeve": "Radu îți trage mâneca peste mână."
+  },
+  "class": {
+    "intro": ["Prima oră. Ușa s-a deschis fără să bată cineva.", "Omul a rămas în picioare, în spate. Nimeni nu întoarce capul."],
+    "talk": [["Profesoara", "Astăzi dăm o dictare."], ["Un elev", "Doar noi?"], ["Profesoara", "Toată școala."]],
+    "hand": "Cum scrii?",
+    "choices": { "same": "Scriu ca de obicei", "other": "Încerc să scriu altfel" },
+    "head": "Matei, clasa a noua",
+    "first": { "bread": "Fiecare copil are pîine, carte și un viitor luminos.", "heat": "Fiecare copil are căldură, carte și un viitor luminos.", "light": "Fiecare copil are lumină, carte și un viitor fericit." },
+    "second": { "freedom": "Noi trăim și învățăm în libertate.", "truth": "Noi spunem totdeauna numai adevărul." },
+    "echo": "E cuvântul tău. De pe zid.",
+    "steps": "Omul a pornit printre bănci.",
+    "behind": "S-a oprit în spatele tău.",
+    "write": "— Scrie.",
+    "slip": "Înclini literele altfel. Dar mâna știe un singur fel de a face litera asta.",
+    "match": "Același",
+    "press": "Apasă orice tastă sau atinge ecranul",
+    "last": ["Au strâns foile. Un singur teanc.", "Pe a ta a pus-o separat."]
+  },
+  "end": {
+    "title": "Sfârșitul capitolului de probă",
+    "myth": "Se spune azi:",
+    "fact": "Ce s-a întâmplat:",
+    "source": "Sursa",
+    "replay": "Joacă din nou",
+    "home": "Înapoi la început"
+  },
+  "menu": {
+    "title": "Pauză", "volume": "Volum", "big": "Text mare", "calm": "Mișcare redusă", "contrast": "Contrast ridicat", "close": "Înapoi la joc", "exit": "Ieși la început", "open": "Setări",
+    "rotate": "Întoarce telefonul pe lat.",
+    "loading": "Se încarcă"
+  },
+  "advance": "Continuă"
+}
