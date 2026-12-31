@@ -1,22 +1,23 @@
 """Plays the game in a browser that draws on the processor. Each part takes about a minute.
-Usage: python tests/play.py <careful|careless|middle|touch> [part ...] ; QA_DIR=folder keeps pictures of the scenes."""
+Usage: python tests/play.py <careful|careless|middle|touch> [part ...] ; QA_DIR=folder keeps pictures of the scenes, GAME_LANG=en plays in English."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 server = http.server.ThreadingHTTPServer(('localhost', 0), functools.partial(Quiet, directory='.')); threading.Thread(target=server.serve_forever, daemon=True).start()
-URL = f'http://localhost:{server.server_port}/'
+LANG = os.getenv('GAME_LANG', 'ro'); URL = f'http://localhost:{server.server_port}/'
 PLAIN = str.maketrans('ăâîșț', 'aaist')
 ORDER = 'opening dictation yard card1 vote card2 queue bread article letter office card3 radio search supper card4 empty man nothing card5 home fence school square dawn morning class card6 lift coat question meeting desk card7 file last end'.split()
 PARTS = {'1': ('cover', 'card2'), '2': ('queue', 'card3'), '3': ('radio', 'card5'), '4': ('home', 'card6'), '5': ('lift', 'card7'), '6': ('file', 'end')}
 STATE = """() => { const q = s => document.querySelector(s), v = s => q(s) && !q(s).hidden, g = game.scene || {}, w = g.wall; return { scene: run()?.scene, next: v('#next'), choice: v('#choices'), panel: q('#panel').hidden ? '' : q('#panel').className, act: v('#act'), hide: v('#hide'), x: g.x, mode: g.mode, locked: g.locked, writing: g.writing, letter: g.writing && w ? w.next : g.page?.next, any: !!g.any, street: !!g.spots, spots: (g.spots || []).filter(o => !o.done).map(o => o.x), man: (g.people || []).some(p => p.here), aim: g.aim ? g.aim() : null, busy: v('#next') || v('#choices') } }"""
+QUIET = """() => { let last = performance.now(), quiet = 0; window.gaps = {}; const look = () => { const now = performance.now(), here = run()?.scene, shown = ['#caption', '#next', '#choices', '#act', '#hide', '#panel', '#strip'].some(s => !document.querySelector(s).hidden) || document.querySelector('#whispers').children.length || game.scene?.page?.now || game.scene?.any || game.scene?.spots || game.scene?.tiles?.length !== window.tiles; window.tiles = game.scene?.tiles?.length; quiet = shown ? 0 : quiet + (now - last) / 1000 * game.rate; last = now; if (quiet > (gaps[here] || 0)) gaps[here] = Math.round(quiet * 10) / 10; requestAnimationFrame(look); }; look(); }"""       # seconds of play in which nothing is written and nothing can be pressed
 def play(browser, way, part):
     first, final = PARTS[part]; touch = way == 'touch'; page = browser.new_page(viewport={'width': 844, 'height': 390} if touch else {'width': 1366, 'height': 768}, has_touch=touch); page.set_default_timeout(12000); wrong = []
     page.on('pageerror', lambda e: wrong.append(str(e))); page.on('console', lambda m: wrong.append(m.text) if m.type == 'error' else None); page.on('request', lambda r: wrong.append('outside: ' + r.url) if not r.url.startswith((URL, 'data:', 'blob:')) else None)
-    page.goto(URL if first == 'cover' else f'{URL}?scene={first}'); ev = page.evaluate; seen = []; key = page.keyboard
+    page.goto(f'{URL}?lang={LANG}' + ('' if first == 'cover' else f'&scene={first}')); ev = page.evaluate; seen = []; key = page.keyboard
     def press(selector): page.locator(selector).first.tap() if touch else page.locator(selector).first.click()
-    if first == 'cover': press('#panel button.main'); page.get_by_text('Da', exact=True).click(); first = 'opening'
-    page.wait_for_function(f"window.run?.()?.scene === '{first}'"); ev('game.rate = 5')
+    if first == 'cover': press('#panel button.main'); page.locator('#panel .buttons button').first.click(); first = 'opening'
+    page.wait_for_function(f"window.run?.()?.scene === '{first}'"); ev(QUIET); ev('game.rate = 5')
     held = None; hiding = False; chosen = 0
     def let_go():
         nonlocal held, hiding
@@ -74,7 +75,8 @@ def play(browser, way, part):
         if way == 'careless': assert {'car', 'guard'} <= set(by), by
         elif way != 'middle': assert 'car' not in by and 'guard' not in by, by
     if part == '6': assert r['before'] == 'yes' and r['after'] == 'no' and 'cald' not in str(r), r
-    assert not wrong, wrong
+    assert not wrong, wrong; assert ev('document.documentElement.lang') == LANG
+    long = {k: v for k, v in ev('gaps').items() if v > 6}; print(way, part, 'longest silences', sorted(ev('gaps').items(), key=lambda g: -g[1])[:6]); assert not long, f'nothing happens on the screen: {long}'
     page.goto(URL); page.wait_for_selector('#panel.cover'); print(way, part, 'ok, fear', r['fear'], r['pick']); page.close()
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--disable-gpu', '--mute-audio'])
