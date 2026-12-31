@@ -1,6 +1,6 @@
 docs/
 tmp/
-/bin/
+/bin
 AGENTS.md
 __pycache__/
 .env
