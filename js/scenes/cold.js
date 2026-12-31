@@ -17,12 +17,14 @@ export async function queue() {
   await title(3); const t = game.text.queue, scene = await enter('coada'), near = await layer('queue'); audio.ready(['walk', 'watch', 'cough3', 'murmur', 'door_far', 'page']); audio.loop('night', .35, 3); audio.loop('murmur', .16, 3); audio.music(.1, 4); scene.last = () => snow(scene.dt, scene.time); scene.at = [.48, .42];
   await game.wait(1.6); await ui.tell(t.intro); ui.flash(t.how, 'story', 5200); await game.wait(3.4);
   let ahead = 9, talk = 0, lost = 0, man = false; const tell = () => ui.status(`${t.ahead} ${ahead}`); tell();
+  // his own two steps are close and clear; the shuffle of the others stays behind them, and the whispers make room
+  const mine = async () => { audio.loop('murmur', man ? 0 : .04, .15); audio.loop('night', .1, .15); audio.play('walk', { level: 1.7, from: .42, last: .2 }); await game.wait(.44); audio.play('walk', { level: 1.5, from: 1.58, last: .2, rate: .94 }); await game.wait(.5); audio.loop('murmur', man ? 0 : .16, .9); audio.loop('night', man ? .12 : .35, .9); };
   while (ahead > 0) {
     const said = t.talk[talk]; if (said && !man) { talk++; ui.whisper(said, .34 + .3 * (talk % 2), .42 + .1 * (talk % 3), 2600); audio.play('murmur', { level: .25, from: talk * 3, last: 1.1, rate: talk % 2 ? 1.14 : .88 }); }
     await game.wait(1.9 + Math.random() * 1.2);
     // the row moves; the place is lost if the step comes too late
-    audio.play('walk', { level: .5, last: 1.2 }); let done = false; const step = press(scene, t.step).then(() => { done = true; }); let left = 3.2; await game.until(() => done || (left -= scene.dt) < 0);
-    if (done) { ahead--; audio.play('walk', { level: .4, from: .62, last: .5 }); scene.goal = near === scene.img ? Math.min(1.5, scene.goal + .09) : scene.goal + .13; scene.pace = 1.1; } else { scene.act = null; ui.button('act', null); if (lost < 3) { lost++; ui.flash(t.lost, 'alarm', 2600); audio.play('cough3', { level: .4 }); await game.wait(1.2); } else ahead--; }
+    audio.play('walk', { level: .24, last: 1.2, rate: .82 }); let done = false; const step = press(scene, t.step).then(() => { done = true; }); let left = 3.2; await game.until(() => done || (left -= scene.dt) < 0);
+    if (done) { ahead--; mine(); scene.goal = near === scene.img ? Math.min(1.5, scene.goal + .09) : scene.goal + .13; scene.pace = 1.1; } else { scene.act = null; ui.button('act', null); if (lost < 3) { lost++; ui.flash(t.lost, 'alarm', 2600); audio.play('cough3', { level: .4 }); await game.wait(1.2); } else ahead--; }
     void step; tell();
     if (ahead === 5 && scene.img !== near) { scene.fade = 1; await game.wait(1.5); scene.img = near; scene.goal = scene.zoom = 1.02; scene.at = [.40, .62]; scene.fade = 0; await game.wait(1); }
     if (ahead === 3 && !man) { man = true; audio.loop('murmur', 0, .15); audio.loop('night', .12, .3); ui.quiet(); audio.music(.45, 1); watched('queue'); await game.wait(1.2); ui.flash(t.man, 'alarm', 3600); await game.wait(4.2); audio.music(.15, 3); }
