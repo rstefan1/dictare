@@ -6,7 +6,7 @@ import { home, dawn } from './scenes/home.js';
 import { fence, school, square, morning } from './scenes/night.js';
 import { classroom } from './scenes/class.js';
 import { cover, end, credits } from './scenes/end.js';
-import { card } from './scenes/title.js';
+import { card } from './scenes/facts.js';
 import { opening, dictation, yard, vote } from './scenes/first.js';
 import { queue, bread, article, letter, office } from './scenes/cold.js';
 import { radio, search, supper } from './scenes/flat.js';
@@ -25,11 +25,12 @@ const PICTURES = {
   home: ['room_alone', 'room_evening'], fence: ['fence_far', 'fence_near', 'fence_front', 'fig_walk', 'fig_run', 'fig_idle', 'fig_write', 'fig_hide'], school: ['school_far', 'school_near', 'school_front', 'fig_guard'], square: ['square_far', 'square_near', 'square_front', 'window', 'fig_man', 'fig_manaway'], dawn: ['room_dawn'], morning: ['morning_far', 'morning_near', 'fig_pal', 'fig_palstill'], class: ['class'],
   lift: ['room_alone', 'door'], coat: ['door_open'], question: ['question'], meeting: ['meeting', 'meeting_hands'], desk: ['class7'], file: ['archive', 'photo_yard', 'photo_class', 'photo_queue', 'photo_home', 'photo_wall'], last: ['archive', 'door']
 };
-const ORDER = Object.keys(PICTURES);
+const ORDER = Object.keys(PICTURES), LATE = ['lift', 'coat', 'question', 'meeting', 'desk', 'card7', 'file', 'last', 'end'];
 const json = path => fetch(path).then(r => r.json());
 const loading = document.querySelector('#loading');
 async function play(name) {
   while (true) {
+    audio.bed(LATE.includes(name) ? .4 : name === 'opening' ? .3 : name === 'cover' || name === 'credits' ? .34 : .16);
     if (run && name !== 'cover' && name !== 'credits') { run.scene = name; save(); }
     const slow = setTimeout(() => { loading.hidden = false; }, 350);
     if (PICTURES[name]) await Promise.all(PICTURES[name].map(image));

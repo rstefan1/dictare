@@ -29,7 +29,7 @@ export async function dictation() {
   scene.page = new Page({ y: 110, h: 780, top: 170, gap: 96 }); await game.wait(.7); await scene.page.write(t.head, run.hand, { own: false, speed: 18 });
   for (const l of t.lines.slice(0, 2)) { if (l.own) await dictate(scene, l.text, run.hand); else await scene.page.write(l.text, run.hand, { own: false, speed: 22 }); await game.wait(.4); }
   if (t.spelling) await ui.say('', t.spelling); await ui.say('Matei', t.ask); audio.loop('room', 0, .15); await game.wait(1.6); ui.flash(t.silence, 'story', 2600); await game.wait(3.1); await ui.talk(t.answer); audio.loop('room', .12, 2); await scene.page.write(t.lines[2].text, run.hand, { own: false, speed: 26 }); await game.wait(.9);
-  audio.play('page', { level: .5 }); await away(scene); scene.goal = 1.10; scene.at = [.82, .5]; await ui.say('', t.collect[0]); audio.play('key', { level: .8 }); await ui.say('', t.collect[1]); watched('sheets'); await game.wait(2); await leave(scene); return 'yard';
+  audio.play('page', { level: .5 }); await away(scene); scene.goal = 1.10; scene.at = [.82, .5]; await ui.say('', t.collect[0]); audio.play('key', { level: .8 }); await ui.say('', t.collect[1]); watched('sheets'); await game.wait(1); await leave(scene); return 'yard';
 }
 export async function yard() {
   const t = game.text.yard, scene = await enter('yard'); audio.ready(['watch', 'newspaper']); audio.loop('night', .16, 3); scene.goal = 1.08; scene.at = [.45, .5]; await game.wait(1.6); await ui.talk(t.talk);

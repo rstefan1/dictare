@@ -2,47 +2,116 @@
   "dictarea": {
     "myth": "„Aveam drepturi. Scria și în Constituție.”",
     "facts": [
-      "Articolul 28 garanta libertatea cuvântului. Articolul 29 spunea că ea nu poate fi folosită „în scopuri potrivnice orînduirii socialiste”."
+      {
+        "big": "Articolul 28",
+        "unit": "",
+        "text": "Garanta libertatea cuvântului."
+      },
+      {
+        "big": "Articolul 29",
+        "unit": "",
+        "text": "Spunea că ea nu poate fi folosită „în scopuri potrivnice orînduirii socialiste”."
+      }
     ]
   },
   "vot": {
     "myth": "„Și atunci se vota.”",
     "facts": [
-      "La alegerile din 17 martie 1985 a participat o singură organizație. A primit, oficial, 97,73% din voturi și toate cele 369 de locuri."
+      {
+        "big": "97,73%",
+        "unit": "",
+        "text": "La alegerile din 17 martie 1985 a participat o singură organizație. Acesta a fost rezultatul oficial."
+      },
+      {
+        "big": "369 din 369",
+        "unit": "Fiecare linie este un loc de deputat.",
+        "text": "Le-a primit pe toate."
+      }
     ]
   },
   "frig": {
     "myth": "„Era greu, dar nu lipsea nimic important.”",
     "facts": [
-      "În ianuarie 1985, Ceaușescu a hotărât ca oamenii să primească acasă jumătate din energie. A cerut să nu li se spună.",
-      "În iarna aceea, unii elevi scriau la ore cu mănuși."
+      {
+        "big": "Jumătate",
+        "unit": "",
+        "text": "În ianuarie 1985, Ceaușescu a hotărât ca oamenii să primească acasă jumătate din energie."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "A cerut să nu li se spună."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "În iarna aceea, unii elevi scriau la ore cu mănuși."
+      }
     ]
   },
   "volum": {
     "myth": "„Acasă la tine puteai vorbi ce voiai.”",
     "facts": [
-      "În casa unui elev de 16 ani din Botoșani s-a montat tehnică de supraveghere.",
-      "În fiecare județ, un birou al Securității deschidea scrisori."
+      {
+        "big": "16 ani",
+        "unit": "",
+        "text": "Atât avea un elev din Botoșani. În casa lui s-a montat tehnică de supraveghere."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "În fiecare județ, un birou al Securității deschidea scrisori."
+      }
     ]
   },
   "birou": {
     "myth": "„Securitatea se ocupa de spioni, nu de copii.”",
     "facts": [
-      "Cercetătorii au identificat 6.121 de elevi recrutați ca informatori. Unul avea 12 ani și 5 luni."
+      {
+        "big": "6.121",
+        "unit": "Fiecare linie este un elev.",
+        "text": "Atâția elevi recrutați ca informatori au identificat cercetătorii."
+      },
+      {
+        "big": "12 ani și 5 luni",
+        "unit": "",
+        "text": "Atât avea unul dintre ei."
+      }
     ]
   },
   "creta": {
     "myth": "„Dacă îți vedeai de treabă, nu aveai de ce să te temi.”",
     "facts": [
-      "În toamna lui 1981, la Botoșani, un elev de 16 ani a scris cu creta pe ziduri. Potrivit unei mărturii, ca să-l găsească au fost analizate peste 47.000 de probe de scris.",
-      "La liceul lui s-a ținut o ședință în care a fost pus în discuție în fața profesorilor, cu doi ofițeri de Securitate în sală.",
-      "Într-un caz din Brăila s-au luat circa 1.000 de probe de scris de la elevi."
+      {
+        "big": "1981",
+        "unit": "",
+        "text": "În toamna aceea, la Botoșani, un elev de 16 ani a scris cu creta pe ziduri."
+      },
+      {
+        "big": "47.000",
+        "unit": "Fiecare punct este o probă de scris.",
+        "text": "Potrivit unei mărturii, ca să-l găsească au fost analizate peste 47.000 de probe de scris."
+      },
+      {
+        "big": "2 ofițeri",
+        "unit": "",
+        "text": "La liceul lui s-a ținut o ședință în care a fost pus în discuție în fața profesorilor. În sală erau doi ofițeri de Securitate."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "Într-un caz din Brăila s-au luat circa 1.000 de probe de scris de la elevi."
+      }
     ]
   },
   "ultima": {
     "myth": "„Cu copiii nu se puneau.”",
     "facts": [
-      "Între 1948 și 1989, în evidențele Securității au intrat 338 de elevi pentru texte scrise împotriva regimului."
+      {
+        "big": "338",
+        "unit": "Fiecare linie este un elev.",
+        "text": "Între 1948 și 1989, atâția elevi au intrat în evidențele Securității pentru texte scrise împotriva regimului."
+      }
     ]
   }
 }

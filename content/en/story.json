@@ -900,9 +900,21 @@
     "stamp": "In 1985, a page like this could end up in a file.",
     "real": "Real children",
     "people": [
-      "Botoșani, 1981. A 16-year-old student wrote in chalk on walls: “We want freedom!” He was caught, interrogated and called to account at a meeting at his high school.",
-      "Brăila. A ninth-grade girl scattered leaflets in disguised handwriting. Several underage classmates were recruited as informers. She was condemned at a public meeting.",
-      "Aiud, 1981. Some students listened to Radio Free Europe in their dormitory. A file was opened on them. One was expelled."
+      {
+        "big": "Botoșani, 1981",
+        "unit": "",
+        "text": "A 16-year-old student wrote in chalk on walls: “We want freedom!” He was caught, interrogated and called to account at a meeting at his high school."
+      },
+      {
+        "big": "Brăila",
+        "unit": "",
+        "text": "A ninth-grade girl scattered leaflets in disguised handwriting. Several underage classmates were recruited as informers. She was condemned at a public meeting."
+      },
+      {
+        "big": "Aiud, 1981",
+        "unit": "",
+        "text": "Some students listened to Radio Free Europe in their dormitory. A file was opened on them. One was expelled."
+      }
     ],
     "next": "Go on",
     "silence": "Turn off the light. Listen."

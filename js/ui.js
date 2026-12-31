@@ -19,7 +19,9 @@ export function flash(text, kind = 'story', ms = 1700 + text.length * 62) {
 }
 export const advance = () => { if (!waiting) return false; waiting(); return true; };
 export const busy = () => !!waiting || !choices.hidden || !panel.hidden;
-export function clear() { clearTimeout(timer); waiting = null; caption.hidden = choices.hidden = strip.hidden = act.hidden = hide.hidden = panel.hidden = true; next.hidden = true; whispers.textContent = ''; panel.className = ''; }
+/** Lines at the top of the picture, when what matters is on the floor. */
+export const high = on => { document.querySelector('#stage').classList.toggle('high', on); };
+export function clear() { high(false); clearTimeout(timer); waiting = null; caption.hidden = choices.hidden = strip.hidden = act.hidden = hide.hidden = panel.hidden = true; next.hidden = true; whispers.textContent = ''; panel.className = ''; }
 /** Options: [{ id, text, cut }]. A cut option was thought, but can no longer be said. */
 export function choose(options, thought = '', kind = '') {
   clearTimeout(timer); if (thought) { show('', thought, 'thought'); next.hidden = true; } else caption.hidden = true;

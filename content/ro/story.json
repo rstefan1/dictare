@@ -900,9 +900,21 @@
     "stamp": "În 1985, o foaie ca aceasta putea ajunge în dosar.",
     "real": "Copii adevărați",
     "people": [
-      "Botoșani, 1981. Un elev de 16 ani a scris cu creta pe ziduri: „Vrem libertate!” A fost prins, anchetat și pus în discuție într-o ședință la liceu.",
-      "Brăila. O elevă de clasa a noua a împrăștiat manifeste cu scrisul schimbat. Câțiva colegi minori au fost recrutați ca informatori. A fost condamnată într-o ședință publică.",
-      "Aiud, 1981. Câțiva elevi ascultau Europa Liberă în dormitorul din cămin. Li s-a făcut dosar. Unul a fost dat afară din școală."
+      {
+        "big": "Botoșani, 1981",
+        "unit": "",
+        "text": "Un elev de 16 ani a scris cu creta pe ziduri: „Vrem libertate!” A fost prins, anchetat și pus în discuție într-o ședință la liceu."
+      },
+      {
+        "big": "Brăila",
+        "unit": "",
+        "text": "O elevă de clasa a noua a împrăștiat manifeste cu scrisul schimbat. Câțiva colegi minori au fost recrutați ca informatori. A fost condamnată într-o ședință publică."
+      },
+      {
+        "big": "Aiud, 1981",
+        "unit": "",
+        "text": "Câțiva elevi ascultau Europa Liberă în dormitorul din cămin. Li s-a făcut dosar. Unul a fost dat afară din școală."
+      }
     ],
     "next": "Mai departe",
     "silence": "Stinge lumina. Ascultă."

@@ -24,6 +24,7 @@ a { color: var(--paper); text-underline-offset: .2em; }
 #caption.when { background: none; bottom: 30%; color: var(--dim); }
 #caption.hint { font-size: .85em; }
 #caption.alarm { border-bottom: 3px solid var(--red); }
+.high #caption { bottom: auto; top: 5%; }
 #next { position: absolute; right: 3%; bottom: 5%; }
 #strip { position: absolute; left: 50%; top: 3.5%; translate: -50% 0; max-width: 84%; padding: .45em 1em; background: rgba(6, 6, 8, .84); font-size: 1.12em; white-space: pre-wrap; text-align: center; }
 #strip b { font-weight: normal; color: #7d776c; }
@@ -61,10 +62,20 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 .form[aria-checked=true] { border: 3px solid var(--paper); padding: 0; background: #2c2a2e; }
 #panel.end { justify-content: safe center; background: var(--coal); gap: .5em; padding: 3% 12%; }
 #panel.end p { max-width: 44em; }
-#panel.card { justify-content: safe center; background: var(--coal); gap: .7em; padding: 4% 14%; }
-#panel.card p { max-width: 38em; }
-#panel.card .myth { font-size: 1.5em; font-style: italic; margin-bottom: .6em; }
-#panel.card .fact { font-size: 1.15em; }
+#panel.beat { justify-content: safe center; gap: .35em; padding: 4% 8% 3%; background: none; }
+#panel.beat.today { justify-content: flex-start; padding-top: calc(var(--h) * .17); } #panel.beat.today h2 { font-size: 1.35em; }
+#panel.beat h2 { margin: 0; letter-spacing: .02em; color: #d5cfc2; text-shadow: 0 0 8px #000; }
+.number { font-size: calc(var(--h) * .29); line-height: .98; font-weight: bold; font-variant-numeric: tabular-nums; letter-spacing: -.02em; text-shadow: 0 0 .12em #08080a, 0 0 .3em #08080a; min-height: 1em; }
+.number.words { font-size: calc(var(--h) * .165); line-height: 1.05; }
+.number.red { color: #e2383d; }
+.number.slam { animation: slam .32s cubic-bezier(.6, 0, 1, .6); transform-origin: 0 60%; }
+.unit { font-size: 1.15em; color: #d5cfc2; font-style: italic; text-shadow: 0 0 8px #000, 0 0 3px #000; }
+#panel .fact { font-size: 1.5em; line-height: 1.32; max-width: 29em; margin-top: .25em; text-shadow: 0 0 10px #000, 0 0 4px #000, 0 1px 2px #000; }
+#panel .fact.alone { font-size: 2.3em; line-height: 1.22; max-width: 19em; }
+.fact span { opacity: 0; } .fact span.told { opacity: 1; transition: opacity .7s; }
+#panel.beat .buttons { margin-top: .9em; }
+#panel .question { font-size: 3.1em; line-height: 1.08; max-width: 13em; animation: slam .32s cubic-bezier(.6, 0, 1, .6); transform-origin: 0 60%; margin-bottom: .2em; }
+.gate { background: rgba(8, 8, 10, .7); color: var(--paper); }
 #panel.long { justify-content: flex-start; }
 #panel ul { margin: 0; padding-left: 1.2em; font-size: .8em; columns: 2; column-gap: 2.5em; color: #bdb6a7; }
 #panel.dossier { flex-direction: row; align-items: center; justify-content: safe center; gap: 1.4em; padding: 2% 4%; }
@@ -84,7 +95,7 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 #panel.write textarea { width: min(46em, 90%); font: inherit; color: var(--paper); background: rgba(8, 8, 10, .9); border: 1px solid var(--dim); padding: .5em .8em; resize: none; -webkit-user-select: text; user-select: text; }
 #panel.write .lead { font-size: 1.25em; }
 #panel.end .myth { font-size: 1.25em; font-style: italic; }
-.answers b { margin-right: 1em; }
+.answers { display: flex; gap: 3em; margin: 0; } .answers dt { color: var(--dim); } .answers dd { margin: 0; font-size: 4.2em; line-height: 1.05; font-weight: bold; animation: slam .32s .5s cubic-bezier(.6, 0, 1, .6) backwards; transform-origin: 0 60%; } .answers div + div dt { animation: come .3s 1.6s backwards; } .answers div + div dd { color: #e2383d; animation-delay: 1.9s; }
 #loading { position: absolute; left: 0; right: 0; bottom: 45%; text-align: center; margin: 0; color: var(--dim); }
 #menu { margin: auto; width: min(26em, 92vw); max-height: 94vh; padding: 1.3em 1.6em; background: #121115; color: var(--paper); border: 1px solid #55514a; font-size: max(16px, var(--fs)); }
 #menu::backdrop { background: rgba(0, 0, 0, .7); }
@@ -97,16 +108,17 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 #rotate { display: none; }
 @media (orientation: portrait) and (max-width: 700px) { #rotate { display: block; position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; margin: 0; } }
 @media (max-height: 480px) { #panel { padding-block: 3%; gap: .4em; } button { min-height: 40px; padding: .3em .8em; } #panel.cover { padding-bottom: 3%; } }
+@keyframes slam { from { transform: scale(2.6); opacity: 0; } }
 @keyframes come { from { opacity: 0; } }
 @keyframes cross { from { background-size: 0 3px; } }
 @keyframes strike { from { transform: scaleX(0); } }
 .calm * { animation-duration: .01s !important; transition-duration: .01s !important; }
 #panel { touch-action: pan-y; }
 @media (max-height: 480px) { .leaf { padding: .8em 1.6em; font-size: calc(var(--fs) * .84); } .leaf .photo { width: calc(var(--h) * .74); } .leaf.final { padding-top: 6em; } .leaf.covered { padding-top: 3em; } }
-.big #panel.card { gap: .45em; padding-block: 2%; } .big #panel.card .myth { font-size: 1.3em; margin-bottom: .2em; } .big #panel.card .fact { font-size: 1em; }
 .big #panel.write { background: linear-gradient(transparent 48%, rgba(6, 6, 8, .92) 57%); }
-#panel.card > *, #panel.end > * { flex-shrink: 0; }
-#panel.card .buttons, #panel.end > .main { position: sticky; bottom: 0; }
-#panel.card .buttons { width: 100%; background: var(--coal); padding: .3em 0; margin: 0; }
+#panel.beat > *, #panel.end > * { flex-shrink: 0; }
+#panel.end > .main { position: sticky; bottom: 0; }
 #panel.end > .main { box-shadow: 0 0 0 .5em var(--coal); }
-@media (max-height: 480px) { .big #panel.card, .big #panel.end { font-size: .82em; } .big #panel.write .lead { background: rgba(6, 6, 8, .84); padding: 0 .5em; } }
+@media (max-height: 480px) { .big #panel.beat, .big #panel.end { font-size: .82em; } .big #panel.write .lead { background: rgba(6, 6, 8, .84); padding: 0 .5em; } }
+.big .number { font-size: calc(var(--h) * .24); } .big .number.words { font-size: calc(var(--h) * .14); } .big #panel .fact { font-size: 1.25em; } .big #panel .fact.alone { font-size: 1.8em; }
+@media (max-height: 480px) { .number { font-size: calc(var(--h) * .24); } .number.words { font-size: calc(var(--h) * .14); } #panel .fact { font-size: 1.2em; } #panel.beat .buttons { margin-top: .3em; } }

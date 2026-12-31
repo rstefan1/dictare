@@ -10,9 +10,12 @@ import { Room } from './home.js';
 export async function cover(play) {
   const t = game.text.start, img = await layer('room_evening'), scene = new Room(img); scene.candle = [1104, 594]; scene.zoom = 1.18; const title = layout(game.text.title, { slant: 2, a: 2, r: 0, t: 2 }, 92, { x: 150, y: 430, seed: 4 }); let count = 0, part = 0;
   const paint = document.createElement('canvas'); paint.width = 1300; paint.height = 700; const g = paint.getContext('2d');
-  scene.onTick = dt => { if (count >= title.length) return; part += dt * (settings.calm ? 9 : 3.6); if (part >= 1) { chalk(g, title[count++]); part = 0; } };
+  let ready = false; scene.onTick = dt => { if (!ready || count >= title.length) return; part += dt * (settings.calm ? 9 : 3.6); if (part >= 1) { chalk(g, title[count++]); audio.play(audio.pick('chalk', 5), { level: .4 }); part = 0; } };
   scene.behind = () => { const v = ctx.createLinearGradient(0, 0, W, 0); v.addColorStop(0, 'rgba(4,4,6,.94)'); v.addColorStop(.5, 'rgba(4,4,6,.66)'); v.addColorStop(1, 'rgba(4,4,6,.12)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.drawImage(paint, 0, 0); if (count < title.length && part > 0) chalk(ctx, title[count], part); };
-  game.enter(scene); audio.hush(1);
+  game.enter(scene); audio.unlock(); audio.loop('night', .34, 3); audio.loop('rain', .3, 3); audio.loop('candles', .2, 3); audio.music(.12, 3); audio.ready(['chalk1', 'chalk2', 'chalk3', 'chalk4', 'chalk5', 'hit']); await game.wait(.25);
+  // browsers allow no sound before the first press, so the page asks for one
+  if (!audio.open()) await new Promise(done => { ui.openPanel(p => { p.append(ui.el('h1', game.text.title, 'unseen')); const b = ui.el('button', game.text.question.press, 'main gate'); b.onclick = go; p.append(b); }, 'cover'); function go() { removeEventListener('keydown', go); removeEventListener('pointerdown', go); audio.unlock(); setTimeout(done, 60); } addEventListener('keydown', go); addEventListener('pointerdown', go); });
+  ready = true;
   return new Promise(done => ui.openPanel(p => {
     p.append(ui.el('h1', game.text.title, 'unseen'), ui.el('p', t.place, 'place')); const box = ui.el('div', '', 'buttons');
     const go = (label, cls, fn) => { const b = ui.el('button', label, cls); b.onclick = () => { audio.unlock(); fn(); }; box.append(b); return b; };
@@ -26,9 +29,9 @@ function ask(done) {
   const q = game.text.poll; ui.openPanel(p => { p.append(ui.el('p', q.before, 'place'), ui.el('p', q.ask, 'lead')); const box = ui.el('div', '', 'buttons'); for (const [id, text] of Object.entries(q.answers)) { const b = ui.el('button', text); b.onclick = () => { run.before = id; save(); ui.closePanel(); done('opening'); }; box.append(b); } p.append(box, ui.el('p', q.private, 'small')); }, 'cover');
 }
 export async function end() {
-  const t = game.text.end, q = game.text.poll, scene = { update() {}, draw() { ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, W, H); } }; game.enter(scene); audio.hush(3);
+  const t = game.text.end, q = game.text.poll, scene = { update() {}, draw() { ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, W, H); } }; game.enter(scene); audio.music(.24, 3); if (run.before) for (const s of [.5, 1.9]) game.wait(s).then(() => audio.play('hit', { level: .6 }));
   return new Promise(done => ui.openPanel(p => {
-    p.append(ui.el('p', q.ask, 'lead')); if (run.before) { const a = ui.el('p', '', 'answers'); a.append(ui.el('span', q.first), ' ', ui.el('b', q.answers[run.before]), ' ', ui.el('span', q.now), ' ', ui.el('b', q.answers[run.after])); p.append(a); }
+    p.append(ui.el('p', q.ask, 'lead')); if (run.before) { const a = ui.el('dl', '', 'answers'); for (const [when, what] of [[q.first, run.before], [q.now, run.after]]) { const pair = ui.el('div'); pair.append(ui.el('dt', when), ui.el('dd', q.answers[what])); a.append(pair); } p.append(a); }
     const box = ui.el('div', '', 'buttons'), again = ui.el('button', t.replay, 'main'), home = ui.el('button', t.home), more = ui.el('button', game.text.credits.open); again.onclick = () => { fresh(); done('opening'); }; home.onclick = () => done('cover'); more.onclick = () => done('credits'); box.append(again, home, more); p.append(box);
   }, 'end'));
 }

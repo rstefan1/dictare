@@ -2,47 +2,116 @@
   "dictarea": {
     "myth": "“We had rights. It was in the Constitution.”",
     "facts": [
-      "Article 28 guaranteed freedom of speech. Article 29 said it could not be used “for purposes hostile to the socialist system”."
+      {
+        "big": "Article 28",
+        "unit": "",
+        "text": "It guaranteed freedom of speech."
+      },
+      {
+        "big": "Article 29",
+        "unit": "",
+        "text": "It said that freedom could not be used “for purposes hostile to the socialist system”."
+      }
     ]
   },
   "vot": {
     "myth": "“People voted back then, too.”",
     "facts": [
-      "Only one organization took part in the elections of March 17, 1985. Officially, it received 97.73% of the votes and all 369 seats."
+      {
+        "big": "97.73%",
+        "unit": "",
+        "text": "Only one organization took part in the elections of March 17, 1985. This was the official result."
+      },
+      {
+        "big": "369 of 369",
+        "unit": "Each line is a seat in parliament.",
+        "text": "It received every one of them."
+      }
     ]
   },
   "frig": {
     "myth": "“It was hard, but nothing important was missing.”",
     "facts": [
-      "In January 1985, Ceaușescu decided that homes would receive half as much energy. He asked that people not be told.",
-      "That winter, some students wrote in class with gloves on."
+      {
+        "big": "Half",
+        "unit": "",
+        "text": "In January 1985, Ceaușescu decided that homes would receive half as much energy."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "He asked that people not be told."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "That winter, some students wrote in class with gloves on."
+      }
     ]
   },
   "volum": {
     "myth": "“At home you could say whatever you wanted.”",
     "facts": [
-      "Surveillance equipment was installed in the home of a 16-year-old student in Botoșani.",
-      "In every county, an office of the Securitate, the secret police, opened letters."
+      {
+        "big": "16 years old",
+        "unit": "",
+        "text": "That was the age of a student in Botoșani. Surveillance equipment was installed in his home."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "In every county, an office of the Securitate, the secret police, opened letters."
+      }
     ]
   },
   "birou": {
     "myth": "“The Securitate dealt with spies, not children.”",
     "facts": [
-      "Researchers have identified 6,121 students recruited as informers. One was 12 years and 5 months old."
+      {
+        "big": "6,121",
+        "unit": "Each line is a student.",
+        "text": "That is how many students recruited as informers researchers have identified."
+      },
+      {
+        "big": "12 years, 5 months",
+        "unit": "",
+        "text": "That was the age of one of them."
+      }
     ]
   },
   "creta": {
     "myth": "“If you minded your own business, you had nothing to fear.”",
     "facts": [
-      "In the autumn of 1981, in Botoșani, a 16-year-old student wrote on walls in chalk. According to one witness, more than 47,000 handwriting samples were examined to find him.",
-      "A meeting was held at his high school. He was called to account in front of the teachers, with two Securitate officers in the room.",
-      "In a case in Brăila, about 1,000 handwriting samples were taken from students."
+      {
+        "big": "1981",
+        "unit": "",
+        "text": "That autumn, in Botoșani, a 16-year-old student wrote on walls in chalk."
+      },
+      {
+        "big": "47,000",
+        "unit": "Each dot is a handwriting sample.",
+        "text": "According to one witness, more than 47,000 handwriting samples were examined to find him."
+      },
+      {
+        "big": "2 officers",
+        "unit": "",
+        "text": "A meeting was held at his high school. He was called to account in front of the teachers. Two Securitate officers were in the room."
+      },
+      {
+        "big": "",
+        "unit": "",
+        "text": "In a case in Brăila, about 1,000 handwriting samples were taken from students."
+      }
     ]
   },
   "ultima": {
     "myth": "“They left children alone.”",
     "facts": [
-      "Between 1948 and 1989, the Securitate's records listed 338 students for texts written against the regime."
+      {
+        "big": "338",
+        "unit": "Each line is a student.",
+        "text": "Between 1948 and 1989, that many students entered the records of the Securitate for texts written against the regime."
+      }
     ]
   }
 }
