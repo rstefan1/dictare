@@ -8,6 +8,12 @@
     "settings": "Setări",
     "language": "English"
   },
+  "pages": {
+    "open": "Capitole",
+    "ask": "De unde vrei să începi?",
+    "note": "Dacă sari peste un capitol nejucat, jocul alege în locul tău.",
+    "back": "Înapoi"
+  },
   "poll": {
     "before": "Înainte să începi, răspunde sincer.",
     "ask": "Ai fi vrut să trăiești atunci?",

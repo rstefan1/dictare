@@ -4,8 +4,8 @@ import { layout, chalk } from '../hand.js';
 import * as ui from '../ui.js';
 import * as audio from '../audio.js';
 import { game } from '../game.js';
-import { run, save, fresh, note, settings } from '../store.js';
-import { Room } from './home.js';
+import { run, save, fresh, note, settings, skipTo, CHAPTERS } from '../store.js';
+import { Room, chooseHand } from './home.js';
 
 export async function cover(play) {
   const t = game.text.start, img = await layer('room_evening'), scene = new Room(img); scene.candle = [1104, 594]; scene.zoom = 1.18; const title = layout(game.text.title, { slant: 2, a: 2, r: 0, t: 2 }, 92, { x: 150, y: 430, seed: 4 }); let count = 0, part = 0;
@@ -20,11 +20,23 @@ export async function cover(play) {
     p.append(ui.el('h1', game.text.title, 'unseen'), ui.el('p', t.place, 'place')); const box = ui.el('div', '', 'buttons');
     const go = (label, cls, fn) => { const b = ui.el('button', label, cls); b.onclick = () => { audio.unlock(); fn(); }; box.append(b); return b; };
     const saved = run && run.scene && run.scene !== 'opening' && run.scene !== 'end';
-    if (saved) go(t.resume, 'main', () => { ui.closePanel(); done(run.scene); }); go(saved ? t.again : t.begin, saved ? '' : 'main', () => { fresh(); ask(done); }); go(t.settings, '', () => game.menu()); go(game.text.credits.open, '', () => { ui.closePanel(); done('credits'); });
+    if (saved) go(t.resume, 'main', () => { ui.closePanel(); done(run.scene); }); go(saved ? t.again : t.begin, saved ? '' : 'main', () => { fresh(); ask(done); }); go(game.text.pages.open, '', () => chapters(done)); go(t.settings, '', () => game.menu()); go(game.text.credits.open, '', () => { ui.closePanel(); done('credits'); });
     go(t.language, '', async () => { await game.language(settings.lang === 'en' ? 'ro' : 'en'); done('cover'); }).lang = settings.lang === 'en' ? 'ro' : 'en';
     p.append(box);
   }, 'cover'));
 }
+/** For the pupil who sits at another computer the second time: any chapter can be opened. */
+function chapters(done) {
+  const t = game.text.pages, begun = !!run; ui.openPanel(p => {
+    p.append(ui.el('p', t.ask, 'lead')); const list = ui.el('div', '', 'chapters');
+    CHAPTERS.forEach((scene, i) => {
+      const c = game.text.chapters[i + 1], b = ui.el('button'); b.append(ui.el('b', `${i + 1}. ${c.title}`), ui.el('span', c.when)); list.append(b);
+      b.onclick = () => { if (!i) { fresh(); ask(done); return; } const go = async () => { if (!begun) await handwriting(); skipTo(i, Object.fromEntries(['fence', 'school', 'square'].map(k => [k, game.text[k].slogans]))); done(scene); }; if (run?.before) go(); else { if (!run) fresh(); ask(go); } };
+    });
+    const back = ui.el('button', t.back); back.onclick = () => { ui.closePanel(); done('cover'); }; p.append(list, ui.el('p', t.note, 'small'), back);
+  }, 'cover pages');
+}
+async function handwriting() { const scene = new Room(await layer('class1')); game.enter(scene); await game.wait(1); await chooseHand(game.text.dictation, scene); scene.fade = 1; await game.wait(1.6); }
 function ask(done) {
   const q = game.text.poll; ui.openPanel(p => { p.append(ui.el('p', q.before, 'place'), ui.el('p', q.ask, 'lead')); const box = ui.el('div', '', 'buttons'); for (const [id, text] of Object.entries(q.answers)) { const b = ui.el('button', text); b.onclick = () => { run.before = id; save(); ui.closePanel(); done('opening'); }; box.append(b); } p.append(box, ui.el('p', q.private, 'small')); }, 'cover');
 }

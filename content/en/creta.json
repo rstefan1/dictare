@@ -8,6 +8,12 @@
     "settings": "Settings",
     "language": "Română"
   },
+  "pages": {
+    "open": "Chapters",
+    "ask": "Where do you want to start?",
+    "note": "If you skip a chapter you have not played, the game makes its choices for you.",
+    "back": "Back"
+  },
   "poll": {
     "before": "Before you begin, answer honestly.",
     "ask": "Would you have wanted to live back then?",
