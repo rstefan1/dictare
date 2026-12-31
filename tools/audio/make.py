@@ -108,10 +108,6 @@ def squeal():
     d=.42; t=t_(d); f=2350-500*t/d+60*np.sin(2*np.pi*31*t); am=np.clip(np.sin(2*np.pi*np.cumsum(75+30*np.sin(9*t))/SR),0,1)**.6
     x=(np.sin(2*np.pi*np.cumsum(f)/SR)+.4*np.sin(2*np.pi*np.cumsum(f*2.02)/SR))*am*np.clip(t/.02,0,1)*np.clip((d-t)/.08,0,1)+friction(d,2000,7000,120)*.5; save('squeal',room(x,.25),.55,'64k')
 @make
-def nib():
-    for i in range(4):
-        d=rng.uniform(.10,.20); save(f'nib{i+1}',room(friction(d,2600,9000,70),.10),.34,'64k')
-@make
 def rain():
     d=14; n=d+1; x=np.vstack([hp(lp(noise(n),5200),700)*slow(n,.5,.6,1) for _ in range(2)])*.12; b=np.pad(x,((0,0),(0,SR)))
     for _ in range(260):
@@ -155,9 +151,6 @@ def key():
     for at,f,g in((0,2900,.4),(.07,2300,.35),(.34,900,1),(.41,1500,.5),(.74,2600,.3)):
         t=t_(.12); i=int(at*SR); x[i:i+len(t)]+=(bp(noise(.12),f*.5,min(9000,f*2.2))*np.exp(-t*75)+np.sin(2*np.pi*f*t)*np.exp(-t*60)*.4)*g
     save('key',room(x,.22),.6,'64k')
-@make
-def slice():
-    d=.9; x=np.concatenate([friction(d/3,500,3600,48)*np.hanning(int(d/3*SR))*g for g in(.8,1,.7)]); q=t_(.12); save('slice',room(np.r_[x,(np.sin(2*np.pi*150*q)*np.exp(-q*40))*2],.12),.5,'64k')
 @make
 def claps():
     """A classroom that claps, and stops."""

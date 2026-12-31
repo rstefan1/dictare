@@ -4,7 +4,7 @@
 
 The music and these effects are computed by `tools/audio/make.py`, without any recording. Licence: CC BY 4.0.
 
-`drone.mp3`, `strings.mp3`, `pulse.mp3`, `theme.mp3`, `theme_low.mp3`, `watch.mp3`, `hit.mp3`, `riser.mp3`, `nib1.mp3`, `nib2.mp3`, `nib3.mp3`, `nib4.mp3`, `slice.mp3`.
+`drone.mp3`, `strings.mp3`, `pulse.mp3`, `theme.mp3`, `theme_low.mp3`, `watch.mp3`, `hit.mp3`, `riser.mp3`.
 
 ## Recordings
 
@@ -67,3 +67,8 @@ Cut, levelled and placed in a room by `tools/audio/cut.py`.
 | `stamp.mp3` | A stamp | [Office stamp](https://freesound.org/s/514486/), whammy, CC0 1.0 |
 | `claps.mp3` | A class that claps | [small group applauding (48/24)](https://freesound.org/s/484513/), neilraouf, CC0 1.0 |
 | `rain.mp3` | Light rain | [Light rain on street.wav](https://freesound.org/s/380651/), BonnyOrbit, CC0 1.0 |
+| `nib1.mp3` | A nib on paper | [Writing quickly - fountain pen](https://freesound.org/s/843922/), Valerie-Vivegnis, CC0 1.0 |
+| `nib2.mp3` | A nib on paper | [Writing quickly - fountain pen](https://freesound.org/s/843922/), Valerie-Vivegnis, CC0 1.0 |
+| `nib3.mp3` | A nib on paper | [Writing quickly - fountain pen](https://freesound.org/s/843922/), Valerie-Vivegnis, CC0 1.0 |
+| `nib4.mp3` | A nib on paper | [Writing quickly - fountain pen](https://freesound.org/s/843922/), Valerie-Vivegnis, CC0 1.0 |
+| `slice.mp3` | A knife cuts bread | [bread-cutting-slow-medium-fast](https://freesound.org/s/835792/), BogumilaMerc, CC0 1.0 |

@@ -57,4 +57,9 @@ def claps(): save('claps',hall(edge(rec(484513,1.0,5.2,1,90),.05,.45),.9,.14,360
 @make
 def rain():
     d=14; x=np.vstack([rec(380651,8,8+d+1,1,120),rec(380651,26,26+d+1,1,120)]); r=np.linspace(0,1,SR); x[:,:SR]*=np.sqrt(r); x[:,-SR:]*=np.sqrt(1-r); save('rain',firm(wrap(x,d)/np.abs(x).max(),3),.36)
+@make
+def nib():
+    for i,(a,b) in enumerate(((3.62,3.80),(3.86,4.10),(4.68,4.90),(6.84,7.06))): save(f'nib{i+1}',room(edge(lp(firm(rec(843922,a,b,1,350),2.5),8000),.008,.08),.10),.34,'64k'),
+@make
+def slice(): save('slice',room(edge(firm(rec(835792,6.76,8.35,1,120),2),.03,.35),.12),.55,'80k')
 for w in want or list(M): M[w]()
