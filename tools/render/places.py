@@ -13,12 +13,14 @@ def tied(o,Hm):
     """The back of a pioneer's scarf: a red triangle under the collar."""
     k=Hm/1.55; b=bmesh.new(); P=[(-.105,-.055,1.292),(-.05,-.095,1.298),(.05,-.095,1.298),(.105,-.055,1.292),(.012,-.148,1.13),(-.012,-.148,1.13)]
     v=[b.verts.new((x*k,(y-.012)*k,z*k)) for x,y,z in P]; b.faces.new(v[:4]+[v[4],v[5]]); me=bpy.data.meshes.new('tie'); b.to_mesh(me); b.free(); t=obj('tie',me,tie,o); s=t.modifiers.new('s','SOLIDIFY'); s.thickness=.014; return o
-def raised(o,Hm,sleeve,lean=0,palm=None):
-    """A right arm held up: sleeve, forearm, open hand."""
-    k=Hm/1.55; p=lambda x,y,z:Vector((x*k,y*k,z*k)); q=smooth_path([p(.13,.0,1.17),p(.185,.0,1.22),p(.245+lean,.05,1.42),p(.225+lean,.10,1.63)],5); n=len(q)
+def raised(o,Hm,sleeve,lean=0,palm=None,up=0,big=1):
+    """A right arm held up: sleeve, forearm, open hand. up: reach higher, big: a larger hand that reads from far away."""
+    k=Hm/1.55; p=lambda x,y,z:Vector((x*k,y*k,z*k)); q=smooth_path([p(.13,.0,1.17),p(.185,.0,1.22+up*.2),p(.245+lean,.05,1.42+up*.6),p(.225+lean,.10,1.63+up)],5); n=len(q)
     b=bmesh.new(); m=int(n*.72); tube(b,q[:m],[(.062-.018*i/m)*k for i in range(m)]); finish(b,'sleeve',sleeve,o,.012,.012,3,Hm)
-    b=bmesh.new(); tube(b,q[m-2:],[.031*k]*(n-m+2)); bmesh.ops.create_uvsphere(b,u_segments=14,v_segments=10,radius=1,matrix=Matrix.Translation(p(.222+lean,.105,1.69))@Matrix.Diagonal((.042*k,.02*k,.062*k,1)))
-    for i in range(4): f=p(.196+lean+.017*i,.108,1.735); tube(b,[f,f+p((i-1.5)*.004,0,.035),f+p((i-1.5)*.008,0,.066-.008*abs(i-1.5))],[.0105*k,.0095*k,.007*k],8)
+    b=bmesh.new(); tube(b,q[m-2:],[.031*k]*(n-m+2)); wrist=Vector((.222+lean,.105,1.63+up)); h=lambda x,z:p(*(wrist+Vector((x,.003,z))*big)); bmesh.ops.create_uvsphere(b,u_segments=14,v_segments=10,radius=1,matrix=Matrix.Translation(h(0,.06))@Matrix.Diagonal((.042*k*big,.02*k*big,.062*k*big,1)))
+    fan=1+(big-1)*3
+    for i in range(4): x=-.026+.017*i; s=(i-1.5)*fan; f=h(x,.105); tube(b,[f,h(x+s*.004,.14),h(x+s*.008,.171-.008*abs(i-1.5))],[.0105*k*big,.0095*k*big,.007*k*big],8)
+    if big>1: tube(b,[h(-.03,.04),h(-.058,.075),h(-.072,.105)],[.012*k*big,.011*k*big,.008*k*big],8)
     finish(b,'palm',palm or skin,o,.0065); return o
 def mark(name,p): MARKS.append((name,Vector(p)))
 def frame(x,y,z,w,h,m,inner): box(x,y,z,w+.08,.04,h+.08,m,.008); return box(x,y-.024,z,w,.01,h,inner)
@@ -205,14 +207,14 @@ elif KIND=='meeting':
     box(0,9.5,2.4,16,.1,4.8,wallm); box(0,3,0,16,16,.04,floorm); box(0,3,4.8,16,14,.06,wallm); sky=mat('sk',(.5,.55,.6),1,emit=(.8,.87,1),es=3.2)
     for i in range(5):
         x=-6+i*3; box(x,9.42,2.6,1.9,.04,3.0,sky); [box(x+a,9.36,2.6,.08,.08,3.0,white) for a in(-.95,0,.95)]; [box(x,9.36,z,1.9,.08,.07,white) for z in(1.1,2.2,3.3,4.1)]
-    lit_s=mat('lits',(.16,.16,.16),1,.4,60,.2,emit=(.9,.93,1),es=.035); lit_p=mat('litp',(.5,.45,.4),.8,emit=(1,.96,.9),es=.42); n=0
+    lit_s=mat('lits',(.16,.16,.16),1,.4,60,.2,emit=(.9,.93,1),es=.035); lit_p=mat('litp',(.5,.45,.4),.8,emit=(1,.96,.9),es=.10); n=0
     for r in range(5):
         for c in range(9):
             n+=1; x=-4.0+c*1.0+(.45 if r%2 else 0)+R.uniform(-.06,.06); y=2.6+r*1.15; g=(n*7)%3
             if r==4 or (r==3 and c in(1,6)): o=person(200+n,1.74,1.05,g==0,'hair',(0,1,4)[g],'desk',.05,sit=True,vox=1.6); z=-.30; hh=1.74
-            else: o=person(200+n,1.5+.03*g,1,g==1,'braids' if g==1 else 'hair',(0,1,3)[g],('desk','front') if VAR else 'desk',.05,boy=True,sit=True,vox=1.5); z=-.31; hh=1.5; VAR and (n*5)%11 and raised(o,1.5,lit_s,.02*g,lit_p)
+            else: o=person(200+n,1.5+.03*g,1,g==1,'braids' if g==1 else 'hair',(0,1,3)[g],('desk','front') if VAR else 'desk',.05,boy=True,sit=True,vox=1.5); z=-.31; hh=1.5; VAR and (n*5)%11 and raised(o,1.5,lit_s,.02*g,lit_p,.17,1.35)
             place(o,x,y,math.pi,1,z+.05*r); box(x,y+.18,.62+.05*r,.42,.03,.35,desk,.01)
-            if hh<1.7: mark('%d%d'%(r,c),(x-.23,y-.10,1.42+.05*r))
+            if hh<1.7: mark('%d%d'%(r,c),(x-.23,y-.10,1.60+.05*r))
     ma=person(31,1.55,1,hat='hair',m=5,boy=True,arms='down',hunch=.10); place(ma,-.12,.25,-.04); tied(ma,1.55)
     spot(1.6,-2.2,3.4,(-.12,.25,1.1),240,30,.9,.4,(.95,.97,1)); world((.6,.66,.76),.03); area(0,9.2,2.6,13,2.9,520,(rad(90),0,0),(.88,.94,1)); fog(.028,(0,4,2.4),(15.8,10.6,4.7)); expo=.1; camera((.55,-2.3,1.62),(.12,4,1.30),lens=30)
 

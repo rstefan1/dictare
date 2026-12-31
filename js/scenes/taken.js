@@ -46,12 +46,13 @@ export async function question() {
 }
 export async function meeting() {
   const t = game.text.meeting, scene = await enter('meeting'), up = await layer('meeting_hands'); scene.over = up; audio.ready(['cloth', 'clock', 'murmur', 'cough3', 'door']); audio.loop('murmur', .12, 2); scene.goal = 1.06; scene.pace = .06; scene.at = [.48, .5]; await game.wait(1.8); await ui.tell(t.intro); audio.loop('murmur', 0, .2); audio.loop('clock', .4, 1); audio.play('cough3', { level: .3 }); await ui.talk(t.talk); audio.music(0, .3);
-  let gap = .8; for (const [x, y, w] of HANDS_UP) { audio.play('cloth', { level: .34, rate: .85 + Math.random() * .3 }); scene.show(up, x, y, w, w * 1.9); await game.wait(gap); gap = Math.max(.16, gap * .9); }
+  const arm = (x, w) => { const h = 170 + (w - 48) * 3.1; scene.show(up, x, 406 + h * .36, w, h); };
+  let gap = .8; for (const [x, w] of HANDS_UP) { audio.play('cloth', { level: .34, rate: .85 + Math.random() * .3 }); arm(x, w); await game.wait(gap); gap = Math.max(.16, gap * .9); }
   // now the player is the one who waits
-  await game.wait(1.6); scene.at = [RADU[0] / W, RADU[1] / H + .06]; scene.goal = 1.7; scene.pace = .16; audio.loop('clock', .7, 2); ui.flash(t.radu, 'story', 3600); await game.wait(5); for (const line of t.wait) { ui.flash(line, 'alarm', 3400); await game.wait(4.2); } audio.loop('clock', 0, .1); await game.wait(1.8); audio.play('cloth', { level: .8 }); scene.show(up, ...RADU, RADU[2] * 1.9); await game.wait(1.6); await ui.say('', t.last); scene.goal = 1.04; scene.pace = .5; await ui.talk(t.all); audio.play('door', { level: .5 }); await ui.tell(t.tie); await leave(scene); return 'desk';
+  await game.wait(1.6); scene.at = [RADU[0] / W, RADU[1] / H + .06]; scene.goal = 1.7; scene.pace = .16; audio.loop('clock', .7, 2); ui.flash(t.radu, 'story', 3600); await game.wait(5); for (const line of t.wait) { ui.flash(line, 'alarm', 3400); await game.wait(4.2); } audio.loop('clock', 0, .1); await game.wait(1.8); audio.play('cloth', { level: .8 }); arm(RADU[0], RADU[2]); await game.wait(1.6); await ui.say('', t.last); scene.goal = 1.04; scene.pace = .5; await ui.talk(t.all); audio.play('door', { level: .5 }); await ui.tell(t.tie); await leave(scene); return 'desk';
 }
-// hands of the hall, as tools/render/places.py draws them: [x, y, width]
-const RADU = [1143, 526, 90], HANDS_UP = [[715, 499, 66], [1349, 482, 57], [1005, 469, 49], [894, 481, 56], [488, 524, 81], [456, 498, 66], [623, 468, 48], [1813, 501, 70], [1529, 500, 69], [456, 481, 55], [1807, 469, 50], [243, 481, 55], [1485, 527, 85], [1252, 500, 68], [813, 469, 48], [1602, 469, 50], [174, 523, 80], [811, 525, 83], [1119, 482, 57], [254, 468, 47], [34, 481, 54], [1836, 528, 86], [1583, 482, 58], [1822, 482, 58], [980, 499, 67]];
+// hands of the hall, as tools/render/places.py draws them: [x, width]
+const RADU = [1143, 526, 90], HANDS_UP = [[715, 66], [1349, 57], [1005, 49], [894, 56], [488, 81], [456, 66], [623, 48], [1813, 70], [1529, 69], [456, 55], [1807, 50], [243, 55], [1485, 85], [1252, 68], [813, 48], [1602, 50], [174, 80], [811, 83], [1119, 57], [254, 47], [34, 54], [1836, 86], [1583, 58], [1822, 58], [980, 67]];
 export async function desk() {
   const t = game.text.desk, scene = await enter('class7'); audio.ready(['theme', 'clock']); audio.loop('room', .16, 3); scene.goal = 1.22; scene.at = [.47, .72]; scene.pace = .07; await game.wait(1.6); await ui.say('', t.intro); audio.play('theme', { level: .4 }); await game.wait(2.4); await ui.tell(t.end); await leave(scene, 2); return 'card7';
 }
