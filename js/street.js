@@ -55,7 +55,7 @@ export class Street {
   key(char) {
     if (!this.writing || this.mode !== 'write' || !this.wall.next) return false;
     if (accepts(this.wall.next, char)) this.letter();
-    else { audio.play('squeal', { level: .34, rate: .92 + Math.random() * .16 }); this.noise++; this.onNoise?.(); }
+    else { audio.play('squeal', { level: .22, rate: .92 + Math.random() * .16 }); this.noise++; this.onNoise?.(); }
     return true;
   }
   letter() {

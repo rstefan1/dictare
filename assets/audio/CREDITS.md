@@ -4,7 +4,7 @@
 
 The music and these effects are computed by `tools/audio/make.py`, without any recording. Licence: CC BY 4.0.
 
-`drone.mp3`, `strings.mp3`, `pulse.mp3`, `theme.mp3`, `theme_low.mp3`, `watch.mp3`, `hit.mp3`, `riser.mp3`, `chalk1.mp3`, `chalk2.mp3`, `chalk3.mp3`, `chalk4.mp3`, `chalk5.mp3`, `squeal.mp3`, `nib1.mp3`, `nib2.mp3`, `nib3.mp3`, `nib4.mp3`, `rain.mp3`, `growl.mp3`, `chain.mp3`, `stamp.mp3`, `lift.mp3`, `knock.mp3`, `elevator.mp3`, `key.mp3`, `slice.mp3`, `claps.mp3`.
+`drone.mp3`, `strings.mp3`, `pulse.mp3`, `theme.mp3`, `theme_low.mp3`, `watch.mp3`, `hit.mp3`, `riser.mp3`, `nib1.mp3`, `nib2.mp3`, `nib3.mp3`, `nib4.mp3`, `slice.mp3`.
 
 ## Recordings
 
@@ -21,7 +21,6 @@ Licences: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 
 | `car.mp3` | Engine idling | [Bus Motor/Engine Sound Loop](https://freesound.org/s/54909/), qubodup, CC0 1.0 |
 | `clock.mp3` | Mechanical clock (Prim, Czechoslovakia) | [Tabletop clock ticking, original speed](https://freesound.org/s/388903/), ycbcr, CC BY 3.0 |
 | `cloth.mp3` | Cloth | [paper_rustle_1.wav](https://freesound.org/s/426816/), StarTowerStudio, CC0 1.0 |
-| `dog.mp3` | A dog far away | [Barking dog far away](https://freesound.org/s/433697/), dersuperanton, CC BY 3.0 |
 | `door.mp3` | A door closes | [Door_close_inside03.aiff](https://freesound.org/s/183599/), MaxDemianAGL, CC BY 3.0 |
 | `door_far.mp3` | A door slams on a staircase | [Reverberant Door Slamming](https://freesound.org/s/372901/), FairhavenCollection, CC0 1.0 |
 | `gate.mp3` | A heavy gate | [big-gate-close.wav](https://freesound.org/s/339369/), newagesoup, CC BY 3.0 |
@@ -43,3 +42,26 @@ Licences: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 
 | `wood.mp3` | A wooden drawer | [Drawer Open and Close](https://freesound.org/s/413284/), Timmeh515, CC0 1.0 |
 | `pen.mp3` | Pen on paper | [Writing on paper](https://freesound.org/s/396879/), pugaeme, CC BY 3.0 |
 | `bulb.mp3` | Buzzing lamp | Synthetic, made for this project |
+
+## Recordings cut for this project
+
+Cut, levelled and placed in a room by `tools/audio/cut.py`.
+
+| File | What it is | Source recordings |
+| --- | --- | --- |
+| `growl.mp3` | A dog growls | [R01-63-Dog Snarling and Attacking.wav](https://freesound.org/s/479633/), craigsmith, CC0 1.0 |
+| `dog.mp3` | A dog barks | [dog tripple bark](https://freesound.org/s/418108/), crazymonke9, CC BY 4.0<br>[R01-63-Dog Snarling and Attacking.wav](https://freesound.org/s/479633/), craigsmith, CC0 1.0 |
+| `chain.mp3` | A dog on a chain | [Dog Chain Rattling (2)](https://freesound.org/s/763084/), Theatre_Veritas, CC0 1.0 |
+| `chalk1.mp3` | Chalk on a blackboard | [writing-chalk-oneshot-02.wav](https://freesound.org/s/377837/), newagesoup, CC BY 4.0 |
+| `chalk2.mp3` | Chalk on a blackboard | [writing-chalk-oneshot-01.wav](https://freesound.org/s/377838/), newagesoup, CC BY 4.0 |
+| `chalk3.mp3` | Chalk on a blackboard | [writing-chalk-short-04.wav](https://freesound.org/s/377841/), newagesoup, CC BY 4.0 |
+| `chalk4.mp3` | Chalk on a blackboard | [writing-chalk-short-03.wav](https://freesound.org/s/377839/), newagesoup, CC BY 4.0 |
+| `chalk5.mp3` | Chalk on a blackboard | [writing-chalk-oneshot-04.wav](https://freesound.org/s/377844/), newagesoup, CC BY 4.0 |
+| `squeal.mp3` | Chalk squeals | [Chalk - Screeching - 01.wav](https://freesound.org/s/332290/), Sirderf, CC BY 4.0 |
+| `elevator.mp3` | The lift of a block of flats | [ELEVGen_Old-Communist-Elevator-Ride-Hum-Rumble_Dakenber_H1e-32b](https://freesound.org/s/846899/), Dakenber, CC BY 4.0<br>[Old Soviet Blockhouse Elevator](https://freesound.org/s/841263/), tonijsstrods, CC0 1.0 |
+| `lift.mp3` | A telephone receiver | [Phone, old wired handset, pick up hang up, cu then medium (2012).wav](https://freesound.org/s/616840/), TRP, CC0 1.0 |
+| `knock.mp3` | Knocking on a door | [DoorKnock_heavy.aif](https://freesound.org/s/119833/), kbnevel, CC0 1.0 |
+| `key.mp3` | A key in an old lock | [key in lock old](https://freesound.org/s/776567/), SPAudiobooks, CC0 1.0 |
+| `stamp.mp3` | A stamp | [Office stamp](https://freesound.org/s/514486/), whammy, CC0 1.0 |
+| `claps.mp3` | A class that claps | [small group applauding (48/24)](https://freesound.org/s/484513/), neilraouf, CC0 1.0 |
+| `rain.mp3` | Light rain | [Light rain on street.wav](https://freesound.org/s/380651/), BonnyOrbit, CC0 1.0 |

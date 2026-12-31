@@ -19,8 +19,12 @@ def wrap(x,d):
     x=np.atleast_2d(x); n=int(d*SR); o=x[:,:n].copy(); r=x[:,n:]
     while r.shape[1]: m=min(n,r.shape[1]); o[:,:m]+=r[:,:m]; r=r[:,m:]
     a=int(.1*SR); return np.hstack([o[:,-a:],o,o[:,:int(.4*SR)]])
+SMALL={'drone':.55,'pulse':1.1,'hit':2.2,'theme_low':.9,'watch':3}
 def save(name,x,peak=.8,rate='96k'):
-    x=np.atleast_2d(x); x=x/(np.abs(x).max()+1e-9)*peak; raw=(np.vstack([x[0],x[-1]]).T*32767).astype('<i2').tobytes()
+    """Low sounds also get their own overtones, because the speakers of a laptop cannot play the lowest notes."""
+    x=np.atleast_2d(x)
+    if name in SMALL: x=x/(np.abs(x).max()+1e-9); x=x+SMALL[name]*bp(np.tanh(x*5),170,1000)
+    x=x/(np.abs(x).max()+1e-9)*peak; raw=(np.vstack([x[0],x[-1]]).T*32767).astype('<i2').tobytes()
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(SR),'-ac','2','-i','-','-b:a',rate,OUT+name+'.mp3'],input=raw,check=True)
     rms=np.sqrt((x**2).mean()); print(f'{name:12s} {x.shape[1]/SR:6.2f}s  peak {np.abs(x).max():.2f}  rms {20*np.log10(rms+1e-9):6.1f} dB')
 def bowed(f,d,vib=.004,bright=900,att=2.,rel=2.):
