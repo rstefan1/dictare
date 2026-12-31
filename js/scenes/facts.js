@@ -76,7 +76,7 @@ async function beat(stage, fact, how, label, ends) {
 }
 /** Every fact alone on the page. The music climbs with them. */
 async function tell(stage, name, list, label, ends) {
-  let answer; for (const [i, fact] of list.entries()) { audio.music(.3 + .3 * (i + 1) / list.length, 2.5); answer = await beat(stage, fact, STAGING[name].facts[i] || {}, label, i === list.length - 1 ? ends : [[ends[0][0], true, true]]); }
+  let answer; for (const [i, fact] of list.entries()) { audio.music(.34 + .28 * (i + 1) / list.length, 2.5); answer = await beat(stage, fact, STAGING[name].facts[i] || {}, label, i === list.length - 1 ? ends : [[ends[0][0], true, true]]); }
   ui.closePanel(); return answer;
 }
 export const card = (name, next, pause) => async () => {

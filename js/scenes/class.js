@@ -48,7 +48,7 @@ export async function match(t, before) {
       }
       const v = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1150); v.addColorStop(0, 'rgba(3,3,5,0)'); v.addColorStop(1, 'rgba(3,3,5,.92)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); shade(this.black);
     } };
-  game.enter(scene); audio.loop('drone', .4, 2); await game.wait(1);
+  game.enter(scene); audio.loop('drone', .22, 2); await game.wait(1);
   for (const c of letters) {
     const make = draw => { const cv = document.createElement('canvas'); cv.width = 1000; cv.height = 1000; const p = cv.getContext('2d'); p.translate(300, 600); const [gl] = layout(c, run.hand, size, { seed: 2 }); draw(p, gl); return [cv, gl.width]; };
     const [on, w] = make((p, gl) => chalk(p, gl)), [off] = make((p, gl) => ink(p, gl)), [red] = make((p, gl) => ink(p, gl, 1, '#b3161b'));

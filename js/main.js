@@ -34,7 +34,7 @@ function begin(name) {
 }
 async function play(name) {
   while (true) {
-    const at = ++game.token; turn(); audio.bed(LATE.includes(name) ? .4 : name === 'opening' ? .3 : name === 'cover' || name === 'credits' ? .34 : .16);
+    const at = ++game.token; turn(); audio.bed(LATE.includes(name) ? .2 : name === 'opening' ? .16 : name === 'cover' || name === 'credits' ? .22 : .09);
     if (run && name !== 'cover' && name !== 'credits') { begin(name); save(); }
     const slow = setTimeout(() => { loading.hidden = false; }, 350);
     for (let ok = false; !ok && PICTURES[name];) { try { await Promise.all(PICTURES[name].map(image)); ok = true; } catch { await new Promise(done => setTimeout(done, 1500)); if (at !== game.token) break; } }       // the network may come back
