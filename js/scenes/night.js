@@ -84,13 +84,13 @@ function neighbour(x, y) {
 }
 export async function school() {
   const t = game.text.school, s = await open('school', { start: -12.9, exit: 12.4 }); ambience(.2); await figures('guard');
-  audio.ready(['growl', 'chain', 'dog', 'gate', 'breath', 'passer', 'hit', 'watch', 'running']); windows(s, t, [['fear', -7.0], ['lies', -3.3]]); s.lights.push({ x: 4180, y: 330, r: 420, a: .5 }, { x: 1900, y: 250, r: 800, a: .32 });
+  audio.ready(['growl', 'chain', 'dog', 'gate', 'breath', 'passer', 'hit', 'watch', 'running', 'switch']); windows(s, t, [['fear', -7.0], ['lies', -3.3]]); s.lights.push({ x: 4180, y: 330, r: 420, a: .5 }, { x: 1900, y: 250, r: 800, a: .32 });
   await game.wait(1.2); await ui.say('', t.intro); s.locked = false;
   // the dog listens to steps: stand still while it growls
   let growl = 0, next = 1.1, moved = 0, barked = false;
   s.onTick = dt => {
     if (barked || s.x > -8.4 || s.locked) return;
-    if (growl > 0) { growl -= dt; if (s.moving) moved += dt; if (moved > .55) { barked = true; audio.play('dog', { level: .95, pan: -.4 }); audio.play('chain', { level: .7 }); const [px, py] = project(-7, 2.2, 4.65); s.lights.push({ x: px, y: py, r: 420, a: 1 }); let on = 0; game.wait(.7).then(() => { on = 1; audio.play('lift', { level: .25, from: .5 }); }); s.over = () => { if (on) neighbour(px - s.cam, py); }; seen(s, 'window'); game.wait(1).then(() => { ui.flash(t.bark); watched('window'); }); } }
+    if (growl > 0) { growl -= dt; if (s.moving) moved += dt; if (moved > .55) { barked = true; audio.play('dog', { level: .95, pan: -.4 }); audio.play('chain', { level: .7 }); const [px, py] = project(-7, 2.2, 4.65); s.lights.push({ x: px, y: py, r: 420, a: 1 }); let on = 0; game.wait(.7).then(() => { on = 1; audio.play('switch', { level: .35 }); }); s.over = () => { if (on) neighbour(px - s.cam, py); }; seen(s, 'window'); game.wait(1).then(() => { ui.flash(t.bark); watched('window'); }); } }
     else if (s.moving && (next -= dt) < 0) { growl = 2.3; moved = 0; next = 1.25; audio.play('growl', { level: .85, pan: -.4 }); audio.play('chain', { level: .5, pan: -.4 }); ui.flash(t.dog, 'alarm', 2300); }
   };
   const full = writer(s, t, { x: 1.55, y: 2.0, z: 1.3, size: 36 }, ['fear', 'lies'], 'school');

@@ -60,6 +60,8 @@ Cut, levelled and placed in a room by `tools/audio/cut.py`.
 | `squeal.mp3` | Chalk squeals | [Chalk - Screeching - 01.wav](https://freesound.org/s/332290/), Sirderf, CC BY 4.0 |
 | `elevator.mp3` | The lift of a block of flats | [ELEVGen_Old-Communist-Elevator-Ride-Hum-Rumble_Dakenber_H1e-32b](https://freesound.org/s/846899/), Dakenber, CC BY 4.0<br>[Old Soviet Blockhouse Elevator](https://freesound.org/s/841263/), tonijsstrods, CC0 1.0 |
 | `lift.mp3` | A telephone receiver | [Phone, old wired handset, pick up hang up, cu then medium (2012).wav](https://freesound.org/s/616840/), TRP, CC0 1.0 |
+| `knob.mp3` | The button of an old radio | [Press radio knob.wav](https://freesound.org/s/629301/), greatsoundstube, CC0 1.0 |
+| `switch.mp3` | A light switch | [LightSwitch.wav](https://freesound.org/s/163500/), elle-trudgett, CC0 1.0 |
 | `knock.mp3` | Knocking on a door | [DoorKnock_heavy.aif](https://freesound.org/s/119833/), kbnevel, CC0 1.0 |
 | `key.mp3` | A key in an old lock | [key in lock old](https://freesound.org/s/776567/), SPAudiobooks, CC0 1.0 |
 | `stamp.mp3` | A stamp | [Office stamp](https://freesound.org/s/514486/), whammy, CC0 1.0 |

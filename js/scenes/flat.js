@@ -9,8 +9,8 @@ import { game } from '../game.js';
 import { run, note, settings } from '../store.js';
 
 export async function radio() {
-  await title(4); const t = game.text.radio, scene = await enter('living_night'); audio.ready(['static', 'radio', 'passer', 'knock', 'wood', 'door_far', 'lift']); audio.loop('room', .2, 3); audio.music(.1, 4); scene.goal = 1.08; scene.at = [.40, .66];
-  await game.wait(1.6); await ui.say('', t.intro); await ui.talk(t.talk); await ui.say('', t.night); audio.play('lift', { level: .5 });
+  await title(4); const t = game.text.radio, scene = await enter('living_night'); audio.ready(['static', 'radio', 'passer', 'knock', 'wood', 'door_far', 'knob']); audio.loop('room', .2, 3); audio.music(.1, 4); scene.goal = 1.08; scene.at = [.40, .66];
+  await game.wait(1.6); await ui.say('', t.intro); await ui.talk(t.talk); await ui.say('', t.night); audio.play('knob', { level: .8 });
   // the volume must stay between what cannot be heard and what the neighbour hears
   let vol = .12, heard = 0, near = 0, word = 0, told = 0, time = 0, over = false, steps = 0, stopped = 0; const safe = () => .50 + .10 * Math.sin(time * .37) + .05 * Math.sin(time * .83), width = .105;
   const bar = { x: 610, y: 846, w: 700 }; let show = true; scene.at = [.40, .66]; scene.goal = 1.22; scene.pace = .5;

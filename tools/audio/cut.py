@@ -43,6 +43,10 @@ def elevator():
 @make
 def lift(): save('lift',room(edge(firm(rec(616840,.12,1.3,1,150)),.01,.3),.18),.75,'80k')
 @make
+def knob(): save('knob',room(edge(firm(rec(629301,.33,.95,.92,120),2.5),.01,.2),.12),.7,'80k')
+@make
+def switch(): save('switch',room(edge(firm(rec(163500,.34,.62,.95,120),2),.006,.1),.16),.75,'80k')
+@make
 def knock(): save('knock',hall(edge(rec(119833,.33,1.35,.94,45),.004,.2),1.1,.16,2200),.97,'96k')
 @make
 def key(): save('key',room(edge(firm(rec(776567,8.68,9.95,1,150),3),.01,.2),.14),.8,'80k')
