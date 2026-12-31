@@ -23,9 +23,11 @@ Playable with the keyboard alone or with the mouse or touch alone.
 | `content/ro/`, `content/en/` | every line of text and every fact, with the same structure in both languages |
 | `js/hand.js` | handwriting drawn from strokes; the shapes of a, r and t belong to the player |
 | `js/street.js` | walking, writing on walls and hiding |
-| `js/scenes/` | the scenes, in story order: `first`, `cold`, `flat`, `friend`, `home`, `night`, `class`, `taken`, `file`, `end` |
+| `js/scenes/` | the scenes, in story order: `first`, `cold`, `flat`, `friend`, `home`, `night`, `class`, `taken`, `file`, `end`; `facts` holds the pages between chapters |
+| `js/cast.js` | the small signs beside the names of the speakers |
 | `tools/render/` | the Blender scenes and the script that turns renders into charcoal drawings |
 | `tools/audio/make.py` | the music and part of the effects |
+| `tools/audio/cut.py` | the effects cut from real recordings |
 | `tests/` | content checks and a play-through on every path |
 
 ## Test
