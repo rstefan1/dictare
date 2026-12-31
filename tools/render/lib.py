@@ -261,22 +261,71 @@ def tree(x,y,h=2.4,r=.11,n=6,lean=.03,m=None):
             for _ in range(2 if n>2 else 3): v=(d+Vector((R.uniform(-.7,.7),R.uniform(-.7,.7),R.uniform(-.15,.55)))).normalized(); branch(q,v,l*R.uniform(.62,.82),r*.62,n-1)
     branch(Vector((x,y,0)),Vector((lean,0,1)),h,r,n)
 def car(x0,y0,rz):
-    """A plain saloon of the 1970s, without a badge."""
+    """A Romanian saloon of the early 1980s, front towards +x, without a badge. Two people sit inside; only their shapes are seen."""
     cr=bpy.data.objects.new('car',None); C.objects.link(cr); cr.location=(x0,y0,0); cr.rotation_euler=(0,0,rz)
-    b=bmesh.new()
-    sec=[(-2.17,.36,.62,.70),(-2.1,.3,.80,.76),(-1.2,.28,.88,.80),(-.9,.28,.90,.80),(.9,.28,.90,.80),(1.25,.28,.90,.80),(2.05,.3,.84,.77),(2.17,.36,.62,.72)]
-    rows=[]
-    for x,z0,z1,hw in sec: rows.append([b.verts.new(p) for p in((x,-hw,z0),(x,-hw*1.02,(z0+z1)/2),(x,-hw*.95,z1),(x,hw*.95,z1),(x,hw*1.02,(z0+z1)/2),(x,hw,z0))])
-    for a_,b2 in zip(rows,rows[1:]):
-        for i in range(6): b.faces.new((a_[i],a_[(i+1)%6],b2[(i+1)%6],b2[i]))
-    b.faces.new(rows[0]); b.faces.new(rows[-1][::-1]); bmesh.ops.recalc_face_normals(b,faces=b.faces); me=bpy.data.meshes.new('car'); b.to_mesh(me); b.free(); o=obj('car',me,carm,cr); q=o.modifiers.new('b','BEVEL'); q.width=.05; q.segments=3
-    b=bmesh.new(); g=[[b.verts.new((x,y,z)) for x,y,z in ((xa,-w_,z),(xb,-w_,z),(xb,w_,z),(xa,w_,z))] for z,xa,xb,w_ in((.88,-1.0,1.35,.73),(1.36,-.45,.72,.58),(1.42,-.32,.6,.5))]
-    for a_,b2 in zip(g,g[1:]):
-        for i in range(4): b.faces.new((a_[i],a_[(i+1)%4],b2[(i+1)%4],b2[i]))
-    b.faces.new(g[-1]); me=bpy.data.meshes.new('gh'); b.to_mesh(me); b.free(); o=obj('gh',me,dark,cr); q=o.modifiers.new('b','BEVEL'); q.width=.03; q.segments=2
-    box(.14,0,1.44,1.05,1.05,.07,carm,.03,cr); box(-1.55,0,.91,.95,1.35,.05,carm,.02,cr); box(1.75,0,.89,.6,1.3,.05,carm,.02,cr)
-    for x in(-1.31,1.13):
-        for y in(-.68,.68): b=bmesh.new(); bmesh.ops.create_cone(b,cap_ends=True,segments=28,radius1=.29,radius2=.29,depth=.17); me=bpy.data.meshes.new('wh'); b.to_mesh(me); b.free(); o=obj('wh',me,black,cr); o.location=(x,y,.29); o.rotation_euler=(math.pi/2,0,0)
+    paint=mat('paint',(.10,.105,.115),.24); chrome=mat('chrome',(.75,.76,.78),.22); glass=mat('glass',(.16,.18,.20),.08); tyre=mat('tyre',(.012,.012,.013),.9); rim=mat('rim',(.42,.43,.45),.35); inside=mat('inside',(.004,.004,.005),1); red=mat('tail',(.30,.01,.01),.2); lens=mat('lens',(.8,.8,.75),.1,emit=(1,.95,.85),es=1.2)
+    def lerp(tab,x):
+        for (a,u),(b,v) in zip(tab,tab[1:]):
+            if a<=x<=b: f=(x-a)/(b-a); f=f*f*(3-2*f) if len(tab)<5 else f; return u+(v-u)*f
+        return tab[0][1] if x<tab[0][0] else tab[-1][1]
+    TOP=[(-2.13,.80),(-2.05,.875),(-1.9,.895),(-1.3,.925),(.86,.925),(1.0,.905),(1.6,.865),(2.0,.80),(2.12,.70)]; LOW=[(-2.13,.42),(-1.9,.30),(-1.5,.235),(1.6,.235),(1.95,.30),(2.12,.40)]; WID=[(-2.13,.70),(-1.95,.765),(-1.2,.81),(.9,.81),(1.7,.785),(2.0,.755),(2.12,.70)]
+    PROF=[(0,0),(.90,0),(.975,.10),(1.0,.34),(1.0,.52),(.985,.60),(.975,.80),(.93,.96),(.86,1.0),(.45,1.022),(0,1.03)]          # across: part of the width, part of the height
+    def side(x,z):
+        a,b=lerp(LOW,x),lerp(TOP,x); f=(z-a)/(b-a); pts=[(v,u) for u,v in PROF]; return lerp(pts,f)*lerp(WID,x)
+    def smooth(b,m,name,sub=0):
+        me=bpy.data.meshes.new(name); bmesh.ops.recalc_face_normals(b,faces=b.faces); b.to_mesh(me); b.free()
+        for q in me.polygons: q.use_smooth=True
+        o=obj(name,me,m,cr)
+        if sub: s=o.modifiers.new('s','SUBSURF'); s.levels=s.render_levels=sub
+        return o
+    b=bmesh.new(); xs=[-2.13,-2.115,-2.05,-1.95]+[-1.8+i*.1 for i in range(37)]+[1.95,2.05,2.105,2.12]; xs=sorted(set(round(x,3) for x in xs)); rows=[]
+    for x in xs:
+        z0,z1,w=lerp(LOW,x),lerp(TOP,x),lerp(WID,x); half=[(u*w,z0+v*(z1-z0)) for u,v in PROF]; rows.append([b.verts.new((x,-y,z)) for y,z in half]+[b.verts.new((x,y,z)) for y,z in half[-2:0:-1]])
+    n=len(rows[0])
+    for p_,q_ in zip(rows,rows[1:]):
+        for i in range(n): b.faces.new((p_[i],p_[(i+1)%n],q_[(i+1)%n],q_[i]))
+    b.faces.new(rows[0]); b.faces.new(rows[-1][::-1]); body=smooth(b,paint,'body')
+    for x in(-1.14,1.30):                                                                             # wheel arches cut out of the body
+        b=bmesh.new(); bmesh.ops.create_cone(b,cap_ends=True,segments=48,radius1=.355,radius2=.355,depth=2.2); me=bpy.data.meshes.new('arch'); b.to_mesh(me); b.free(); cut=obj('arch',me,inside,cr); cut.location=(x,0,.315); cut.rotation_euler=(math.pi/2,0,0); cut.hide_render=True; q=body.modifiers.new('a','BOOLEAN'); q.object=cut; q.operation='DIFFERENCE'; q.solver='EXACT'
+        box(x,0,.42,.66,1.30,.36,inside,.02,cr)
+        for s in(-1,1):
+            arch=[(x+.362*math.cos(a),s*(side(x+.362*math.cos(a),max(.30,.315+.362*math.sin(a)))+.004),.315+.362*math.sin(a)) for a in [math.pi*(-.05+1.1*i/20) for i in range(21)]]; o=curve(arch,.011,paint); o.parent=cr
+            def disc(r,d,y,m,seg=48,r2=None):
+                b=bmesh.new(); bmesh.ops.create_cone(b,cap_ends=True,segments=seg,radius1=r,radius2=r if r2 is None else r2,depth=d); o=smooth(b,m,'wheel'); o.location=(x,s*y,.295); o.rotation_euler=(math.pi/2*s,0,0); q=o.modifiers.new('b','BEVEL'); q.width=min(.02,d*.3); q.segments=3; return o
+            disc(.295,.165,.70,tyre); disc(.205,.03,.775,rim); disc(.165,.02,.785,tyre); disc(.150,.03,.785,rim,48,.12); disc(.062,.05,.80,chrome,32,.045)
+            for k in range(8): a=k*math.pi/4; b=bmesh.new(); bmesh.ops.create_cone(b,cap_ends=True,segments=16,radius1=.017,radius2=.017,depth=.02); o=smooth(b,inside,'hole'); o.location=(x+.118*math.cos(a),s*.803,.295+.118*math.sin(a)); o.rotation_euler=(math.pi/2,0,0)
+    # the cabin: rows from the belt line to the roof
+    CAB=[(.90,-1.36,.92,.755),(.95,-1.30,.86,.742),(1.10,-1.17,.67,.690),(1.25,-1.03,.47,.640),(1.345,-.92,.32,.606),(1.385,-.82,.20,.575),(1.41,-.66,.05,.50),(1.425,-.45,-.12,.34)]
+    b=bmesh.new(); g=[]
+    for z,xa,xb,w in CAB:
+        r=.07; g.append([b.verts.new((x,y,z)) for x,y in((xa,-w+r),(xa+r*.6,-w),(xb-r*.6,-w),(xb,-w+r),(xb+.03,0),(xb,w-r),(xb-r*.6,w),(xa+r*.6,w),(xa,w-r),(xa-.03,0))])
+    for p_,q_ in zip(g,g[1:]):
+        for i in range(10): b.faces.new((p_[i],p_[(i+1)%10],q_[(i+1)%10],q_[i]))
+    b.faces.new(g[-1]); cab=smooth(b,paint,'cabin')
+    wid=[(z,w) for z,_,_,w in CAB]; wy=lambda z: lerp(wid,z)
+    def soft(points,r=.05,n=5):
+        out=[]; m=len(points)
+        for i in range(m):
+            p0,p1,p2=(Vector(points[(i+k)%m]) for k in(-1,0,1)); a=p1+(p0-p1).normalized()*min(r,(p0-p1).length*.4); c=p1+(p2-p1).normalized()*min(r,(p2-p1).length*.4)
+            for k in range(n+1): t_=k/n; out.append(a*(1-t_)**2+p1*2*t_*(1-t_)+c*t_*t_)
+        return out
+    def pane(points,s,m,off,r=.05,edge=True):
+        q=[(x,s*(wy(z)+off),z) for x,z in soft(points,r)]; b=bmesh.new(); b.faces.new([b.verts.new(p) for p in q]); me=bpy.data.meshes.new('pane'); b.to_mesh(me); b.free(); obj('pane',me,m,cr)
+        if edge: o=curve(q+q[:2],.0075,chrome); o.parent=cr
+    for s in(-1,1):
+        pane([(.70,.955),(.31,1.325),(-.17,1.345),(-.17,.955)],s,glass,.007); pane([(-.23,.955),(-.23,1.345),(-.74,1.325),(-.90,.955)],s,glass,.007); pane([(-.95,.955),(-.80,1.29),(-.90,1.22),(-1.12,.955)],s,glass,.007,.03)
+        for x,k in((.12,1.0),(-.60,.98)):                                                              # two men in hats, only as dark shapes behind the glass
+            c=lambda px,pz: (x+px*k,.955+pz*k); pane([c(-.17,0),c(-.16,.07),c(-.07,.125),c(.06,.125),c(.14,.06),c(.15,0)],s,inside,.010,.04,False); pane([c(-.07,.10),c(-.085,.25),c(.075,.25),c(.06,.10)],s,inside,.0104,.05,False); pane([c(-.145,.235),c(-.135,.255),c(.15,.255),c(.16,.232)],s,inside,.0108,.01,False); pane([c(-.085,.24),c(-.07,.335),c(.06,.335),c(.08,.24)],s,inside,.0112,.03,False)
+        line=lambda pts,r,m: setattr(curve([(x,s*(side(x,z)+.0015),z) for x,z in pts],r,m),'parent',cr)
+        line([(.76,.30+.06*i) for i in range(11)],.0055,inside); line([(-.20,.28+.06*i) for i in range(11)],.0055,inside); line([(-1.0+.0*i,.70+.04*i) for i in range(6)],.0055,inside); line([(.76-.08*i,.285) for i in range(20)],.006,inside)
+        [line([(a+(b_-a)*i/12,.60) for i in range(13)],.011,chrome) for a,b_ in((-1.95,-1.53),(-.75,.91),(1.69,1.95))]; line([(-1.32+.1*i,.905) for i in range(23)],.007,chrome)
+        for x in(-.08,-.86): box(x,s*(side(x,.79)+.018),.79,.15,.022,.024,chrome,.008,cr)
+        box(.70,s*.835,.985,.05,.13,.09,paint,.02,cr); o=curve([(.70,s*.72,.93),(.70,s*.80,.965)],.012,chrome); o.parent=cr
+        o=curve([(x,s*(wy(z)+.006),z) for x,z in((.80,.99),(.50,1.24),(.31,1.36),(-.2,1.384),(-.80,1.365),(-1.03,1.24),(-1.24,1.0))],.010,chrome); o.parent=cr
+        box(-2.10,s*.60,.665,.09,.20,.19,red,.015,cr); box(2.08,s*.52,.655,.10,.32,.17,lens,.03,cr); box(1.93,s*(side(1.93,.68)),.68,.11,.02,.05,lens,.008,cr); box(-1.92,s*side(-1.92,.47),.465,.42,.05,.105,chrome,.02,cr); box(1.94,s*side(1.94,.46),.455,.38,.05,.105,chrome,.02,cr)
+    box(-2.17,0,.465,.09,1.50,.11,chrome,.03,cr); box(2.16,0,.455,.09,1.46,.11,chrome,.03,cr); box(2.10,0,.655,.05,.80,.15,inside,.01,cr)
+    o=curve([(.92,.66,.92),(.86,.67,1.55)],.005,chrome); o.parent=cr
+    pane_=lambda pts,m: (lambda b:(b.faces.new([b.verts.new(p) for p in pts]),(lambda me:(b.to_mesh(me),b.free(),obj('ws',me,m,cr)))(bpy.data.meshes.new('ws'))))(bmesh.new()); pane_([(.905,-.62,.955),(.905,.62,.955),(.385,.52,1.335),(.385,-.52,1.335)],glass); pane_([(-1.345,-.60,.955),(-1.345,.60,.955),(-1.0,.50,1.315),(-1.0,-.50,1.315)],glass)
     return cr
 def fog(density,loc=(0,30,10),size=(140,90,20.4)):
     v=box(*loc,*size,None); m=bpy.data.materials.new('fog'); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); o=n.nodes.new('ShaderNodeOutputMaterial'); s=n.nodes.new('ShaderNodeVolumeScatter'); s.inputs['Density'].default_value=density; s.inputs['Anisotropy'].default_value=.35; n.links.new(s.outputs[0],o.inputs['Volume']); v.data.materials.append(m); return v

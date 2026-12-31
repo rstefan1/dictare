@@ -49,6 +49,6 @@ for name,(n,go) in SETS.items():
         go(i); render(f'{OUT}/{name}_{i:02d}.png',W,H,16,clear=True,exposure=.3,bounces=2)
 if not WANT or 'car' in WANT:
     for o in list(LAYERS['a'].objects): bpy.data.objects.remove(o)
-    car(0,0,math.pi); S.camera.location=(0,-14,1.9); S.camera.rotation_euler=(Vector((0,0,.80))-S.camera.location).to_track_quat('-Z','Y').to_euler(); S.camera.data.ortho_scale=5.0
-    render(f'{OUT}/car_00.png',1000,330,32,clear=True,exposure=.3)
+    car(0,0,0); S.camera.location=(0,-14,1.9); S.camera.rotation_euler=(Vector((0,0,.7625))-S.camera.location).to_track_quat('-Z','Y').to_euler(); S.camera.data.ortho_scale=5.0
+    render(f'{OUT}/car_00.png',1000,345,32,clear=True,exposure=.3)
 print('done')
