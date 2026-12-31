@@ -19,6 +19,7 @@ function steer() {
 addEventListener('keydown', e => {
   audio.unlock();
   if (e.key === 'Escape') { game.menu?.(); e.preventDefault(); return; }
+  if (e.target instanceof HTMLTextAreaElement) return;
   if (game.paused || e.ctrlKey || e.metaKey || e.altKey && e.key.length > 1) return;
   const onButton = e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement || e.target instanceof HTMLAnchorElement;
   if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', ' '].includes(e.key) && !onButton) e.preventDefault();
@@ -33,10 +34,10 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { keys.delete(e.code); keys.delete('used:' + e.code); if (e.key === ' ' || e.key === 'ArrowDown') game.input.hide = false; });
 addEventListener('blur', () => { keys.clear(); held = null; game.input.hide = false; });
-const place = e => { const r = view.canvas.getBoundingClientRect(); return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * view.W, y: (e.clientY - r.top) / r.height * view.H }; };
+const place = game.place = e => { const r = view.canvas.getBoundingClientRect(); return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * view.W, y: (e.clientY - r.top) / r.height * view.H }; };
 // also outside the picture: on a phone the thumbs rest on the dark bars beside it
 addEventListener('pointerdown', e => {
-  audio.unlock(); if (game.paused || e.target.closest?.('button,a,input,#panel,dialog')) return;
+  audio.unlock(); if (game.paused || e.target.closest?.('button,a,input,#panel,dialog,textarea')) return;
   if (document.activeElement instanceof HTMLButtonElement) document.activeElement.blur();
   if (ui.advance()) return; if (ui.busy()) return; held = place(e); game.scene?.any?.(e);
 });

@@ -52,12 +52,18 @@ const UPPER = {
   V: [58, '5,98 18,46 29,1/29,1 42,52 55,98'], W: [84, '5,98 22,1/22,1 42,70/42,70 60,1/60,1 78,98'], X: [58, '6,98 52,0|52,98 5,0'], Y: [56, '6,98 28,50/50,98 28,50 20,0'], Z: [56, '8,96 50,97/50,97 28,48 6,2/6,2 28,1 52,4']
 };
 const MARKS = {
+  0: [50, '27,96 11,80 6,46 14,10 28,0 42,18 45,54 38,86 25,97'], 1: [34, '6,72 22,96/22,96 21,50 20,0'], 2: [50, '8,78 20,96 38,90 40,70 24,34 6,2/6,2 26,3 46,1'], 3: [48, '8,88 24,98 38,84 32,60 20,52/20,52 38,46 42,20 26,0 7,8'], 4: [50, '30,97 18,60 6,32/6,32 28,33 46,34|34,56 33,28 32,-2'],
+  5: [48, '42,96 14,94/14,94 11,56/11,56 28,60 42,40 38,12 20,-1 6,8'], 6: [48, '38,96 18,74 7,38 14,6 30,0 42,18 36,42 20,46 9,30'], 7: [46, '6,94 24,97 42,95/42,95 26,50 16,0'], 8: [48, '36,86 22,98 10,82 20,60 38,38 38,10 22,-1 8,14 16,42 32,62 38,82 30,94'], 9: [48, '38,66 24,50 9,64 14,90 30,97 40,80/40,80 38,40 28,0'],
+  '(': [26, '20,102 8,70 8,28 20,-6'], ')': [26, '6,102 18,70 18,28 6,-6'], ';': [22, '10,36 13,38|12,5 12,-3 6,-12'], "'": [16, '9,98 7,82'], '"': [26, '8,98 7,82|18,98 17,82'], '–': [52, '5,27 46,28'], '…': [48, '8,1 11,3|22,1 25,3|36,1 39,3'],
   '.': [20, '8,1 11,3 9,4'], ',': [20, '11,5 11,-3 5,-12'], '!': [24, '13,96 12,58 11,26|10,2 12,4 10,4'], '?': [44, '7,78 20,98 38,88 34,62 20,46 19,26|18,2 20,4 18,4'],
   '-': [36, '5,26 30,27'], ':': [20, '9,8 11,10|10,36 12,38'], '„': [30, '10,6 5,-10|21,6 16,-10'], '”': [30, '6,98 11,84|17,98 22,84'], ' ': [30, '']
 };
 const ACCENTS = { 'ă': ['a', 'breve'], 'â': ['a', 'hat'], 'î': ['i', 'hat'], 'ș': ['s', 'comma'], 'ț': ['t', 'comma'], 'Ă': ['A', 'breve'], 'Â': ['A', 'hat'], 'Î': ['I', 'hat'], 'Ș': ['S', 'comma'], 'Ț': ['T', 'comma'] };
+const RING = Array.from({ length: 15 }, (_, i) => [14 + 8 * Math.cos(i / 14 * 6.6), 72 + 8 * Math.sin(i / 14 * 6.6)]);       // Radu's small circles
 const ENTRY = new Set('imnpruvxezl'), EXIT = new Set('acdehiklmnrtu');     // letters that lean on each other
 export const FORMS = 3;
+/** The other hands in the class. Radu puts a small circle on every i; Sorin writes only in capitals. */
+export const HANDS = { radu: { slant: 0, a: 1, r: 0, t: 1, ring: true }, sorin: { slant: 1, a: 0, r: 0, t: 0, caps: true }, edith: { slant: 1, a: 1, r: 0, t: 0 }, teacher: { slant: 2, a: 0, r: 1, t: 0 }, officer: { slant: 2, a: 1, r: 0, t: 1 } };
 export const SLANTS = [-0.12, 0.10, 0.34];
 
 const cache = new Map();
@@ -86,12 +92,13 @@ function accent(kind, x, top) {
   return smooth([[x + 1, -11], [x + 1, -18], [x - 5, -26]]);
 }
 export function shapeOf(char, hand) {
+  if (hand.caps) char = char.toUpperCase();
   const pair = ACCENTS[char], base = pair ? pair[0] : char;
   let entry;
   if ('art'.includes(base)) entry = LOWER[base + (1 + (hand[base] || 0))];
   else entry = LOWER[base] || UPPER[base] || MARKS[base] || MARKS['.'];
   const [width, data] = entry, strokes = parse(data).map(s => s.slice());
-  if (base === 'i' && !pair) strokes.push([[13, 66], [15, 69]]);
+  if (base === 'i' && !pair) strokes.push(hand.ring ? RING : [[13, 66], [15, 69]]);
   if (base === 'j') strokes.push([[18, 66], [20, 69]]);
   if (pair) strokes.push(accent(pair[1], width * (pair[1] === 'comma' ? .42 : .46), UPPER[base] ? 102 : (base === 'a' && hand.a === 2 ? 68 : 58)));
   return { width, strokes, base };
@@ -99,7 +106,7 @@ export function shapeOf(char, hand) {
 const wobble = (seed, n) => { const v = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
 
 /** Place a text; size is the x-height in pixels. Returns glyphs with strokes in pixels. */
-export function layout(text, hand, size, { x = 0, y = 0, width = Infinity, line = 3.1, seed = 1, spacing = 4 } = {}) {
+export function layout(text, hand, size, { x = 0, y = 0, width = Infinity, line = 3.1, seed = 1, spacing = 4, shake = 1 } = {}) {
   const k = size / 50, slant = typeof hand.slant === 'number' && hand.slant % 1 === 0 ? SLANTS[hand.slant] : hand.slant, glyphs = [];
   let cx = 0, row = 0, last = null;
   const words = text.split(/(\s)/);
@@ -108,7 +115,7 @@ export function layout(text, hand, size, { x = 0, y = 0, width = Infinity, line 
     const wide = [...word].reduce((s, c) => s + (shapeOf(c, hand).width + spacing) * k, 0);
     if (word !== ' ' && cx + wide > width && cx > 0) { cx = 0; row++; last = null; }
     for (const char of word) {
-      const shape = shapeOf(char, hand), n = seed * 97 + index, s = k * (1 + .045 * wobble(n, 1)), dy = 2.4 * k * wobble(n, 2), turn = .03 * wobble(n, 3);
+      const shape = shapeOf(char, hand), n = seed * 97 + index, s = k * (1 + .045 * shake * wobble(n, 1)), dy = 2.4 * k * shake * wobble(n, 2), turn = .03 * shake * wobble(n, 3);
       const strokes = shape.strokes.map(st => st.map(([px, py]) => [x + cx + (px + py * (slant + turn)) * s, y + row * size * line + dy - py * s]));
       if (last && ENTRY.has(shape.base) && EXIT.has(last.base) && strokes[0]) {
         const a = last.strokes[0][last.strokes[0].length - 1], b = strokes[0][0];

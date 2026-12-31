@@ -8,8 +8,8 @@ export function paperGrain() {
   g.putImageData(d, 0, 0); return grain;
 }
 export class Page {
-  constructor({ x = 260, y = 150, w = 1400, h = 860, tilt = -.012, size = 27, gap = 86, ruled = true, seed = 1, top = 150, left = 150 } = {}) {
-    Object.assign(this, { x, y, w, h, tilt, size, gap, seed, top, left }); this.row = 0; this.now = null; this.done = [];
+  constructor({ x = 260, y = 150, w = 1400, h = 860, tilt = -.012, size = 27, gap = 86, ruled = true, shake = 1, seed = 1, top = 150, left = 150 } = {}) {
+    Object.assign(this, { x, y, w, h, tilt, size, gap, seed, top, left, shake }); this.row = 0; this.now = null; this.done = [];
     const c = this.sheet = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#d9d2c0'; g.fillRect(0, 0, w, h);
     const v = g.createRadialGradient(w * .55, h * .4, h * .2, w * .5, h * .5, w * .75); v.addColorStop(0, 'rgba(255,250,235,.28)'); v.addColorStop(1, 'rgba(60,52,40,.42)'); g.fillStyle = v; g.fillRect(0, 0, w, h);
     g.fillStyle = g.createPattern(paperGrain(), 'repeat'); g.fillRect(0, 0, w, h);
@@ -18,7 +18,7 @@ export class Page {
   }
   /** Start a passage. The part that belongs to the player waits for the keys; the rest writes itself. */
   write(text, hand, { own = true, speed = 13, colour = '#1b1a22', handAt = null } = {}) {
-    const glyphs = layout(text, hand, this.size, { x: this.left, y: this.top + this.row * this.gap, width: this.w - this.left - 70, line: this.gap / this.size, seed: this.seed + this.row * 3 });
+    const glyphs = layout(text, hand, this.size, { x: this.left, y: this.top + this.row * this.gap, width: this.w - this.left - 70, line: this.gap / this.size, seed: this.seed + this.row * 3, shake: this.shake });
     if (handAt) glyphs.forEach((g, i) => { const h = handAt(g.base); if (h) Object.assign(g, layout(g.char, h, this.size, { x: g.x, y: g.y, seed: this.seed + i })[0], { index: g.index, row: g.row }); });
     this.row += glyphs.at(-1).row + 1; this.now = { text, glyphs, own, speed, colour, count: 0, queue: 0, part: 0 }; if (own) this.skip();
     return new Promise(done => { this.now.finish = done; });
@@ -34,6 +34,11 @@ export class Page {
     while (n.part >= 1 && n.queue) { const g = n.glyphs[n.count]; ink(this.g, g, 1, n.colour); wrote = g; this.done.push(g); n.count++; n.queue--; n.part -= 1; if (!n.queue) n.part = 0; }
     if (n.count >= n.text.length) { const f = n.finish; this.now = null; f(); }
     return wrote;
+  }
+  /** Cross out some of the letters already on the sheet, with one stroke of the pen. */
+  strike(from, to, colour = '#b3161b') {
+    const rows = new Map(); for (const g of this.done.slice(from, to)) { const r = rows.get(g.y) || [g.x, g.x]; rows.set(g.y, [Math.min(r[0], g.x), Math.max(r[1], g.x + g.width)]); }
+    this.g.strokeStyle = colour; this.g.lineWidth = this.size * .17; this.g.lineCap = 'round'; for (const [y, [a, b]] of rows) { this.g.beginPath(); this.g.moveTo(a - 14, y - this.size * .36); this.g.quadraticCurveTo((a + b) / 2, y - this.size * .62, b + 14, y - this.size * .52); this.g.stroke(); }
   }
   draw(dy = 0) {
     ctx.save(); ctx.translate(this.x + this.w / 2, this.y + this.h / 2 + dy); ctx.rotate(this.tilt); ctx.translate(-this.w / 2, -this.h / 2);

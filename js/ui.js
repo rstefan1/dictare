@@ -9,6 +9,8 @@ export function say(name, text, kind = name ? 'speech' : 'story') {
   clearTimeout(timer); show(name, text, kind); next.hidden = false;
   return new Promise(done => { const since = performance.now(); waiting = () => { if (performance.now() - since < 260) return; waiting = null; next.hidden = true; caption.hidden = true; done(); }; });
 }
+/** Something thought, that the hero no longer dares to say: it crosses itself out. */
+export const struck = text => say('', text, 'thought struck');
 export async function talk(lines) { for (const [name, text] of lines) await say(name, text); }
 export async function tell(lines) { for (const text of [].concat(lines)) await say('', text); }
 /** A line that leaves by itself, for moments when the hands are busy. */
@@ -19,9 +21,9 @@ export const advance = () => { if (!waiting) return false; waiting(); return tru
 export const busy = () => !!waiting || !choices.hidden || !panel.hidden;
 export function clear() { clearTimeout(timer); waiting = null; caption.hidden = choices.hidden = strip.hidden = act.hidden = hide.hidden = panel.hidden = true; next.hidden = true; whispers.textContent = ''; panel.className = ''; }
 /** Options: [{ id, text, cut }]. A cut option was thought, but can no longer be said. */
-export function choose(options, thought = '') {
+export function choose(options, thought = '', kind = '') {
   clearTimeout(timer); if (thought) { show('', thought, 'thought'); next.hidden = true; } else caption.hidden = true;
-  choices.textContent = ''; choices.hidden = false;
+  choices.textContent = ''; choices.className = kind; choices.hidden = false;
   return new Promise(done => {
     options.forEach((o, i) => {
       const b = document.createElement('button'); b.textContent = o.text; b.className = 'choice'; b.style.setProperty('--i', i);
@@ -37,6 +39,8 @@ export function typing(text, count) {
   strip.hidden = false; strip.innerHTML = '';
   const a = document.createElement('b'), n = document.createElement('u'), z = document.createElement('span'); a.textContent = text.slice(0, count); n.textContent = text.slice(count, count + 1); z.textContent = text.slice(count + 1); strip.append(a, n, z);
 }
+/** A short note at the top of the picture. */
+export function status(text) { strip.hidden = !text; strip.textContent = text || ''; }
 export function button(which, label, key) { const b = which === 'act' ? act : hide; if (!label) { b.hidden = true; return; } if (b.dataset.label !== label) { b.dataset.label = label; b.innerHTML = ''; const k = document.createElement('kbd'); k.textContent = key; b.append(k, label); } b.hidden = false; }
 /** Words overheard in the street, placed where they come from. x and y are parts of the picture, 0 to 1. */
 export function whisper(text, x, y, ms = 1500 + text.length * 70) {
