@@ -15,7 +15,12 @@ export function unlock() {
 /** Browsers keep a page silent until the first press. */
 export const open = () => ctx?.state === 'running';
 export function volume() { if (master) master.gain.setTargetAtTime(settings.volume, ctx.currentTime, .05); }
-export function pause(on) { if (ctx) (on ? ctx.suspend() : ctx.resume()).catch(() => {}); }
+let resting = 0;
+/** The menu opens or the page is hidden: the sound sinks first and only then stops. */
+export function pause(on) {
+  if (!ctx) return; clearTimeout(resting); if (!on) { ctx.resume().then(volume).catch(() => {}); return; }
+  master.gain.setTargetAtTime(0, ctx.currentTime, .05); resting = setTimeout(() => ctx.suspend().catch(() => {}), 260);
+}
 function fetchSound(name) {
   if (!buffers.has(name)) buffers.set(name, fetch(`assets/audio/${name}.mp3`).then(r => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }).catch(() => null));
   return buffers.get(name);
