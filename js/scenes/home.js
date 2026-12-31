@@ -1,6 +1,7 @@
 // The evening at home: the homework, the choice of handwriting, the talk with Mother. And the next morning.
 import { W, H, ctx, layer, plate, glow, shade, spotlight, clamp, lerp } from '../view.js';
 import { Page, sample } from '../page.js';
+import { stir } from '../stir.js';
 import * as ui from '../ui.js';
 import * as audio from '../audio.js';
 import { game } from '../game.js';
@@ -33,7 +34,7 @@ export class Room {
     this.onTick?.(dt);
   }
   draw() {
-    const z = this.zoom + (settings.calm ? 0 : .02 * Math.sin(this.time * .11)); this.seen = z; plate(this.img, z, ...this.at); this.under?.(z);
+    const z = this.zoom + (settings.calm ? 0 : .02 * Math.sin(this.time * .11)); this.seen = z; plate(this.img, z, ...this.at); stir(this.img, this.time, z, this.at); this.under?.(z);
     if (this.candle) { const f = .5 + .5 * Math.sin(this.time * 11) * Math.sin(this.time * 4.3 + 1); shade((1 - this.light) * .93 + .07 * f * this.light); const [x, y] = this.candle; glow(x, y, 520, '255,190,110', (.17 + .05 * f) * this.light); }
     this.behind?.(); this.look();
     if (this.sheetIn > 0 && this.page) { const s = this.sheetIn, e = s * s * (3 - 2 * s); shade(.62 * e); this.page.draw((1 - e) * 1000); if (this.candle) glow(W * .78, H * .1, 900, '255,196,120', .10 * this.light); this.above?.(); }

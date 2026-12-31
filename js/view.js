@@ -25,7 +25,7 @@ export async function layer(name, height = H) {
   const mine = age, img = await image(name); try { await img.decode(); } catch { /* old browser: drawn when ready */ }
   if (mine !== age) return new Promise(() => {});
   const s = height / img.naturalHeight, c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s * k); c.height = Math.round(height * k);
-  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); c.k = k; return c;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); c.k = k; c.name = name; return c;
 }
 export function release(...names) { names.forEach(n => files.delete(n)); }
 export async function sheet(name, frames) { const c = await layer(name, 440); c.frames = frames; c.cell = c.width / frames; return c; }
