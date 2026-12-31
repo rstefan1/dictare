@@ -38,6 +38,7 @@ const least = name => name === 'drone' ? floor : name === 'strings' ? floor * .5
 export function bed(level) { const before = floor; floor = level; for (const name of ['drone', 'strings']) { const now = loops.get(name)?.level || 0; if (now < least(name) || now === (name === 'drone' ? before : before * .5)) loop(name, 0, 3); } }
 /** Set how loud a loop is; a loop that reaches zero is let go. */
 export function loop(name, level, fade = 1.5, rate = 1) {
+  if (!level) fade = Math.max(fade, .7);          // nothing is cut off with a knife: even a sudden silence falls for a moment
   level = Math.max(level, least(name));
   let want = loops.get(name);
   if (!want) { if (!level) return; want = { level, fade, rate, node: null }; loops.set(name, want); if (ctx) startLoop(name, want); return; }
@@ -45,19 +46,19 @@ export function loop(name, level, fade = 1.5, rate = 1) {
   Object.assign(want, { level, fade, rate });
   const n = want.node; if (!ctx || !n) { if (!level) loops.delete(name); return; }
   n.gain.gain.setTargetAtTime(level, ctx.currentTime, Math.max(.01, fade / 3)); if (n.source) n.source.playbackRate.setTargetAtTime(rate, ctx.currentTime, .4);
-  if (!level) { loops.delete(name); setTimeout(() => { try { n.source?.stop(); } catch { /* never started */ } n.gain.disconnect(); }, fade * 1000 + 400); }
+  if (!level) { loops.delete(name); setTimeout(() => { try { n.source?.stop(); } catch { /* never started */ } n.gain.disconnect(); }, fade * 2200 + 300); }
 }
 /** The music steps back for a moment, so that a sound that matters is heard. */
 let back = 0;
 function aside(seconds) { const now = ctx.currentTime; if (now + seconds < back) return; back = now + seconds; score.gain.cancelScheduledValues(now); score.gain.setTargetAtTime(.42, now, .03); score.gain.setTargetAtTime(1, back, .45); }
-export async function play(name, { level = 1, pan = 0, rate = 1, from = 0, last = 0 } = {}) {
+export async function play(name, { level = 1, pan = 0, rate = 1, from = 0, last = 0, soft = 0 } = {}) {
   if (!ctx || ctx.state === 'suspended' && !document.hidden && !navigator.userActivation?.hasBeenActive) return null;
   const asked = ctx.currentTime, buffer = await load(name); if (!buffer || ctx.currentTime - asked > .6) return null;
-  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buffer; s.playbackRate.value = rate; g.gain.value = level;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buffer; s.playbackRate.value = rate; g.gain.value = soft ? 0 : level; if (soft) g.gain.setTargetAtTime(level, ctx.currentTime, soft / 3);
   let out = g; if (pan && ctx.createStereoPanner) { out = ctx.createStereoPanner(); out.pan.value = Math.max(-1, Math.min(1, pan)); g.connect(out); }
   s.connect(g); out.connect(room); s.start(0, from); const long = last || (buffer.duration - from) / rate; if (level >= .3 && long > .4 && !STING.includes(name)) aside(Math.min(1.6, long));
   if (last) { g.gain.setTargetAtTime(0, ctx.currentTime + last, .25); s.stop(ctx.currentTime + last + 1.4); }
-  return { stop(fade = .08) { g.gain.setTargetAtTime(0, ctx.currentTime, fade / 3); try { s.stop(ctx.currentTime + fade + .1); } catch { /* over */ } } };
+  return { stop(fade = .08) { fade = Math.max(fade, .3); g.gain.setTargetAtTime(0, ctx.currentTime, fade / 3); try { s.stop(ctx.currentTime + fade * 2.2 + .1); } catch { /* over */ } } };
 }
 /** Decode ahead of a scene, so that a sound that matters is never late. */
 export const ready = names => ctx ? Promise.all(names.map(load)) : preload(names);

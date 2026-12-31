@@ -14,7 +14,7 @@ import { run, save, note } from '../store.js';
 /** A hand writes at night. The lift. Silence. The door. */
 export async function opening() {
   const t = game.text.opening, scene = await enter('room_alone', { candle: [1104, 594] }); audio.ready(['nib1', 'nib2', 'nib3', 'nib4', 'elevator', 'stairs', 'knock', 'hit']); audio.loop('room', .22, 2); audio.loop('candles', .14, 2); scene.goal = 1.12; await game.wait(1.8);
-  scene.page = new Page({ y: 130, h: 760, top: 210, size: 34, gap: 110 }); await game.wait(1.1); const line = scene.page.write(t.note, run.hand, { own: false, speed: 5.2 }); await game.wait(1.4); audio.play('elevator', { level: .62 }); ui.flash(t.lift, 'story', 4200); audio.music(.3, 6); await line; await game.wait(.6);
+  scene.page = new Page({ y: 130, h: 760, top: 210, size: 34, gap: 110 }); await game.wait(1.1); const line = scene.page.write(t.note, run.hand, { own: false, speed: 5.2 }); await game.wait(1.4); const up = scene.time; audio.play('elevator', { level: .62, from: 3.4, soft: 1 }); ui.flash(t.lift, 'story', 4200); audio.music(.3, 6); await line; await game.until(() => scene.time - up > 4.55);        // the lift stops 4.6 s later
   // every sound that matters is also written: with the sound off, this must not look like a game that has stopped
   ui.flash(t.stop, 'alarm', 1900); audio.loop('room', 0, .2); audio.loop('candles', .05, .4); await game.wait(1.7); audio.play('stairs', { level: .55, last: 1.6 }); ui.flash(t.steps, 'alarm', 2200); await game.wait(2.2); audio.hush(.15); await game.wait(.9); scene.lit = .35; audio.play('knock', { level: 1 }); ui.flash(t.knock, 'alarm', 1500); await game.wait(1.5); scene.black = scene.fade = 1; await game.wait(.6); await ui.say('', t.ago); return 'dictation';
 }

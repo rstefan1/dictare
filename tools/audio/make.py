@@ -93,7 +93,7 @@ def riser():
     d=5.5; t=t_(d); b=np.zeros((2,len(t)))
     for v in range(12):
         f0=n_(24+v*1.1); f=f0*2**(np.clip(t/d,0,1)**1.7*rng.uniform(.6,1.1)); ph=2*np.pi*np.cumsum(f)/SR; s=sum(np.sin(k*ph)/k**1.2 for k in range(1,8)); p=rng.random(); b[0]+=s*p; b[1]+=s*(1-p)
-    b*=(t/d)**2.4*(1-.35*(.5+.5*np.sin(2*np.pi*11*t))); b*=np.clip((d-t)/.02,0,1); save('riser',np.hstack([hp(b,70),np.zeros((2,int(.2*SR)))]),.6)
+    b*=(t/d)**2.4*(1-.35*(.5+.5*np.sin(2*np.pi*11*t))); b*=np.clip((d-t)/.35,0,1)**.7; b=hp(b,70); save('riser',np.stack([hall(b[0],1.4,.3,2600)[0],hall(b[1],1.4,.3,2600)[1]]),.6)
 def friction(d,lo,hi,rough):
     t=t_(d); e=np.clip(t/.012,0,1)*np.clip((d-t)/.05,0,1); g=np.abs(lp(noise(d),rough)); g/=g.max(); return bp(noise(d),lo,hi)*(.35+g)*e
 def room(x,g=.12): return hall(np.r_[x,np.zeros(int(.05*SR))],.5,g,5000)
