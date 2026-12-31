@@ -30,8 +30,7 @@ export async function end() {
   await new Promise(done => ui.openPanel(p => { p.append(ui.el('p', q.after, 'place'), ui.el('p', q.ask, 'lead')); const box = ui.el('div', '', 'buttons'); for (const [id, text] of Object.entries(q.answers)) { const b = ui.el('button', text); b.onclick = () => { run.after = id; save(); done(); }; box.append(b); } p.append(box); }, 'cover'));
   return new Promise(done => ui.openPanel(p => {
     p.append(ui.el('p', t.title, 'place')); if (run.before) { const a = ui.el('p', '', 'answers'); a.append(ui.el('span', q.first), ' ', ui.el('b', q.answers[run.before]), ' ', ui.el('span', q.now), ' ', ui.el('b', q.answers[run.after])); p.append(a); }
-    p.append(ui.el('h2', t.myth), ui.el('p', f.myth, 'myth'), ui.el('h2', t.fact)); for (const x of f.facts) p.append(fact(x, t)); const small = fact(f.article, t); small.className = 'small'; p.append(small);
+    p.append(ui.el('h2', t.myth), ui.el('p', f.myth, 'myth'), ui.el('h2', t.fact)); for (const x of f.facts) p.append(ui.el('p', x)); p.append(ui.el('p', f.article, 'small'));
     const box = ui.el('div', '', 'buttons'), again = ui.el('button', t.replay, 'main'), home = ui.el('button', t.home); again.onclick = () => { fresh(); done('home'); }; home.onclick = () => done('cover'); box.append(again, home); p.append(box);
   }, 'end'));
 }
-function fact(x, t) { const p = ui.el('p', x.text + ' '), a = ui.el('a', `${t.source}: ${x.source}`); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(a); return p; }

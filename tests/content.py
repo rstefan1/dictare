@@ -11,8 +11,10 @@ def strings(x):
         for v in x.values(): yield from strings(v)
     elif isinstance(x, list):
         for v in x: yield from strings(v)
-for chapter in facts.values():
-    for f in [*chapter['facts'], chapter['article']]: check(f.get('source') and f.get('url', '').startswith('https://'), f'fact without a source: {f["text"][:50]}')
+sources = json.loads(Path('tests/sources.json').read_text())       # kept out of the game, in the same order as the facts
+for name, chapter in facts.items():
+    known = sources.get(name, {}); check(len(known.get('facts', [])) == len(chapter['facts']) and known.get('article'), f'facts without a source in {name}')
+    for f in [*known.get('facts', []), known.get('article', {})]: check(f.get('source') and f.get('url', '').startswith('https://'), f'incomplete source in {name}: {f}')
 everything = list(strings(text)) + list(strings(facts))
 for s in everything:
     check(not re.search(r'țigar|tigar|fumat|fumea|scrumier|alcool|vodc|țuic|\bvin\b|\bbere\b|coniac', s, re.I), f'forbidden: {s}')

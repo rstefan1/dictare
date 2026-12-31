@@ -1,0 +1,22 @@
+{
+  "creta": {
+    "facts": [
+      {
+        "source": "Radio România Internațional",
+        "url": "https://www.rri.ro/en/features-and-reports/the-history-show/mugur-calinescu-id131422.html"
+      },
+      {
+        "source": "Newsweek România",
+        "url": "https://newsweek.ro/istorie/dosarul-panoul-suspecta-moarte-a-elevului-mugur-calinescu"
+      },
+      {
+        "source": "Spotmedia",
+        "url": "https://spotmedia.ro/stiri/politica/eleva-din-braila-care-a-iesit-razand-de-securitate-rockerii-care-i-au-speriat-pe-securisti-profesorul-care-a-avut-curaj-putem-noi-spune-ca-au-fost-invinsi-interviu"
+      }
+    ],
+    "article": {
+      "source": "Constituția din 1965",
+      "url": "https://www.constitutia.ro/const1965.htm"
+    }
+  }
+}

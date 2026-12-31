@@ -2,10 +2,10 @@
   "creta": {
     "myth": "„Dacă îți vedeai de treabă, nu aveai de ce să te temi.”",
     "facts": [
-      { "text": "În toamna lui 1981, la Botoșani, un elev de 16 ani a scris cu creta pe ziduri. Potrivit unei mărturii difuzate de Radio România, ca să-l găsească au fost analizate peste 47.000 de probe de scris.", "source": "Radio România Internațional", "url": "https://www.rri.ro/en/features-and-reports/the-history-show/mugur-calinescu-id131422.html" },
-      { "text": "La liceul lui s-a ținut o ședință în care a fost pus în discuție în fața profesorilor, cu doi ofițeri de Securitate în sală.", "source": "Newsweek România", "url": "https://newsweek.ro/istorie/dosarul-panoul-suspecta-moarte-a-elevului-mugur-calinescu" },
-      { "text": "Într-un caz din Brăila s-au luat circa 1.000 de probe de scris de la elevi.", "source": "Spotmedia", "url": "https://spotmedia.ro/stiri/politica/eleva-din-braila-care-a-iesit-razand-de-securitate-rockerii-care-i-au-speriat-pe-securisti-profesorul-care-a-avut-curaj-putem-noi-spune-ca-au-fost-invinsi-interviu" }
+      "În toamna lui 1981, la Botoșani, un elev de 16 ani a scris cu creta pe ziduri. Potrivit unei mărturii, ca să-l găsească au fost analizate peste 47.000 de probe de scris.",
+      "La liceul lui s-a ținut o ședință în care a fost pus în discuție în fața profesorilor, cu doi ofițeri de Securitate în sală.",
+      "Într-un caz din Brăila s-au luat circa 1.000 de probe de scris de la elevi."
     ],
-    "article": { "text": "Articolul 28 este citat din Constituția din 1965. Articolul 29 spunea că aceste libertăți nu pot fi folosite „în scopuri potrivnice orînduirii socialiste”.", "source": "Constituția din 1965", "url": "https://www.constitutia.ro/const1965.htm" }
+    "article": "Articolul 28 este citat din Constituția din 1965. Articolul 29 spunea că aceste libertăți nu pot fi folosite „în scopuri potrivnice orînduirii socialiste”."
   }
 }
