@@ -162,7 +162,7 @@ elif KIND=='door':
     if VAR=='father':
         f=person(12,1.76,1.05,hat='fur',m=0,arms='desk',hunch=.2,sit=True,hem=.26); place(f,.80,2.30,rad(100),1,-.36); lamp_cord(.1,1.9,2.25,2.6,17)
     if VAR=='open':
-        for i,(x,y,hh) in enumerate(((-.12,4.0,1.86),(.30,4.45,1.78))): q=person(21+i,hh,1.08,hat='fedora' if i==0 else 'cap',m=0,arms='pocket',hunch=.03,hem=.2); place(q,x,y,math.pi)
+        for i,(x,y,hh) in enumerate(((-.17,4.0,1.86),(.29,4.10,1.76))): q=person(21+i,hh,1.08,hat='fedora' if i==0 else 'fur',m=0,arms='pocket',hunch=.03,hem=.2); place(q,x,y,math.pi)
         spot(0,6.2,2.3,(0,1.0,.2),700,60,.5,.05,(1,.9,.72))
     world((.35,.42,.55),.03); area(0,-1.9,2.3,1.2,.8,5 if VAR!='open' else 3,(rad(40),0,0),(.62,.72,.92)); fog(.05 if VAR!='open' else .022,(0,2.2,1.3),(4.8,8.2,2.5)); expo=1.0 if VAR!='open' else .5
     mark('gapL',(-.45,3.36,.02)); mark('gapR',(.45,3.36,.02)); camera((.05,-1.75,1.42),(0,3.4,1.12),lens=30)
