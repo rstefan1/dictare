@@ -32,7 +32,7 @@ export async function radio() {
   over = true; show = false; note('radio', { words: word, loud: near >= 4.2 }); audio.loop('static', 0, .05); audio.loop('radio', 0, .05); audio.music(0, .1); await game.wait(1.4); audio.play('knock', { level: 1 }); await game.wait(2); audio.loop('pulse', .5, .4); await ui.say('', t.knock);
   scene.fade = 1; await game.wait(1.5); scene.img = await layer('door'); scene.at = [.5, .6]; scene.zoom = 1.02; scene.goal = 1.12; scene.pace = .1; scene.behind = null; scene.fade = 0; await game.wait(1.7); await ui.talk(t.door); await leave(scene); return 'search';
 }
-const SPOTS = { photo: [1060, 547], radio: [532, 690], drawer: [1128, 790], cover: [1623, 645], books: [1735, 300], window: [365, 330] }, ORDER = ['window', 'radio', 'photo', 'drawer', 'cover', 'books'], MOVED = ['photo', 'drawer', 'cover'];
+const SPOTS = { photo: [1060, 547], radio: [532, 735], drawer: [1128, 790], cover: [1623, 645], books: [1735, 300], window: [365, 330] }, ORDER = ['window', 'radio', 'photo', 'drawer', 'cover', 'books'], MOVED = ['photo', 'drawer', 'cover'];
 export async function search() {
   const t = game.text.search, scene = await enter('living_a'), after = await layer('living_b'); audio.ready(['wood', 'door', 'watch', 'cloth', 'hit', 'clock', 'key']); audio.loop('room', .22, 3); audio.loop('clock', .2, 3); await game.wait(1.4); await ui.say('', t.before[0]); await ui.say('', t.before[1]); ui.flash(t.look, 'thought', 4600); await game.wait(5);
   audio.play('door', { level: .6 }); scene.fade = 1; await game.wait(1.8); scene.img = after; audio.loop('clock', .34, 1); audio.music(.25, 6); audio.play('key', { level: .6 }); await game.wait(.9); scene.fade = 0; await game.wait(1.6); await ui.tell(t.after);

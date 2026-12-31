@@ -68,19 +68,19 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 #panel.long { justify-content: flex-start; }
 #panel ul { margin: 0; padding-left: 1.2em; font-size: .8em; columns: 2; column-gap: 2.5em; color: #bdb6a7; }
 #panel.dossier { flex-direction: row; align-items: center; justify-content: safe center; gap: 1.4em; padding: 2% 4%; }
-.leaf { position: relative; width: calc(var(--h) * 1.12); max-height: 94%; overflow: auto; padding: 1.5em 2.2em 1.4em; background: #d9d2c0; color: #1d1c20; font: calc(var(--fs) * .92)/1.4 'Courier New', 'Liberation Mono', monospace; box-shadow: 0 .6em 2em #000; animation: come .4s ease-out; }
+.leaf { position: relative; min-height: calc(var(--h) * .66); width: calc(var(--h) * 1.12); max-height: 94%; overflow: auto; padding: 1.5em 2.2em 1.4em; background: #d9d2c0; color: #1d1c20; font: calc(var(--fs) * .92)/1.4 'Courier New', 'Liberation Mono', monospace; box-shadow: 0 .6em 2em #000; animation: come .4s ease-out; }
 .leaf > * { margin: .35em 0; }
 .leaf h3 { font-size: 1.12em; text-decoration: underline; text-underline-offset: .25em; }
 .leaf p { max-width: none; }
-.leaf.covered { background: #b39f79; padding-block: 4em; }
-.leaf.final { padding-block: 5em; } .leaf.final p { font-size: 1.5em; font-weight: bold; }
+.leaf.covered { background: #b39f79; padding-top: 6em; }
+.leaf.final { padding-top: 12em; } .leaf.final p { font-size: 1.5em; font-weight: bold; }
 .leaf .number { position: absolute; right: 1.4em; top: .7em; margin: 0; }
 .leaf .copy { display: block; color: #6d6455; font-size: .85em; margin: 0; }
 .leaf .photo { display: block; width: calc(var(--h) * .86); max-width: 100%; border: .5em solid #efeadd; box-shadow: 0 .15em .5em rgba(0, 0, 0, .5); rotate: -.7deg; }
 .leaf .script { display: block; width: 100%; height: auto; }
 .leaf .script[width='420'] { width: 45%; }
 .leaf .margin { margin-left: auto; rotate: -4deg; }
-#panel.write { justify-content: flex-end; align-items: center; gap: .5em; padding: 0 8% 3%; }
+#panel.write { justify-content: flex-end; align-items: center; gap: .5em; padding: 0 8% 3%; background: linear-gradient(transparent 56%, rgba(6, 6, 8, .9) 62%); }
 #panel.write textarea { width: min(46em, 90%); font: inherit; color: var(--paper); background: rgba(8, 8, 10, .9); border: 1px solid var(--dim); padding: .5em .8em; resize: none; -webkit-user-select: text; user-select: text; }
 #panel.write .lead { font-size: 1.25em; }
 #panel.end .myth { font-size: 1.25em; font-style: italic; }
@@ -102,3 +102,4 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 @keyframes strike { from { transform: scaleX(0); } }
 .calm * { animation-duration: .01s !important; transition-duration: .01s !important; }
 #panel { touch-action: pan-y; }
+@media (max-height: 480px) { .leaf { padding: .8em 1.6em; font-size: calc(var(--fs) * .84); } .leaf .photo { width: calc(var(--h) * .74); } .leaf.final { padding-top: 6em; } .leaf.covered { padding-top: 3em; } }
