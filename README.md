@@ -5,7 +5,7 @@ Matei, 13 at the start and 14 at the end, is in lower secondary school and takes
 
 The game is in Romanian and English; the button on the first page changes the language, and `?lang=en` opens it in English. Matei, his family and the town are invented; the source of every historical fact shown to the player is in `tests/sources.json`.
 
-**Status:** complete: an opening, seven chapters and the file, planned for about 50 minutes. A lesson page in Romanian is in `PROFESORI.md`.
+**Status:** complete: an opening, seven chapters and the file, planned for about 50 minutes.
 
 ## Play locally
 
