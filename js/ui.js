@@ -1,0 +1,50 @@
+// Everything that is read or pressed is HTML above the drawing, so it stays sharp and reachable by keyboard.
+const $ = s => document.querySelector(s);
+const caption = $('#caption'), who = $('#who'), line = $('#line'), choices = $('#choices'), strip = $('#strip'), act = $('#act'), hide = $('#hide'), whispers = $('#whispers'), panel = $('#panel'), next = $('#next');
+let T = null, waiting = null, timer = 0;
+export const setText = text => { T = text; next.textContent = T.advance; };
+function show(name, text, kind) { who.textContent = name || ''; line.textContent = text; caption.className = kind; caption.hidden = false; caption.style.animation = 'none'; void caption.offsetWidth; caption.style.animation = ''; }
+/** A line that waits for the reader. */
+export function say(name, text, kind = name ? 'speech' : 'story') {
+  clearTimeout(timer); show(name, text, kind); next.hidden = false;
+  return new Promise(done => { const since = performance.now(); waiting = () => { if (performance.now() - since < 260) return; waiting = null; next.hidden = true; caption.hidden = true; done(); }; });
+}
+export async function talk(lines) { for (const [name, text] of lines) await say(name, text); }
+export async function tell(lines) { for (const text of [].concat(lines)) await say('', text); }
+/** A line that leaves by itself, for moments when the hands are busy. */
+export function flash(text, kind = 'story', ms = 1700 + text.length * 62) {
+  if (waiting) return; clearTimeout(timer); show('', text, kind); next.hidden = true; timer = setTimeout(() => { if (!waiting) caption.hidden = true; }, ms);
+}
+export const advance = () => { if (!waiting) return false; waiting(); return true; };
+export const busy = () => !!waiting || !choices.hidden || !panel.hidden;
+export function clear() { clearTimeout(timer); waiting = null; caption.hidden = choices.hidden = strip.hidden = act.hidden = hide.hidden = panel.hidden = true; next.hidden = true; whispers.textContent = ''; panel.className = ''; }
+/** Options: [{ id, text, cut }]. A cut option was thought, but can no longer be said. */
+export function choose(options, thought = '') {
+  clearTimeout(timer); if (thought) { show('', thought, 'thought'); next.hidden = true; } else caption.hidden = true;
+  choices.textContent = ''; choices.hidden = false;
+  return new Promise(done => {
+    options.forEach((o, i) => {
+      const b = document.createElement('button'); b.textContent = o.text; b.className = 'choice'; b.style.setProperty('--i', i);
+      if (o.cut) { b.classList.add('cut'); b.disabled = true; } else b.onclick = () => { choices.hidden = true; caption.hidden = true; done(o.id); };
+      if (o.draw) { b.textContent = ''; b.append(o.draw); b.setAttribute('aria-label', o.text); }
+      choices.append(b);
+    });
+    choices.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+  });
+}
+export function typing(text, count) {
+  if (text === null) { strip.hidden = true; return; }
+  strip.hidden = false; strip.innerHTML = '';
+  const a = document.createElement('b'), n = document.createElement('u'), z = document.createElement('span'); a.textContent = text.slice(0, count); n.textContent = text.slice(count, count + 1); z.textContent = text.slice(count + 1); strip.append(a, n, z);
+}
+export function button(which, label, key) { const b = which === 'act' ? act : hide; if (!label) { b.hidden = true; return; } if (b.dataset.label !== label) { b.dataset.label = label; b.innerHTML = ''; const k = document.createElement('kbd'); k.textContent = key; b.append(k, label); } b.hidden = false; }
+/** Words overheard in the street, placed where they come from. x and y are parts of the picture, 0 to 1. */
+export function whisper(text, x, y, ms = 1500 + text.length * 70) {
+  const p = document.createElement('p'); p.textContent = text; p.style.left = Math.max(17, Math.min(83, x * 100)) + '%'; p.style.top = y * 100 + '%'; whispers.append(p);
+  setTimeout(() => p.classList.add('gone'), ms); setTimeout(() => p.remove(), ms + 700); return ms;
+}
+export const quiet = () => { whispers.textContent = ''; };
+export function openPanel(build, kind = '') { panel.textContent = ''; panel.className = kind; build(panel); panel.hidden = false; panel.scrollTop = 0; panel.querySelector('button,input')?.focus({ preventScroll: true }); }
+export function closePanel() { panel.hidden = true; panel.className = ''; }
+export function el(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+export const buttons = { act, hide, next };
