@@ -39,7 +39,7 @@ export async function yard() {
 // the raised hands, in the order in which they go up: [x, y, size of the piece]; Edith and the player come last
 const HANDS_UP = [[1059, 447, 80], [1465, 448, 90], [561, 446, 90], [1773, 495, 120], [953, 456, 80], [1365, 448, 90], [658, 447, 90], [1457, 465, 100], [446, 493, 120], [1075, 465, 90], [578, 464, 100], [1581, 466, 100], [182, 548, 230], [1607, 495, 120], [457, 464, 100], [1102, 494, 110], [288, 492, 120], [1134, 551, 230]];
 export async function vote() {
-  await title(2); const t = game.text.vote, scene = await enter('class1'), up = await layer('class1_hands'), pick = run.pick; scene.over = up; scene.people({ matei: [830, 620], radu: [1062, 620], principal: [1520, 450, t.from.principal] }); audio.ready(['claps', 'door', 'cloth', 'clock', 'page', 'stamp', 'chalk1', 'chalk2', 'chalk3']); audio.loop('room', .12, 3); audio.loop('murmur', .08, 3);
+  await title(2); const t = game.text.vote, scene = await enter('class1'), up = await layer('class1_hands'), pick = run.pick; scene.over = up; scene.voices({ matei: [830, 620], radu: [1062, 620], principal: [1520, 450, t.from.principal] }); audio.ready(['claps', 'door', 'cloth', 'clock', 'page', 'stamp', 'chalk1', 'chalk2', 'chalk3']); audio.loop('room', .12, 3); audio.loop('murmur', .08, 3);
   await game.wait(1.3); await ui.say('', t.intro); await ui.talk(t.talk);
   pick.vote = await ui.choose([{ id: 'edith', text: `${t.edith}: ${t.why.edith}` }, { id: 'sorin', text: `${t.sorin}: ${t.why.sorin}` }], t.pick);
   const ballot = () => new Page({ x: 560, y: 300, w: 800, h: 430, ruled: false, top: 250, left: 190, size: 62, tilt: -.03, seed: 7 });

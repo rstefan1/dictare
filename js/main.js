@@ -13,7 +13,7 @@ import { radio, search, supper } from './scenes/flat.js';
 import { empty, man, nothing } from './scenes/friend.js';
 import { lift, coat, question, meeting, desk } from './scenes/taken.js';
 import { file, last } from './scenes/file.js';
-import { image } from './view.js';
+import { image, turn } from './view.js';
 
 const SCENES = {
   cover, credits, opening, dictation, yard, card1: card('dictarea', 'vote'), vote, card2: card('vot', 'queue'), queue, bread, article, letter, office, card3: card('frig', 'radio'), radio, search, supper, card4: card('volum', 'empty', true),
@@ -28,15 +28,19 @@ const PICTURES = {
 const ORDER = Object.keys(PICTURES), LATE = ['lift', 'coat', 'question', 'meeting', 'desk', 'card7', 'file', 'last', 'end'];
 const json = path => fetch(path).then(r => r.json());
 const loading = document.querySelector('#loading');
+/** A scene that is played again starts with the fear and the record it had the first time. */
+function begin(name) {
+  const m = run.mark; if (m?.scene === name) { run.fear = m.fear; run.file.length = Math.min(run.file.length, m.file); } else run.mark = { scene: name, fear: run.fear, file: run.file.length }; run.scene = name;
+}
 async function play(name) {
   while (true) {
-    audio.bed(LATE.includes(name) ? .4 : name === 'opening' ? .3 : name === 'cover' || name === 'credits' ? .34 : .16);
-    if (run && name !== 'cover' && name !== 'credits') { run.scene = name; save(); }
+    const at = ++game.token; turn(); audio.bed(LATE.includes(name) ? .4 : name === 'opening' ? .3 : name === 'cover' || name === 'credits' ? .34 : .16);
+    if (run && name !== 'cover' && name !== 'credits') { begin(name); save(); }
     const slow = setTimeout(() => { loading.hidden = false; }, 350);
-    if (PICTURES[name]) await Promise.all(PICTURES[name].map(image));
-    clearTimeout(slow); loading.hidden = true;
+    for (let ok = false; !ok && PICTURES[name];) { try { await Promise.all(PICTURES[name].map(image)); ok = true; } catch { await new Promise(done => setTimeout(done, 1500)); if (at !== game.token) break; } }       // the network may come back
+    clearTimeout(slow); if (at !== game.token) return; loading.hidden = true;
     PICTURES[ORDER[ORDER.indexOf(name) + 1]]?.forEach(p => image(p).catch(() => {}));       // the next place arrives while this one is played
-    const at = ++game.token, next = await SCENES[name](); if (at !== game.token) return; name = next;
+    const next = await SCENES[name](); if (at !== game.token) return; name = next;
   }
 }
 game.menu = () => {
@@ -47,7 +51,7 @@ game.menu = () => {
   const row = ui.el('div', '', 'buttons'), back = ui.el('button', t.close, 'main'), out = ui.el('button', t.exit); back.onclick = closeMenu; out.onclick = () => { closeMenu(); audio.hush(.5); play('cover'); }; row.append(back, out); box.append(row); box.showModal(); back.focus();
 };
 const change = () => { applySettings(); save(); };
-function closeMenu() { document.querySelector('#menu').close(); game.paused = false; audio.pause(false); }
+function closeMenu() { document.querySelector('#menu').close(); game.paused = false; audio.pause(false); document.activeElement?.blur?.(); document.querySelector('#choices:not([hidden]) button:not(:disabled), #panel:not([hidden]) button')?.focus({ preventScroll: true }); }
 document.querySelector('#menu').addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
 document.querySelector('#gear').onclick = () => { audio.unlock(); game.menu(); };
 if (location.hostname === 'localhost') Object.assign(window, { game, stats, play, run: () => run });      // for the tests

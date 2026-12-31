@@ -21,13 +21,13 @@ export async function radio() {
   };
   scene.behind = () => { const f = .5 + .5 * Math.sin(scene.time * 7) * Math.sin(scene.time * 2.3), [x, y] = scene.spot(761, 690); glow(x, y, 330, '255,186,96', (.16 + .06 * f) * (over ? 0 : .5 + vol)); };
   scene.onTick = dt => {
-    if (over || ui.busy()) return; time += dt; vol = clamp(vol + game.input.dir * .34 * dt); const s = safe(), good = Math.abs(vol - s) < width, loud = vol > s + width;
+    if (over || ui.busy()) return; time += dt; vol = clamp(vol + game.input.dir * .34 * dt); scene.x = bar.x + bar.w * vol; const s = safe(), good = Math.abs(vol - s) < width, loud = vol > s + width;
     audio.loop('static', Math.round(vol * 26) / 100 + .02, .15); audio.loop('radio', good || loud ? Math.round(vol * 100) / 130 : 0, .15);
     if (good) { heard += dt; if (heard > 2.1 && word < t.words.length) { heard = 0; ui.whisper(t.words[word], .32 + .13 * (word % 4), .30 + .1 * (word % 3), 2600); word++; } } 
     if (loud) { if (!stopped) { stopped = 1; audio.play('watch', { level: .3 }); ui.flash(t.loud, 'alarm', 2400); } near += dt; } else { stopped = 0; near = Math.max(0, near - dt * .25); if ((steps -= dt) < 0) { steps = 5.2; audio.play('passer', { level: .16, rate: .75, last: 2.6 }); } }
     audio.music(.12 + Math.min(.6, near * .22), .8);
   };
-  scene.aim = () => { const d = safe() - vol; return over || Math.abs(d) < .03 ? 0 : Math.sign(d); }; ui.flash(t.how, 'story', 7000);
+  scene.sx = v => v; scene.aim = () => { const d = safe() - vol; return over || Math.abs(d) < .03 ? 0 : Math.sign(d); }; ui.flash(t.how, 'story', 7000);
   while (word < t.words.length && near < 4.2) { await game.until(() => word >= 2 * (told + 1) || near >= 4.2); if (told < 2 && near < 4.2) { await game.wait(1.2); show = false; await ui.talk(t.story[told]); show = true; } told++; }
   over = true; show = false; note('radio', { words: word, loud: near >= 4.2 }); audio.loop('static', 0, .05); audio.loop('radio', 0, .05); audio.music(0, .1); await game.wait(1.4); audio.play('knock', { level: 1 }); await game.wait(2); audio.loop('pulse', .5, .4); await ui.say('', t.knock);
   scene.fade = 1; await game.wait(1.5); scene.img = await layer('door'); scene.at = [.5, .6]; scene.zoom = 1.02; scene.goal = 1.12; scene.pace = .1; scene.behind = null; scene.fade = 0; await game.wait(1.7); await ui.talk(t.door); await leave(scene); return 'search';

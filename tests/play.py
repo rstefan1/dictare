@@ -26,6 +26,7 @@ def play(browser, way, part):
         nonlocal held, hiding
         if touch: page.mouse.up()
         elif held: key.up(held)
+        if hiding and touch: page.locator('#hide').dispatch_event('pointerup')
         if hiding and not touch: key.up(' ')
         held = None; hiding = False
     def steer(want):

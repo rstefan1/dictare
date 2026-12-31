@@ -92,7 +92,7 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 .leaf p { max-width: none; }
 .leaf.covered { background: #b39f79; padding-top: 6em; }
 .leaf.final { padding-top: 12em; } .leaf.final p { font-size: 1.5em; font-weight: bold; }
-.leaf .number { position: absolute; right: 1.4em; top: .7em; margin: 0; }
+.leaf .folio { position: absolute; right: 1.4em; top: .7em; margin: 0; }
 .leaf .copy { display: block; color: #6d6455; font-size: .85em; margin: 0; }
 .leaf .photo { display: block; width: calc(var(--h) * .86); max-width: 100%; border: .5em solid #efeadd; box-shadow: 0 .15em .5em rgba(0, 0, 0, .5); rotate: -.7deg; }
 .leaf .script { display: block; width: 100%; height: auto; }

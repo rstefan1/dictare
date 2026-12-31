@@ -13,7 +13,7 @@ export class Room {
   /** Where a point of the picture is on the screen now. */
   spot(x, y) { const z = this.seen || this.zoom; return [x * z - (W * z - W) * this.at[0], y * z - (H * z - H) * this.at[1]]; }
   /** Who stands where in the picture; behind a sheet of paper nobody can be pointed at. */
-  people(places) { ui.cast(places, (x, y) => this.sheetIn > .3 && this.page && !this.away ? null : this.spot(x, y)); }
+  voices(places) { ui.cast(places, (x, y) => this.sheetIn > .3 && this.page && !this.away ? null : this.spot(x, y)); }
   /** The light stays on the one who speaks. */
   look() {
     const at = ui.speaker(); if (at) this.eye = at; this.heed = clamp((this.heed || 0) + (at ? 1 : -1) * (this.dt || .016) * 2.4); if (!this.heed || !this.eye) return;

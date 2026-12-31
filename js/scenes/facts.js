@@ -4,7 +4,7 @@ import { layout, chalk } from '../hand.js';
 import * as ui from '../ui.js';
 import * as audio from '../audio.js';
 import { game } from '../game.js';
-import { run, settings } from '../store.js';
+import { run, save, settings } from '../store.js';
 
 /** How each fact is shown: a picture far behind it, or marks that can be counted, one for each pupil or sheet. */
 const STAGING = {
@@ -62,7 +62,7 @@ function grown(text, part) {
 }
 async function beat(stage, fact, how, label, ends) {
   if (how.image !== undefined) await stage.picture(how.image); if (how.marks) { stage.img = null; stage.spread(how.marks); } stage.dimTo = how.dim ?? .62; if (how.one) stage.faintTo = .3; else if (!how.marks) stage.marks = null;
-  const big = ui.el('p', '', 'number' + (fact.big.length > 7 ? ' words' : '') + (how.red ? ' red' : '')), unit = ui.el('p', fact.unit, 'unit'), text = ui.el('p', '', 'fact' + (fact.big ? '' : ' alone')), box = ui.el('div', '', 'buttons'), parts = fact.text.split(/(?<=[.”]) (?=[A-ZĂÂÎȘȚ])/).map(s => ui.el('span', s)); let over;
+  const big = ui.el('p', '', 'number' + (fact.big.length > 7 ? ' words' : '') + (how.red ? ' red' : '')), unit = ui.el('p', fact.unit, 'unit'), text = ui.el('p', '', 'fact' + (fact.big ? '' : ' alone')), box = ui.el('div', '', 'buttons'), parts = fact.text.replace(/([.”]) (?=[A-ZĂÂÎȘȚ])/g, '$1\n').split('\n').map(s => ui.el('span', s)); let over;
   const pressed = new Promise(done => { over = done; }); parts.forEach((p, i) => { if (i) text.append(' '); text.append(p); }); for (const [name, value, main] of ends) { const b = ui.el('button', name, main ? 'main' : ''); b.onclick = () => over(value); box.append(b); } box.style.visibility = 'hidden';
   ui.openPanel(p => { p.append(ui.el('h2', label)); if (fact.big) p.append(big); if (fact.unit) p.append(unit); p.append(text, box); }, 'beat'); unit.style.visibility = 'hidden';
   if (how.marks) {
@@ -82,7 +82,7 @@ async function tell(stage, name, list, label, ends) {
 export const card = (name, next, pause) => async () => {
   const t = game.text.card, f = game.facts[name], stage = new Stage(); game.enter(stage); audio.ready(['hit', 'stamp', 'chalk5', 'riser', 'theme_low', 'page']); audio.music(.28, 2); await stage.picture(STAGING[name].image);
   ui.openPanel(p => p.append(ui.el('h2', t.myth), ui.el('p', f.myth, 'unseen')), 'beat today'); await game.wait(.7); await saying(stage, f.myth);
-  const answer = await tell(stage, name, f.facts, t.fact, [[t.next, true, true], ...(pause ? [[t.stop, false]] : [])]); audio.play('theme_low', { level: .4 }); if (!answer) { run.scene = next; return 'cover'; } return next;
+  const answer = await tell(stage, name, f.facts, t.fact, [[t.next, true, true], ...(pause ? [[t.stop, false]] : [])]); audio.play('theme_low', { level: .4 }); if (!answer) { run.scene = next; save(); return 'cover'; } return next;
 };
 /** The real children, at the end. */
 export async function children(t) { const stage = new Stage(); game.enter(stage); audio.ready(['hit', 'stamp']); await stage.picture(STAGING.children.image); await tell(stage, 'children', t.people, t.real, [[t.next, true, true]]); return stage; }

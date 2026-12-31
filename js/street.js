@@ -68,6 +68,7 @@ export class Street {
     this.time += dt; const input = game.input; this.black = clamp(this.black + (this.fade - this.black) * Math.min(1, dt * 2.2) + Math.sign(this.fade - this.black) * dt * .15);
     if (Math.abs(this.black - this.fade) < .02) this.black = this.fade;
     let speed = 0, run_ = false;
+    if (this.back && this.target && input.hide && this.hideAt !== null && !this.locked) { this.target = null; this.back = false; }       // he changes his mind on the way to the wall
     if (this.target) {
       const d = this.target.x - this.x; speed = Math.sign(d) * this.target.speed; run_ = this.target.mode === 'run';
       if (Math.abs(d) <= this.target.speed * dt) { this.x = this.target.x; const t = this.target; this.target = null; speed = 0; t.done(); }
@@ -98,7 +99,7 @@ export class Street {
   }
   foot(run_) { audio.play('walk', { level: run_ ? .42 : .22, from: [0, .62, 1.22, 1.85][Math.floor(Math.random() * 4)], last: .3, rate: .95 + Math.random() * .12, pan: this.pan(this.x) * .6 }); }
   /** Back to the wall after hiding. */
-  resume() { const x = this.wall.hand() - .44; if (Math.abs(x - this.x) > .7) { this.walkTo(x, 4.2, 'run').then(() => { if (this.writing) { this.mode = 'write'; this.dir = 1; } }); return false; } this.x += (x - this.x) * .12; this.mode = 'write'; this.dir = 1; return true; }
+  resume() { const x = this.wall.hand() - .44; if (Math.abs(x - this.x) > .7) { this.back = true; this.walkTo(x, 4.2, 'run').then(() => { this.back = false; if (this.writing) { this.mode = 'write'; this.dir = 1; } }); return false; } this.x += (x - this.x) * .12; this.mode = 'write'; this.dir = 1; return true; }
   pickSpot() {
     if (this.locked || this.writing || ui.busy()) { if (this.near) { this.near = null; ui.button('act', null); } return; }
     const s = this.spots.find(o => !o.done && Math.abs(o.x - this.x) < (o.reach || .8)) || null;

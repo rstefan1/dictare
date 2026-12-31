@@ -32,7 +32,7 @@ export async function end() {
   const t = game.text.end, q = game.text.poll, scene = { update() {}, draw() { ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, W, H); } }; game.enter(scene); audio.music(.24, 3); if (run.before) for (const s of [.5, 1.9]) game.wait(s).then(() => audio.play('hit', { level: .6 }));
   return new Promise(done => ui.openPanel(p => {
     p.append(ui.el('p', q.ask, 'lead')); if (run.before) { const a = ui.el('dl', '', 'answers'); for (const [when, what] of [[q.first, run.before], [q.now, run.after]]) { const pair = ui.el('div'); pair.append(ui.el('dt', when), ui.el('dd', q.answers[what])); a.append(pair); } p.append(a); }
-    const box = ui.el('div', '', 'buttons'), again = ui.el('button', t.replay, 'main'), home = ui.el('button', t.home), more = ui.el('button', game.text.credits.open); again.onclick = () => { fresh(); done('opening'); }; home.onclick = () => done('cover'); more.onclick = () => done('credits'); box.append(again, home, more); p.append(box);
+    const box = ui.el('div', '', 'buttons'), again = ui.el('button', t.replay, 'main'), home = ui.el('button', t.home), more = ui.el('button', game.text.credits.open); again.onclick = () => { fresh(); ask(done); }; home.onclick = () => done('cover'); more.onclick = () => done('credits'); box.append(again, home, more); p.append(box);
   }, 'end'));
 }
 /** What is invented, what is real, and whose recordings are heard. */

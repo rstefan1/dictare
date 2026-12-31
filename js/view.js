@@ -14,12 +14,16 @@ let quality = 1;
 export function slower() { if (quality < 1) return false; quality = .75; const old = k; resize(); return old !== k; }
 const files = new Map();
 export function image(name) {
-  if (!files.has(name)) files.set(name, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Missing picture: ' + name)); i.src = `assets/img/${name}.webp`; }));
+  if (!files.has(name)) files.set(name, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { files.delete(name); no(new Error('Missing picture: ' + name)); }; i.src = `assets/img/${name}.webp`; }));
   return files.get(name);
 }
+let age = 0;
+/** A new scene begins: whatever an abandoned one is still waiting for never comes. */
+export const turn = () => { age++; };
 /** A copy already at the size of the canvas: drawing it costs almost nothing. */
 export async function layer(name, height = H) {
-  const img = await image(name); try { await img.decode(); } catch { /* old browser: drawn when ready */ }
+  const mine = age, img = await image(name); try { await img.decode(); } catch { /* old browser: drawn when ready */ }
+  if (mine !== age) return new Promise(() => {});
   const s = height / img.naturalHeight, c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s * k); c.height = Math.round(height * k);
   const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); c.k = k; return c;
 }

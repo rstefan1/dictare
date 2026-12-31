@@ -36,7 +36,7 @@ export async function file() {
   for (const [i, q] of pages.entries()) {
     const shot = q.photo ? await photo(q.photo, q.wall) : null; audio.play('page', { level: .5 }); audio.music(.15 + .042 * i, 2); if (q.end) { audio.play('hit', { level: .8 }); audio.play('stamp', { level: .9 }); } if (shot) { game.wait(.35).then(() => audio.play('shutter', { level: .5, last: .9 })); audio.play('watch', { level: .62 }); }
     await new Promise(done => ui.openPanel(box => {
-      const leaf = ui.el('article', '', 'leaf' + (q.cover ? ' covered' : '')); leaf.append(ui.el('span', t.copy, 'copy'), ui.el('span', `${t.page} ${i + 1}`, 'number'), ui.el('h3', q.title)); if (shot) leaf.append(shot); if (q.script) leaf.append(script(q.script[0], q.script[1], { size: q.script[2], colour: q.blue ? '#2b3f6b' : '#1b1a22' }));
+      const leaf = ui.el('article', '', 'leaf' + (q.cover ? ' covered' : '')); leaf.append(ui.el('span', t.copy, 'copy'), ui.el('span', `${t.page} ${i + 1}`, 'folio'), ui.el('h3', q.title)); if (shot) leaf.append(shot); if (q.script) leaf.append(script(q.script[0], q.script[1], { size: q.script[2], colour: q.blue ? '#2b3f6b' : '#1b1a22' }));
       if (q.margin) { const m = script(p.note.margin, HANDS.officer, { size: 24, colour: '#b3161b', width: 420 }); m.classList.add('margin'); leaf.append(m); } if (q.beside) leaf.append(ui.el('p', q.beside, 'typed'), script('Matei', run.hand, { size: 30, width: 420 })); for (const l of q.lines || []) leaf.append(ui.el('p', l)); if (q.end) leaf.classList.add('final');
       const on = ui.el('button', q.end ? game.text.advance : t.turn, 'main'); on.onclick = done; box.append(leaf, on);
     }, 'dossier'));
