@@ -1,4 +1,63 @@
 {
+  "you": "you",
+  "cast": {
+    "matei": {
+      "name": "Matei",
+      "role": ""
+    },
+    "radu": {
+      "name": "Radu",
+      "role": "your desk mate"
+    },
+    "sorin": {
+      "name": "Sorin",
+      "role": "a classmate"
+    },
+    "teacher": {
+      "name": "Teacher",
+      "role": ""
+    },
+    "principal": {
+      "name": "Principal",
+      "role": ""
+    },
+    "man": {
+      "name": "The man",
+      "role": ""
+    },
+    "officer": {
+      "name": "Officer",
+      "role": "from the Securitate"
+    },
+    "mother": {
+      "name": "Mother",
+      "role": ""
+    },
+    "father": {
+      "name": "Father",
+      "role": ""
+    },
+    "grandfather": {
+      "name": "Grandfather",
+      "role": ""
+    },
+    "ana": {
+      "name": "Ana",
+      "role": "your sister"
+    },
+    "neighbor": {
+      "name": "Neighbor",
+      "role": "from the floor below"
+    },
+    "pupil": {
+      "name": "A student",
+      "role": ""
+    },
+    "voice": {
+      "name": "A voice",
+      "role": ""
+    }
+  },
   "chapters": {
     "1": {
       "title": "The dictation",
@@ -224,7 +283,10 @@
       ]
     ],
     "taken": "The principal left with the box under his arm. With all the ballots.",
-    "struck": "It isn't fair."
+    "struck": "It isn't fair.",
+    "from": {
+      "principal": "from the doorway"
+    }
   },
   "queue": {
     "intro": [

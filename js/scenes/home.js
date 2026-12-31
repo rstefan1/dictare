@@ -10,6 +10,15 @@ import { title } from './title.js';
 
 export class Room {
   constructor(img) { this.img = img; this.time = 0; this.black = 1; this.fade = 0; this.light = 1; this.lit = 1; this.page = null; this.sheetIn = 0; this.zoom = 1.04; this.at = [.5, .55]; }
+  /** Where a point of the picture is on the screen now. */
+  spot(x, y) { const z = this.seen || this.zoom; return [x * z - (W * z - W) * this.at[0], y * z - (H * z - H) * this.at[1]]; }
+  /** Who stands where in the picture; behind a sheet of paper nobody can be pointed at. */
+  people(places) { ui.cast(places, (x, y) => this.sheetIn > .3 && this.page && !this.away ? null : this.spot(x, y)); }
+  /** The light stays on the one who speaks. */
+  look() {
+    const at = ui.speaker(); if (at) this.eye = at; this.heed = clamp((this.heed || 0) + (at ? 1 : -1) * (this.dt || .016) * 2.4); if (!this.heed || !this.eye) return;
+    const [x, y] = this.spot(...this.eye), g = ctx.createRadialGradient(x, y, 90, x, y, 760); g.addColorStop(0, 'rgba(4,4,6,0)'); g.addColorStop(1, `rgba(4,4,6,${.62 * this.heed})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); glow(x, y, 430, '232,226,212', .2 * this.heed);
+  }
   key(c) {
     if (!this.page?.next) return false; const ok = this.page.key(c);
     if (ok) { this.sound(); ui.typing(this.page.now.text, this.page.asked); this.idle = 0; } else if (ok === false) audio.play('nib3', { level: .5, rate: .6 }); return ok !== null;
@@ -25,9 +34,9 @@ export class Room {
     this.onTick?.(dt);
   }
   draw() {
-    const z = this.zoom + (settings.calm ? 0 : .02 * Math.sin(this.time * .11)); plate(this.img, z, ...this.at); this.under?.(z);
+    const z = this.zoom + (settings.calm ? 0 : .02 * Math.sin(this.time * .11)); this.seen = z; plate(this.img, z, ...this.at); this.under?.(z);
     if (this.candle) { const f = .5 + .5 * Math.sin(this.time * 11) * Math.sin(this.time * 4.3 + 1); shade((1 - this.light) * .93 + .07 * f * this.light); const [x, y] = this.candle; glow(x, y, 520, '255,190,110', (.17 + .05 * f) * this.light); }
-    this.behind?.();
+    this.behind?.(); this.look();
     if (this.sheetIn > 0 && this.page) { const s = this.sheetIn, e = s * s * (3 - 2 * s); shade(.62 * e); this.page.draw((1 - e) * 1000); if (this.candle) glow(W * .78, H * .1, 900, '255,196,120', .10 * this.light); this.above?.(); }
     this.last?.(); shade(this.black);
   }

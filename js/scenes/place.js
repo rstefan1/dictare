@@ -9,9 +9,7 @@ import { settings } from '../store.js';
 export class Place extends Room {
   constructor(img) { super(img); this.zoom = this.goal = 1.02; this.pace = .25; this.over = null; this.mix = this.mixTo = 0; this.speed = .8; this.tiles = []; }
   update(dt) { super.update(dt); const d = this.goal - this.zoom; if (d) this.zoom = Math.abs(d) < .0005 ? this.goal : this.zoom + d * Math.min(1, dt * (settings.calm ? 9 : this.pace)); if (this.over) this.mix = clamp(this.mix + Math.sign(this.mixTo - this.mix) * dt * this.speed); for (const t of this.tiles) t.a = Math.min(1, t.a + dt * 4); }
-  /** Where a point of the picture is on the screen now. */
-  spot(x, y) { const z = this.seen || this.zoom; return [x * z - (W * z - W) * this.at[0], y * z - (H * z - H) * this.at[1]]; }
-  under(z) { this.seen = z; if (this.over && this.mix > 0) { ctx.globalAlpha = this.mix; plate(this.over, z, ...this.at); ctx.globalAlpha = 1; } for (const t of this.tiles) { const [x, y] = this.spot(t.x, t.y); ctx.globalAlpha = t.a; ctx.drawImage(t.c, x, y, t.w * z, t.h * z); } ctx.globalAlpha = 1; this.paint?.(z); }
+  under(z) { if (this.over && this.mix > 0) { ctx.globalAlpha = this.mix; plate(this.over, z, ...this.at); ctx.globalAlpha = 1; } for (const t of this.tiles) { const [x, y] = this.spot(t.x, t.y); ctx.globalAlpha = t.a; ctx.drawImage(t.c, x, y, t.w * z, t.h * z); } ctx.globalAlpha = 1; this.paint?.(z); }
   /** Let a piece of another drawing of the same room appear: one raised hand. */
   show(img, x, y, w = 130, h = 247) {
     const c = document.createElement('canvas'), k = img.k; c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); const g = c.getContext('2d'), X = x - w / 2, Y = y - h * .36; g.drawImage(img, -X * k, -Y * k);

@@ -7,7 +7,7 @@ export const game = { scene: null, text: null, facts: null, input: { dir: 0, hid
 /** A pause measured by the clock of the game: it stands still while the menu is open, and dies with its scene. */
 game.wait = seconds => new Promise(done => game.timers.push({ left: seconds, done }));
 game.until = test => new Promise(done => game.timers.push({ test, done }));
-game.enter = scene => { game.timers.length = 0; ui.clear(); game.scene = scene; game.input.dir = 0; game.input.hide = game.input.hold = false; keys.clear(); held = null; };
+game.enter = scene => { game.timers.length = 0; ui.clear(); ui.cast(null); game.scene = scene; game.input.dir = 0; game.input.hide = game.input.hold = false; keys.clear(); held = null; };
 const keys = new Set(); let held = null;
 const LEFT = ['ArrowLeft'], RIGHT = ['ArrowRight'];
 function steer() {

@@ -1,4 +1,63 @@
 {
+  "you": "tu",
+  "cast": {
+    "matei": {
+      "name": "Matei",
+      "role": ""
+    },
+    "radu": {
+      "name": "Radu",
+      "role": "colegul de bancă"
+    },
+    "sorin": {
+      "name": "Sorin",
+      "role": "coleg de clasă"
+    },
+    "teacher": {
+      "name": "Diriginta",
+      "role": ""
+    },
+    "principal": {
+      "name": "Directorul",
+      "role": ""
+    },
+    "man": {
+      "name": "Omul",
+      "role": ""
+    },
+    "officer": {
+      "name": "Ofițerul",
+      "role": "de la Securitate"
+    },
+    "mother": {
+      "name": "Mama",
+      "role": ""
+    },
+    "father": {
+      "name": "Tata",
+      "role": ""
+    },
+    "grandfather": {
+      "name": "Bunicul",
+      "role": ""
+    },
+    "ana": {
+      "name": "Ana",
+      "role": "sora ta"
+    },
+    "neighbor": {
+      "name": "Vecina",
+      "role": "de la etajul de jos"
+    },
+    "pupil": {
+      "name": "Un elev",
+      "role": ""
+    },
+    "voice": {
+      "name": "O voce",
+      "role": ""
+    }
+  },
   "chapters": {
     "1": {
       "title": "Dictarea",
@@ -224,7 +283,10 @@
       ]
     ],
     "taken": "Directorul a plecat cu cutia sub braț. Cu toate biletele.",
-    "struck": "Nu e drept."
+    "struck": "Nu e drept.",
+    "from": {
+      "principal": "din ușă"
+    }
   },
   "queue": {
     "intro": [
