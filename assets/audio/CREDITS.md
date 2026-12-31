@@ -42,3 +42,4 @@ Licences: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 
 | `stairs.mp3` | Steps on a staircase | [Stairs.wav](https://freesound.org/s/138462/), campl, CC BY 3.0 |
 | `wood.mp3` | A wooden drawer | [Drawer Open and Close](https://freesound.org/s/413284/), Timmeh515, CC0 1.0 |
 | `pen.mp3` | Pen on paper | [Writing on paper](https://freesound.org/s/396879/), pugaeme, CC BY 3.0 |
+| `bulb.mp3` | Buzzing lamp | Synthetic, made for this project |
