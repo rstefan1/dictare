@@ -1,0 +1,906 @@
+{
+  "chapters": {
+    "1": {
+      "title": "Dictarea",
+      "when": "17 septembrie 1984"
+    },
+    "2": {
+      "title": "Să alegi",
+      "when": "Octombrie 1984"
+    },
+    "3": {
+      "title": "Frigul",
+      "when": "Ianuarie 1985"
+    },
+    "4": {
+      "title": "Volumul",
+      "when": "17 martie 1985"
+    },
+    "5": {
+      "title": "Biroul directorului",
+      "when": "Septembrie 1985"
+    },
+    "6": {
+      "title": "Creta",
+      "when": "Octombrie 1985"
+    },
+    "7": {
+      "title": "Ultima dictare",
+      "when": "Noiembrie 1985"
+    },
+    "8": {
+      "title": "Dosarul",
+      "when": "Astăzi"
+    }
+  },
+  "card": {
+    "myth": "Se spune azi:",
+    "fact": "Fapt:",
+    "next": "Mai departe",
+    "pause": "Aici te poți opri. Jocul ține minte unde ai rămas.",
+    "stop": "Mă opresc aici"
+  },
+  "opening": {
+    "note": "Radu, îmi pare rău că",
+    "ago": "Cu 14 luni înainte."
+  },
+  "dictation": {
+    "intro": [
+      "Matei are 13 ani și un caiet nou. E clasa a șaptea.",
+      "Geamurile sunt deschise. Miroase a cerneală și a cretă udă."
+    ],
+    "hand": "Așa scrie Matei. Alege-i scrisul.",
+    "sample": "Matei, clasa a șaptea. Caiet de dictări.",
+    "slant": "Cum stau literele",
+    "letter": "Litera",
+    "done": "Acesta e scrisul meu",
+    "warning": "Scrisul rămâne același până la sfârșit.",
+    "nib": [
+      [
+        "Radu",
+        "Mi s-a rupt penița. Chiar azi."
+      ]
+    ],
+    "give": "Dă-i penița ta de rezervă",
+    "given": [
+      [
+        "Radu",
+        "Ți-o dau înapoi mâine."
+      ],
+      [
+        "Matei",
+        "Păstreaz-o. Mai am una."
+      ]
+    ],
+    "margin": "Radu îți scrie pe marginea caietului. Pe „i” pune cerculețe în loc de puncte.",
+    "radu": "Vii după ore la mine?",
+    "reply": "La patru sunt la tine.",
+    "hint": "Scrie de la tastatură. Diacriticele se pun singure. Fără tastatură: ține apăsat pe foaie.",
+    "quiet": [
+      [
+        "Diriginta",
+        "Liniște, vă rog. Astăzi scriem din Constituție. Articolul 28."
+      ]
+    ],
+    "head": "Dictare",
+    "lines": [
+      {
+        "own": false,
+        "text": "Cetățenilor Republicii Socialiste România li se garantează"
+      },
+      {
+        "own": true,
+        "text": "libertatea cuvîntului, a presei,"
+      },
+      {
+        "own": false,
+        "text": "a întrunirilor, a mitingurilor și a demonstrațiilor."
+      }
+    ],
+    "spelling": "Pe atunci se scria cu î și în mijlocul cuvintelor: cuvîntului, pîine.",
+    "ask": "Tovarășa dirigintă, asta înseamnă că putem spune orice?",
+    "silence": "Nu mai scârțâie nicio peniță.",
+    "answer": "Înseamnă că scrii frumos și fără greșeli.",
+    "collect": [
+      "Diriginta strânge foile. Pe a lui Matei o pune deasupra.",
+      "Apoi încuie dulapul. Până azi, dulapul acela a stat mereu descuiat."
+    ]
+  },
+  "yard": {
+    "talk": [
+      [
+        "Radu",
+        "Ai văzut? A încuiat foile."
+      ],
+      [
+        "Matei",
+        "Sunt doar niște dictări."
+      ],
+      [
+        "Radu",
+        "Atunci de ce le-a încuiat?"
+      ]
+    ],
+    "man": "Dincolo de gard, un om citește ziarul. N-a întors nicio pagină."
+  },
+  "vote": {
+    "intro": "Clasa își alege comandantul de detașament. Cine câștigă poartă șnurul galben.",
+    "talk": [
+      [
+        "Matei",
+        "În Statutul Pionierilor scrie că avem dreptul „să alegem și să fim aleși”."
+      ],
+      [
+        "Matei",
+        "Facem cu bilete. Ca la un vot adevărat."
+      ],
+      [
+        "Radu",
+        "Am eu o cutie de pantofi."
+      ]
+    ],
+    "pick": "Pe cine alegi?",
+    "edith": "Edith",
+    "sorin": "Sorin",
+    "why": {
+      "edith": "îi ajută pe toți la matematică",
+      "sorin": "vorbește frumos la serbări"
+    },
+    "write": "Scrie numele pe bilet.",
+    "box": "Cutia trece din bancă în bancă. Matei scoate biletele pe rând.",
+    "whose": "Biletele nu au nume. Cine l-a scris pe acesta?",
+    "names": {
+      "radu": "Radu",
+      "sorin": "Sorin",
+      "me": "Eu"
+    },
+    "right": {
+      "radu": "Cerculețe pe „i”. E Radu.",
+      "sorin": "Numai litere mari. Așa scrie Sorin peste tot.",
+      "me": "E biletul tău. Îți recunoști literele."
+    },
+    "wrong": {
+      "radu": "Uită-te la punctul de pe „i”.",
+      "sorin": "Radu face cerculețe. Tu nu scrii așa.",
+      "me": "Uită-te bine la „t” și la „r”. Tu le-ai ales."
+    },
+    "learned": "Un bilet fără nume spune totuși cine l-a scris.",
+    "result": "Edith 19, Sorin 15. Clasa bate din palme.",
+    "door": "S-a deschis ușa. Palmele s-au oprit.",
+    "who": [
+      [
+        "Directorul",
+        "Cine a avut ideea cu cutia?"
+      ]
+    ],
+    "choices": {
+      "me": "Eu.",
+      "silent": "(Taci)"
+    },
+    "answers": {
+      "me": [
+        [
+          "Directorul",
+          "Tu. O să țin minte."
+        ]
+      ],
+      "silent": [
+        [
+          "Radu",
+          "Noi."
+        ],
+        [
+          "Directorul",
+          "Voi. O să țin minte."
+        ]
+      ]
+    },
+    "order": [
+      [
+        "Directorul",
+        "Comandant este Sorin. Votăm. Cine este pentru?"
+      ]
+    ],
+    "edithHand": "Edith ridică și ea mâna.",
+    "raise": "Ridică mâna",
+    "wait": [
+      "Toți așteaptă.",
+      "Directorul se uită la tine.",
+      "Nimeni nu coboară mâna până nu o ridici și tu."
+    ],
+    "all": [
+      [
+        "Directorul",
+        "În unanimitate."
+      ]
+    ],
+    "taken": "Directorul a plecat cu cutia sub braț. Cu toate biletele.",
+    "struck": "Nu e drept."
+  },
+  "queue": {
+    "intro": [
+      "Ora 5 dimineața. Magazinul se deschide la 7.",
+      "Matei ține rândul. Mama vine să-l schimbe înainte de școală."
+    ],
+    "step": "Fă un pas",
+    "how": "Când se mișcă rândul, fă un pas. Altfel îți ia cineva locul.",
+    "ahead": "În față:",
+    "talk": [
+      "— De la cât stați?",
+      "— De la trei.",
+      "— Ieri n-a ajuns pentru toți.",
+      "— Azi zice că vine mașina.",
+      "— Așa a zis și ieri."
+    ],
+    "lost": "Cineva a intrat în fața ta.",
+    "man": "A trecut omul cu ziarul. Nu mai vorbește nimeni.",
+    "seller": "— Câte o jumătate de pâine de om!",
+    "got": "O jumătate de pâine. Acasă sunt cinci."
+  },
+  "bread": {
+    "how": "Mută cuțitul cu ← → sau cu degetul. Apoi taie.",
+    "cut": "Taie",
+    "left": "Mai ai de tăiat:",
+    "names": [
+      "Tata",
+      "Mama",
+      "Ana",
+      "Bunicul",
+      "Matei"
+    ],
+    "small": "Oricum ai fi tăiat, nu ajunge.",
+    "ana": [
+      [
+        "Ana",
+        "A mea e cea mai mare?"
+      ],
+      [
+        "Bunicul",
+        "Ia-o și pe a mea. Eu am mâncat."
+      ]
+    ],
+    "truth": "Bunicul n-a mâncat. Pâinea abia a venit."
+  },
+  "article": {
+    "intro": [
+      "La școală, caloriferele sunt reci. Se scrie cu mănuși.",
+      "Când respiră cineva, se vede."
+    ],
+    "talk": [
+      [
+        "Diriginta",
+        "Matei, avem nevoie de un articol pentru gazeta de perete. Cum învață clasa noastră."
+      ],
+      [
+        "Matei",
+        "Scriu cum este?"
+      ],
+      [
+        "Diriginta",
+        "Scrie."
+      ]
+    ],
+    "drafts": [
+      "În clasă este frig.",
+      "În clasă sunt patru grade.",
+      "Scriem cu mănuși."
+    ],
+    "red": [
+      "lumină",
+      "În clasă este lumină.",
+      "drag"
+    ],
+    "after": [
+      "Diriginta a tăiat un cuvânt. „Mai încearcă o dată.”",
+      "A tăiat tot rândul. Nu s-a uitat la tine.",
+      "Cerneala roșie trece și prin pagina următoare."
+    ],
+    "copy": "Copiază varianta corectată.",
+    "final": "În clasă este lumină. Scriem cu drag.",
+    "plea": [
+      [
+        "Matei",
+        "Dar nu e adevărat."
+      ],
+      [
+        "Diriginta",
+        "Te rog. Am și eu un copil."
+      ]
+    ]
+  },
+  "letter": {
+    "intro": [
+      "În Constituție mai e un articol. Articolul 34.",
+      "„Dreptul de petiționare este garantat.” Orice om poate trimite o cerere."
+    ],
+    "head": "Către Consiliul Popular",
+    "own": "În școala noastră este frig. Vă rugăm să dați căldură.",
+    "ask": "Semnezi scrisoarea?",
+    "choices": {
+      "signed": "Semnez: Matei, clasa a șaptea",
+      "blank": "O trimit fără nume"
+    },
+    "name": "Matei, clasa a șaptea",
+    "sent": [
+      "Plicul a căzut în cutia poștală.",
+      "Peste două săptămâni, Matei este chemat la director."
+    ]
+  },
+  "office": {
+    "intro": "Pe birou e scrisoarea ta. Plicul e desfăcut.",
+    "signed": [
+      [
+        "Directorul",
+        "Ai semnat. Măcar atât."
+      ]
+    ],
+    "blank": [
+      [
+        "Directorul",
+        "N-ai semnat. N-a fost nevoie."
+      ],
+      [
+        "Directorul",
+        "Ți-am recunoscut scrisul."
+      ]
+    ],
+    "talk": [
+      [
+        "Matei",
+        "Scrisoarea nu era pentru dumneavoastră."
+      ],
+      [
+        "Directorul",
+        "Toate ajung unde trebuie."
+      ]
+    ],
+    "end": "Caloriferele au rămas reci."
+  },
+  "radio": {
+    "intro": "Astăzi a fost ziua votului. Tata s-a întors repede.",
+    "talk": [
+      [
+        "Matei",
+        "Pe cine ai ales?"
+      ],
+      [
+        "Tata",
+        "Era o singură listă."
+      ]
+    ],
+    "night": "Noaptea, bunicul dă drumul la radio. Prinde Europa Liberă. Nu trebuie să audă nimeni.",
+    "how": "Potrivește volumul cu ← →. Prea încet: nu se aude. Prea tare: aude vecina de jos.",
+    "low": "încet",
+    "high": "tare",
+    "words": [
+      "...frig...",
+      "...oameni...",
+      "...lumină...",
+      "...România...",
+      "...scrisori...",
+      "...adevărul..."
+    ],
+    "story": [
+      [
+        [
+          "Bunicul",
+          "În '52 am scris o scrisoare. Am stat patru ani pentru ea."
+        ]
+      ],
+      [
+        [
+          "Matei",
+          "Ce scria în ea?"
+        ],
+        [
+          "Bunicul",
+          "Că ne e foame."
+        ]
+      ]
+    ],
+    "loud": "Pașii vecinei s-au oprit sub podea.",
+    "knock": "Bunicul a stins radioul. Nimeni nu mișcă.",
+    "door": [
+      [
+        "Vecina",
+        "Dați-l mai încet. Se aude până la mine."
+      ],
+      [
+        "Mama",
+        "Ce se aude?"
+      ],
+      [
+        "Vecina",
+        "Nimic. Eu n-am auzit nimic."
+      ]
+    ]
+  },
+  "search": {
+    "before": [
+      "Dimineața, Matei pleacă ultimul. Camera e în ordine.",
+      "Husa pe mașina de scris. Fotografia bunicului în stânga. Sertarele închise."
+    ],
+    "look": "Uită-te bine în jur.",
+    "after": [
+      "La prânz, ușa e încuiată, așa cum a lăsat-o.",
+      "Dar ceva nu e la fel."
+    ],
+    "how": "Găsește trei lucruri schimbate. Alege cu ← → sau atinge.",
+    "check": "Uită-te aici",
+    "spots": {
+      "books": "Cărțile sunt la locul lor.",
+      "radio": "Radioul e unde l-ai lăsat.",
+      "photo": "Fotografia era în stânga. Cineva a luat-o în mână.",
+      "drawer": "Sertarul era închis. Hârtiile din el sunt puse prea drept.",
+      "cover": "Husa era pe mașina de scris. Bunicul n-o scoate niciodată.",
+      "window": "Fereastra e închisă."
+    },
+    "found": "Nu lipsește nimic. Ușa nu e forțată.",
+    "father": [
+      [
+        "Tata",
+        "N-a umblat nimeni. Ai înțeles?"
+      ],
+      [
+        "Tata",
+        "N-a umblat nimeni."
+      ]
+    ],
+    "quieter": "A doua oară a spus-o mai încet.",
+    "ask": "Cui îi spui?",
+    "choices": {
+      "radu": "Lui Radu",
+      "teacher": "Dirigintei",
+      "nobody": "Nimănui"
+    },
+    "answers": {
+      "radu": [
+        [
+          "Radu",
+          "Mie să-mi spui. Altcuiva, nu."
+        ]
+      ],
+      "teacher": [
+        [
+          "Diriginta",
+          "Mai bine nu-mi spuneai."
+        ]
+      ],
+      "nobody": [
+        [
+          "",
+          "Matei n-a spus nimănui. Nici acasă n-a mai adus vorba."
+        ]
+      ]
+    }
+  },
+  "supper": {
+    "intro": "Seara, tata dă radioul tare, pe muzică. Abia apoi începe să vorbească.",
+    "whispers": [
+      "— L-au chemat și pe Ionescu.",
+      "— Când?",
+      "— Marți. N-a spus ce l-au întrebat.",
+      "— Tată, să nu mai scrii nimic la mașină.",
+      "— Mai încet. Copiii."
+    ],
+    "above": "De sus, din colțul lămpii, se vede toată masa."
+  },
+  "empty": {
+    "intro": [
+      "Clasa a opta. Aceeași sală, aceleași bănci.",
+      "În banca din fața ta nu mai stă Edith."
+    ],
+    "roll": [
+      [
+        "Diriginta",
+        "Dumitrescu."
+      ],
+      [
+        "Un elev",
+        "Prezent."
+      ]
+    ],
+    "skip": "Diriginta a sărit un nume. N-a ridicat ochii din catalog.",
+    "ask": [
+      "Unde e Edith?",
+      "Edith s-a mutat?",
+      "Lipsește cineva."
+    ],
+    "here": "Prezent.",
+    "called": [
+      "La ora a doua, Radu este chemat la director.",
+      "Lipsește douăzeci de minute."
+    ],
+    "back": "S-a întors. Se uită numai în caiet.",
+    "talk": [
+      [
+        "Matei",
+        "Ce voia?"
+      ],
+      [
+        "Radu",
+        "Nimic. Scrie."
+      ]
+    ],
+    "mine": [
+      [
+        "Diriginta",
+        "Matei. Te cheamă și pe tine."
+      ]
+    ]
+  },
+  "man": {
+    "talk": [
+      [
+        "Directorul",
+        "Tovarășul vrea să te cunoască."
+      ],
+      [
+        "Omul",
+        "Ești prieten cu Radu."
+      ],
+      [
+        "Matei",
+        "Da."
+      ],
+      [
+        "Omul",
+        "Atunci știi ce vorbește. Scrie."
+      ]
+    ],
+    "ready": "Foaia era deja pe birou. Un rând era scris dinainte.",
+    "printed": "Voi spune ce vorbește Radu și cu cine se întîlnește.",
+    "choices": {
+      "sign": "Semnezi foaia",
+      "little": "Scrii doar: „Radu învață bine.”",
+      "refuse": "Refuzi"
+    },
+    "little": "Radu învață bine.",
+    "refuse": "Refuz să scriu.",
+    "name": "Matei",
+    "answers": {
+      "sign": [
+        [
+          "Omul",
+          "Vezi ce repede a mers?"
+        ]
+      ],
+      "little": [
+        [
+          "Omul",
+          "Asta știam. Dar scrii frumos."
+        ]
+      ],
+      "refuse": [
+        [
+          "Omul",
+          "Bine. Scrie că refuzi. Și semnează."
+        ]
+      ]
+    },
+    "took": "A împăturit foaia și a pus-o în buzunar. Pleacă de aici cu scrisul tău.",
+    "home": [
+      [
+        "Omul",
+        "Acasă nu spui. Nici mamei."
+      ]
+    ]
+  },
+  "nothing": {
+    "ask": [
+      [
+        "Mama",
+        "Ce ai făcut azi la școală?"
+      ]
+    ],
+    "cut": [
+      "M-au pus să scriu despre Radu.",
+      "A venit un om."
+    ],
+    "say": "Nimic.",
+    "father": [
+      "Tata a venit târziu. Nu și-a scos paltonul.",
+      "Stă pe scaunul din hol și se uită la ușă."
+    ],
+    "chalk": "În buzunar, Matei a găsit o bucată de cretă."
+  },
+  "lift": {
+    "intro": "Scrii cui n-ai apucat să-i spui.",
+    "to": "Radu,",
+    "own": "îmi pare rău că",
+    "floors": [
+      "Liftul.",
+      "Etajul unu.",
+      "Etajul doi.",
+      "Etajul trei."
+    ],
+    "stop": "S-a oprit la noi.",
+    "door": [
+      [
+        "O voce",
+        "Deschideți. Vecinul de la doi."
+      ],
+      [
+        "Mama",
+        "La doi nu stă nimeni."
+      ]
+    ],
+    "open": "Ce faci?",
+    "choices": {
+      "stay": "Rămâi nemișcat",
+      "open": "Te duci la ușă"
+    },
+    "stayed": "Au bătut iar. Tata a descuiat.",
+    "opened": "Tata te-a dat la o parte. A descuiat el."
+  },
+  "coat": {
+    "men": [
+      [
+        "Omul",
+        "Doar câteva întrebări. Băiatul vine cu noi."
+      ]
+    ],
+    "coat": "Mama ia paltonul din cui.",
+    "button": "Încheie un nasture",
+    "ana": [
+      [
+        "Ana",
+        "Unde merge Matei?"
+      ]
+    ],
+    "none": "Nimeni nu i-a răspuns.",
+    "father": "Tata stă lângă ușă cu pumnii strânși. Nu spune nimic.",
+    "last": "Ultimul nasture. Mama nu dă drumul gulerului.",
+    "go": "Pe scări nu s-a aprins nicio lumină. Toți erau treji."
+  },
+  "question": {
+    "intro": [
+      "Un bec. O masă. O foaie.",
+      "Ofițerul stă în spatele tău. Îi vezi doar umbra."
+    ],
+    "file": "Pune foile pe masă, una câte una.",
+    "sheets": [
+      "Septembrie 1984. Dictare.",
+      "Octombrie 1984. Un bilet de vot.",
+      "Ianuarie 1985. O scrisoare.",
+      "Septembrie 1985. Foaia din birou.",
+      "Octombrie 1985. Zidul."
+    ],
+    "match": "Același",
+    "press": "Apasă orice tastă sau atinge ecranul",
+    "law": [
+      [
+        "Matei",
+        "În Constituție scrie că avem voie."
+      ],
+      [
+        "Ofițerul",
+        "Întoarce pagina. Citește articolul 29."
+      ]
+    ],
+    "article": "„...nu pot fi folosite în scopuri potrivnice orînduirii socialiste...”",
+    "dictate": [
+      [
+        "Ofițerul",
+        "Acum dictez eu. Tu scrii."
+      ]
+    ],
+    "first": "Subsemnatul Matei, elev în clasa a opta,",
+    "second": "recunosc că am scris pe ziduri:",
+    "jump": "Te-ai oprit. Ceasul a mai mers o oră.",
+    "again": "— Scrie.",
+    "third": "Am fost îndemnat de",
+    "ask": "Un singur cuvânt.",
+    "choices": {
+      "grandfather": "bunicul",
+      "radu": "Radu",
+      "none": "Nu mai scrii nimic"
+    },
+    "blame": {
+      "grandfather": "bunicul.",
+      "radu": "Radu."
+    },
+    "none": [
+      [
+        "Ofițerul",
+        "Nu scrii? Scriem noi."
+      ]
+    ],
+    "named": [
+      [
+        "Ofițerul",
+        "Vezi? Nu era greu."
+      ]
+    ],
+    "after": "Afară se făcuse ziuă."
+  },
+  "meeting": {
+    "intro": [
+      "Sala e plină. Pe rândurile din spate stau profesorii.",
+      "Matei stă în picioare, în fața tuturor."
+    ],
+    "talk": [
+      [
+        "Diriginta",
+        "Îl cunosc puțin."
+      ],
+      [
+        "Sorin",
+        "Ne-a făcut de rușine."
+      ],
+      [
+        "Directorul",
+        "Cine condamnă fapta colegului vostru? Ridicați mâna."
+      ]
+    ],
+    "radu": "Radu nu a ridicat mâna.",
+    "wait": [
+      "Directorul se uită la Radu.",
+      "Toți se uită la Radu."
+    ],
+    "last": "Acum a ridicat-o și el.",
+    "all": [
+      [
+        "Directorul",
+        "În unanimitate."
+      ]
+    ],
+    "tie": [
+      "La ieșire, mama îi îndreaptă cravata.",
+      "Îi tremură mâinile."
+    ]
+  },
+  "desk": {
+    "intro": "A doua zi.",
+    "end": [
+      "Banca de lângă el e goală.",
+      "La catalog, diriginta a sărit un nume."
+    ]
+  },
+  "file": {
+    "intro": [
+      "Sala de lectură a CNSAS. Aici se pot citi dosarele fostei Securități.",
+      "Omul de la masă are peste 50 de ani. Este Matei."
+    ],
+    "ask": "Cine crezi că a scris despre tine?",
+    "guess": {
+      "radu": "Radu",
+      "teacher": "Diriginta",
+      "neighbour": "Vecina",
+      "father": "Tata",
+      "nobody": "Nimeni"
+    },
+    "open": "Desface sfoara.",
+    "turn": "Întoarce fila",
+    "copy": "reconstituire",
+    "page": "Fila",
+    "pages": {
+      "cover": {
+        "title": "Dosar de urmărire",
+        "lines": [
+          "Nume de cod: „ELEVUL”.",
+          "Deschis la 3 septembrie 1984, cu două săptămîni înainte de prima dictare.",
+          "Motivul: bunicul, condamnat în 1952 pentru o scrisoare."
+        ]
+      },
+      "dictation": {
+        "title": "17 septembrie 1984",
+        "lines": [
+          "Probă de scris, ridicată de la școală. Se păstrează."
+        ]
+      },
+      "yard": {
+        "title": "17 septembrie 1984, ora 12:40",
+        "lines": [
+          "Elevul pleacă însoțit de colegul de bancă."
+        ]
+      },
+      "vote": {
+        "title": "Octombrie 1984",
+        "lines": [
+          "Elevul a propus vot cu bilete. Biletele au fost ridicate și păstrate."
+        ],
+        "me": "Întrebat de director, a răspuns: „Eu.”",
+        "silent": "Întrebat de director, a tăcut. A răspuns colegul de bancă: „Noi.”",
+        "hand": "La votul deschis, elevul a ridicat mîna. Ultimul."
+      },
+      "queue": {
+        "title": "Ianuarie 1985, ora 5:50",
+        "lines": [
+          "Elevul stă la rînd la pîine. A ascultat ce vorbeau oamenii."
+        ]
+      },
+      "letter": {
+        "title": "Ianuarie 1985",
+        "lines": [
+          "Scrisoare către Consiliul Popular, deschisă la oficiul poștal."
+        ],
+        "signed": "Autorul a semnat.",
+        "blank": "Autorul nu a semnat. Identificat după scris.",
+        "article": "Articolul pentru gazeta de perete, prima variantă: „În clasă este frig.”"
+      },
+      "home": {
+        "title": "18 martie 1985",
+        "lines": [
+          "S-a intrat la domiciliu în lipsa familiei. S-a montat tehnică de ascultare.",
+          "Bunicul ascultă Europa Liberă, împreună cu elevul."
+        ]
+      },
+      "edith": {
+        "title": "Septembrie 1985",
+        "lines": [
+          "Eleva Edith: familia a cerut plecarea din țară.",
+          "Colegii nu au întrebat de ea."
+        ]
+      },
+      "office": {
+        "title": "Septembrie 1985, în biroul directorului",
+        "sign": "Elevul a semnat că va informa despre Radu.",
+        "little": "Elevul a scris o singură propoziție. Se ferește.",
+        "refuse": "Elevul a refuzat în scris."
+      },
+      "walls": {
+        "title": "Octombrie 1985",
+        "lines": [
+          "Trei inscripții cu creta. Au fost strînse probe de scris de la toată școala.",
+          "Autorul era cunoscut din dosar."
+        ]
+      },
+      "confession": {
+        "title": "Noiembrie 1985",
+        "lines": [
+          "Declarație scrisă de mîna elevului."
+        ],
+        "grandfather": "A spus că a fost îndemnat de bunic. Bunicul a fost chemat a doua zi.",
+        "radu": "A spus că a fost îndemnat de Radu. Radu a fost chemat a doua zi.",
+        "none": "Nu a numit pe nimeni."
+      },
+      "note": {
+        "title": "O notă fără nume",
+        "lines": [],
+        "margin": "Sursa ascunde."
+      },
+      "circle": {
+        "title": "Martie 1985",
+        "radu": "Elevul i-a povestit lui Radu despre casă. A auzit un elev din banca din spate. Radu n-a spus nimic.",
+        "teacher": "Elevul i-a povestit dirigintei. A fost chemată și ea. A scris o pagină.",
+        "nobody": "Elevul n-a spus nimănui. Tehnica din locuință a înregistrat totul.",
+        "all": "Scrisul de mînă era, oricum, de ajuns."
+      },
+      "last": {
+        "title": "Ultima filă",
+        "lines": [
+          "Urmărirea continuă."
+        ]
+      }
+    },
+    "note": "Matei învață bine. Îi place să citească. Altceva nu știu.",
+    "rings": "Pe „i” sunt cerculețe.",
+    "wrote": [
+      "Radu a scris. Trei propoziții. Nimic rău.",
+      "Matei a aflat asta după zeci de ani."
+    ],
+    "guessed": "Tu ai crezut că a scris:"
+  },
+  "last": {
+    "ask": "Scrie ce vrei.",
+    "small": "Orice gândești. Foaia nu se salvează și nu o vede nimeni.",
+    "done": "Am scris",
+    "stamp": "În 1985, o foaie ca aceasta putea ajunge în dosar.",
+    "real": "Copii adevărați",
+    "people": [
+      "Botoșani, 1981. Un elev de 16 ani a scris cu creta pe ziduri: „Vrem libertate!” A fost prins, anchetat și pus în discuție într-o ședință la liceu.",
+      "Brăila. O elevă de clasa a noua a împrăștiat manifeste cu scrisul schimbat. Câțiva colegi minori au fost recrutați ca informatori. A fost condamnată într-o ședință publică.",
+      "Aiud, 1981. Câțiva elevi ascultau Europa Liberă în dormitorul din cămin. Li s-a făcut dosar. Unul a fost dat afară din școală."
+    ],
+    "next": "Mai departe",
+    "silence": "Stinge lumina. Ascultă."
+  },
+  "credits": {
+    "open": "Despre joc",
+    "title": "Despre joc",
+    "invented": "Matei, familia, colegii, orașul și dosarul lui sunt inventate. Documentele din joc sunt reconstituiri. Faptele de după fiecare capitol sunt reale.",
+    "sound": "Muzica, desenele și fotografiile sunt făcute pentru acest joc. Unele sunete sunt înregistrări libere, folosite cu mulțumiri:",
+    "back": "Înapoi"
+  }
+}

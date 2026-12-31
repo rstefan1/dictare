@@ -1,11 +1,48 @@
 {
+  "dictarea": {
+    "myth": "„Aveam drepturi. Scria și în Constituție.”",
+    "facts": [
+      "Articolul 28 garanta libertatea cuvântului. Articolul 29 spunea că ea nu poate fi folosită „în scopuri potrivnice orînduirii socialiste”."
+    ]
+  },
+  "vot": {
+    "myth": "„Și atunci se vota.”",
+    "facts": [
+      "La alegerile din 17 martie 1985 a participat o singură organizație. A primit, oficial, 97,73% din voturi și toate cele 369 de locuri."
+    ]
+  },
+  "frig": {
+    "myth": "„Era greu, dar nu lipsea nimic important.”",
+    "facts": [
+      "În ianuarie 1985, Ceaușescu a hotărât ca oamenii să primească acasă jumătate din energie. A cerut să nu li se spună.",
+      "În iarna aceea, unii elevi scriau la ore cu mănuși."
+    ]
+  },
+  "volum": {
+    "myth": "„Acasă la tine puteai vorbi ce voiai.”",
+    "facts": [
+      "În casa unui elev de 16 ani din Botoșani s-a montat tehnică de supraveghere.",
+      "În fiecare județ, un birou al Securității deschidea scrisori."
+    ]
+  },
+  "birou": {
+    "myth": "„Securitatea se ocupa de spioni, nu de copii.”",
+    "facts": [
+      "Cercetătorii au identificat 6.121 de elevi recrutați ca informatori. Unul avea 12 ani și 5 luni."
+    ]
+  },
   "creta": {
     "myth": "„Dacă îți vedeai de treabă, nu aveai de ce să te temi.”",
     "facts": [
       "În toamna lui 1981, la Botoșani, un elev de 16 ani a scris cu creta pe ziduri. Potrivit unei mărturii, ca să-l găsească au fost analizate peste 47.000 de probe de scris.",
       "La liceul lui s-a ținut o ședință în care a fost pus în discuție în fața profesorilor, cu doi ofițeri de Securitate în sală.",
       "Într-un caz din Brăila s-au luat circa 1.000 de probe de scris de la elevi."
-    ],
-    "article": "Articolul 28 este citat din Constituția din 1965. Articolul 29 spunea că aceste libertăți nu pot fi folosite „în scopuri potrivnice orînduirii socialiste”."
+    ]
+  },
+  "ultima": {
+    "myth": "„Cu copiii nu se puneau.”",
+    "facts": [
+      "Între 1948 și 1989, în evidențele Securității au intrat 338 de elevi pentru texte scrise împotriva regimului."
+    ]
   }
 }

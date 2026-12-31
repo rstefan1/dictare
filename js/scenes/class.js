@@ -27,7 +27,7 @@ export async function classroom() {
   const onGlyph = scene.onGlyph; scene.onGlyph = g => { onGlyph(g); if (!told && !page.now?.text.includes('Noi') && g.index > 24) { told = true; audio.music(.4, 2); ui.flash(t.echo, 'thought', 3600); } };
   await dictate(t.first[a]); await game.wait(.4); audio.loop('clock', 0, .3); const steps = audio.play('passer', { level: .55, rate: .82 }); await ui.say('', t.steps); (await steps)?.stop(.3);
   goal = 1; audio.music(.7, 1); audio.play('breath', { level: .35 }); ui.flash(t.behind, 'alarm', 3000); await game.wait(1.2); await dictate(t.second[b]); await game.wait(.6);
-  run.sheet = { way }; save(); return match(t, scene);
+  run.sheet = { way }; save(); audio.play('page', { level: .5 }); scene.away = true; audio.music(.4, 2); await ui.tell(t.last); audio.play('theme_low', { level: .4 }); scene.fade = 1; audio.hush(2); await game.wait(1.7); return 'card6';
 }
 /** The shadow of a man in a hat. Drawn very small, so that it comes out soft when enlarged. */
 const standing = (() => {
@@ -35,7 +35,8 @@ const standing = (() => {
   for (const [a, w] of [[.18, 3], [.24, 1.5], [.42, 0]]) { g.globalAlpha = a; for (const [x, y, rx, ry] of [[0, 17, 9.5, 9], [0, 19, 19, 2.6], [0, 24, 7.5, 9], [1, 62, 25, 30]]) { g.beginPath(); g.ellipse(x, y, rx + w, ry + w, 0, 0, 7); g.fill(); } }
   return c;
 })();
-async function match(t, before) {
+/** The letters from the paper slide over the letters from the wall. */
+export async function match(t, before) {
   before.fade = 1; audio.hush(.5); await game.wait(1.7);
   const text = ['fence', 'school', 'square'].map(n => run.walls[n]).filter(Boolean).map(w => w.text.slice(0, w.count)).join(' ').toLowerCase().replace(/[ăâ]/g, 'a').replace(/ț/g, 't'), letters = ['a', 'r', 't'].filter(c => text.includes(c)), size = 190;
   const wall = document.createElement('canvas'); wall.width = 960; wall.height = 1080; const g = wall.getContext('2d'); g.fillStyle = '#17171a'; g.fillRect(0, 0, 960, 1080); g.globalAlpha = .5; g.fillStyle = g.createPattern(paperGrain(), 'repeat'); g.fillRect(0, 0, 960, 1080);
@@ -55,5 +56,5 @@ async function match(t, before) {
     await new Promise(done => { scene.any = e => { if (e.key && ['Tab', 'Shift', 'Escape'].includes(e.key)) return; scene.any = null; done(); }; });
     ui.clear(); scene.goal = 1; audio.play('page', { level: .35 }); await game.wait(1.45); watched('letter'); audio.play('stamp', { level: .8 }); ui.flash(`${t.match} „${c}”.`, 'word', 2200); await game.wait(2.1);
   }
-  audio.play('theme_low', { level: .5 }); await ui.tell(t.last); audio.play('stamp', { level: 1 }); scene.fade = 1; audio.loop('drone', 0, 5); await game.wait(1.6); return 'end';
+  scene.fade = 1; await game.wait(1.2);
 }

@@ -6,9 +6,10 @@ import * as audio from '../audio.js';
 import { game } from '../game.js';
 import { run, save, note, settings } from '../store.js';
 import { FORMS } from '../hand.js';
+import { title } from './title.js';
 
 export class Room {
-  constructor(img) { this.img = img; this.time = 0; this.black = 1; this.fade = 0; this.light = 1; this.lit = 1; this.page = null; this.sheetIn = 0; this.zoom = 1.04; }
+  constructor(img) { this.img = img; this.time = 0; this.black = 1; this.fade = 0; this.light = 1; this.lit = 1; this.page = null; this.sheetIn = 0; this.zoom = 1.04; this.at = [.5, .55]; }
   key(c) {
     if (!this.page?.next) return false; const ok = this.page.key(c);
     if (ok) { this.sound(); ui.typing(this.page.now.text, this.page.asked); this.idle = 0; } else if (ok === false) audio.play('nib3', { level: .5, rate: .6 }); return ok !== null;
@@ -24,14 +25,14 @@ export class Room {
     this.onTick?.(dt);
   }
   draw() {
-    const z = this.zoom + (settings.calm ? 0 : .02 * Math.sin(this.time * .11)); plate(this.img, z, .5, .55); this.under?.(z);
+    const z = this.zoom + (settings.calm ? 0 : .02 * Math.sin(this.time * .11)); plate(this.img, z, ...this.at); this.under?.(z);
     if (this.candle) { const f = .5 + .5 * Math.sin(this.time * 11) * Math.sin(this.time * 4.3 + 1); shade((1 - this.light) * .93 + .07 * f * this.light); const [x, y] = this.candle; glow(x, y, 520, '255,190,110', (.17 + .05 * f) * this.light); }
     this.behind?.();
     if (this.sheetIn > 0 && this.page) { const s = this.sheetIn, e = s * s * (3 - 2 * s); shade(.62 * e); this.page.draw((1 - e) * 1000); if (this.candle) glow(W * .78, H * .1, 900, '255,196,120', .10 * this.light); this.above?.(); }
     this.last?.(); shade(this.black);
   }
 }
-async function chooseHand(t, scene) {
+export async function chooseHand(t, scene) {
   const hand = run.hand;
   const page = scene.page = new Page({ tilt: -.006, y: 70, h: 420, top: 160, w: 1500, x: 210, size: 34 });
   const again = () => { page.g.save(); const p = new Page({ tilt: -.006, y: 70, h: 420, top: 160, w: 1500, x: 210, size: 34 }); p.write(t.sample, hand, { own: false, speed: 60 }); scene.page = p; };
@@ -51,17 +52,15 @@ async function chooseHand(t, scene) {
   note('hand', { ...hand }); save();
 }
 export async function home() {
-  const t = game.text.home, scene = new Room(await layer('room_alone')); const both = await layer('room_evening'); let came = 0; scene.candle = [1104, 594]; game.enter(scene); scene.under = z => { if (!came) return; scene.mix = clamp((scene.mix || 0) + scene.dt * .9); ctx.globalAlpha = scene.mix; plate(both, z, .5, .55); ctx.globalAlpha = 1; };     // Mother comes home later
-  audio.preload(['nib1', 'nib2', 'nib3', 'nib4', 'cloth', 'breath2']); audio.loop('room', .25, 3); audio.loop('candles', .16, 3); audio.loop('rain', .12, 4); audio.music(.04, 5);
+  await title(6); const t = game.text.home, scene = new Room(await layer('room_alone')); const both = await layer('room_evening'); let came = 0; scene.candle = [1104, 594]; game.enter(scene); scene.under = z => { if (!came) return; scene.mix = clamp((scene.mix || 0) + scene.dt * .9); ctx.globalAlpha = scene.mix; plate(both, z, .5, .55); ctx.globalAlpha = 1; };     // Mother comes home later
+  audio.ready(['nib1', 'nib2', 'nib3', 'nib4', 'cloth', 'breath2']); audio.loop('room', .25, 3); audio.loop('candles', .16, 3); audio.loop('rain', .12, 4); audio.music(.04, 5);
   await game.wait(1.2); audio.play('theme', { level: .34 }); await ui.tell(t.intro);
-  await chooseHand(t, scene);
-  scene.away = true; await game.wait(.6); scene.away = false; scene.sheetIn = 0;
-  scene.page = new Page({ y: 110, h: 780, top: 170, gap: 96 }); await game.wait(.7); ui.flash(t.task, 'story', 4200);
+  scene.page = new Page({ y: 110, h: 780, top: 170, gap: 96 }); await game.wait(.7); ui.flash(t.task, 'story', 4600);
   for (const l of t.lines) {
     if (l.own) { scene.writing = true; const p = scene.page.write(l.text, run.hand); ui.typing(l.text, scene.page.asked); await game.wait(.4); ui.flash(t.hint, 'story', 9000); await p; scene.writing = false; ui.typing(null); } else await scene.page.write(l.text, run.hand, { own: false, speed: 26 });
     await game.wait(.35);
   }
-  await ui.say('', t.spelling); scene.away = true; await game.wait(.6); scene.page = null;
+  scene.away = true; await game.wait(.6); scene.page = null;
   audio.play('door', { level: .35 }); await game.wait(.6); came = 1; await game.wait(1.3); scene.zoom = 1.12; await ui.talk(t.talk.slice(0, 1)); audio.music(.2); await ui.talk(t.talk.slice(1));
   const id = await ui.choose([{ id: 'why', text: t.choices.why }, { id: 'fine', text: t.choices.fine }], t.thought); note('mother', id); await ui.talk(t.answers[id]);
   scene.act = () => { scene.act = null; ui.button('act', null); blown(); }; let blown; const out = new Promise(r => { blown = r; }); ui.button('act', t.blow, 'E'); await out;

@@ -5,17 +5,32 @@ import { settings, run, save } from './store.js';
 import { home, dawn } from './scenes/home.js';
 import { fence, school, square, morning } from './scenes/night.js';
 import { classroom } from './scenes/class.js';
-import { cover, end } from './scenes/end.js';
-import { image, release } from './view.js';
+import { cover, end, credits } from './scenes/end.js';
+import { card } from './scenes/title.js';
+import { opening, dictation, yard, vote } from './scenes/first.js';
+import { queue, bread, article, letter, office } from './scenes/cold.js';
+import { radio, search, supper } from './scenes/flat.js';
+import { empty, man, nothing } from './scenes/friend.js';
+import { lift, coat, question, meeting, desk } from './scenes/taken.js';
+import { file, last } from './scenes/file.js';
+import { image } from './view.js';
 
-const SCENES = { cover, home, fence, school, square, dawn, morning, class: classroom, end };
-const PICTURES = { home: ['room_alone', 'room_evening'], fence: ['fence_far', 'fence_near', 'fence_front', 'fig_walk', 'fig_run', 'fig_idle', 'fig_write', 'fig_hide'], school: ['school_far', 'school_near', 'school_front', 'fig_guard'], square: ['square_far', 'square_near', 'square_front', 'window', 'fig_man', 'fig_manaway'], dawn: ['room_dawn'], morning: ['morning_far', 'morning_near', 'fig_pal', 'fig_palstill'], class: ['class'] };
+const SCENES = {
+  cover, credits, opening, dictation, yard, card1: card('dictarea', 'vote'), vote, card2: card('vot', 'queue'), queue, bread, article, letter, office, card3: card('frig', 'radio'), radio, search, supper, card4: card('volum', 'empty', true),
+  empty, man, nothing, card5: card('birou', 'home'), home, fence, school, square, dawn, morning, class: classroom, card6: card('creta', 'lift'), lift, coat, question, meeting, desk, card7: card('ultima', 'file'), file, last, end
+};
+const PICTURES = {
+  opening: ['room_alone'], dictation: ['class1'], yard: ['yard'], vote: ['class1', 'class1_hands'], queue: ['coada', 'queue'], bread: ['bread_board', 'loaf'], article: ['class3'], letter: ['room_alone'], office: ['office'],
+  radio: ['living_night', 'door'], search: ['living_a', 'living_b'], supper: ['living_top'], empty: ['class5', 'class5_alone'], man: ['office_man'], nothing: ['room_evening', 'door_father'],
+  home: ['room_alone', 'room_evening'], fence: ['fence_far', 'fence_near', 'fence_front', 'fig_walk', 'fig_run', 'fig_idle', 'fig_write', 'fig_hide'], school: ['school_far', 'school_near', 'school_front', 'fig_guard'], square: ['square_far', 'square_near', 'square_front', 'window', 'fig_man', 'fig_manaway'], dawn: ['room_dawn'], morning: ['morning_far', 'morning_near', 'fig_pal', 'fig_palstill'], class: ['class'],
+  lift: ['room_alone', 'door'], coat: ['door_open'], question: ['question'], meeting: ['meeting', 'meeting_hands'], desk: ['class7'], file: ['archive', 'photo_yard', 'photo_class', 'photo_queue', 'photo_home', 'photo_wall'], last: ['archive', 'door']
+};
 const ORDER = Object.keys(PICTURES);
 const json = path => fetch(path).then(r => r.json());
 const loading = document.querySelector('#loading');
 async function play(name) {
   while (true) {
-    if (run && name !== 'cover') { run.scene = name; save(); }
+    if (run && name !== 'cover' && name !== 'credits') { run.scene = name; save(); }
     const slow = setTimeout(() => { loading.hidden = false; }, 350);
     if (PICTURES[name]) await Promise.all(PICTURES[name].map(image));
     clearTimeout(slow); loading.hidden = true;
@@ -35,9 +50,9 @@ function closeMenu() { document.querySelector('#menu').close(); game.paused = fa
 document.querySelector('#menu').addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
 document.querySelector('#gear').onclick = () => { audio.unlock(); game.menu(); };
 if (location.hostname === 'localhost') Object.assign(window, { game, stats, play, run: () => run });      // for the tests
-[game.text, game.facts] = await Promise.all([json('content/creta.json'), json('content/facts.json')]);
+const [wallText, story, facts] = await Promise.all(['creta', 'story', 'facts'].map(n => json(`content/${n}.json`))); game.text = { ...wallText, ...story }; game.facts = facts;
 ui.setText(game.text); document.querySelector('#rotate').textContent = game.text.menu.rotate; loading.textContent = game.text.menu.loading; document.querySelector('#gear').setAttribute('aria-label', game.text.menu.open);
 applySettings(); start();
 const wanted = location.hostname === 'localhost' && new URLSearchParams(location.search).get('scene');
-if (wanted) { const { fresh } = await import('./store.js'); if (!run || !new URLSearchParams(location.search).has('keep')) { const r = fresh(); r.words = ['bread', 'heat', 'light', 'fear', 'lies']; if (['dawn', 'morning', 'class', 'end'].includes(wanted)) { r.walls = { fence: { id: 'heat', text: 'Vrem căldură!', count: 13 }, school: { id: 'fear', text: 'Nu mai vrem frică!', count: 18 }, square: { id: 'freedom', text: 'Vrem libertate!', count: 15 } }; r.before = 'yes'; } } }
+if (wanted) { const { fresh } = await import('./store.js'); if (!run || !new URLSearchParams(location.search).has('keep')) { const r = fresh(), late = Object.keys(SCENES).indexOf(wanted); r.before = 'yes'; r.words = ['bread', 'heat', 'light', 'fear', 'lies']; if (late > 5) Object.assign(r.pick, { vote: 'edith', box: 'me', letter: 'signed', told: 'radu', sheet: 'little', blame: 'none' }); if (late > Object.keys(SCENES).indexOf('square')) r.walls = { fence: { id: 'heat', text: 'Vrem căldură!', count: 13 }, school: { id: 'fear', text: 'Nu mai vrem frică!', count: 18 }, square: { id: 'freedom', text: 'Vrem libertate!', count: 15 } }; } }
 play(wanted || 'cover');
