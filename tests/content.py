@@ -28,6 +28,14 @@ for s in everything:
     check(not re.search('[şţŞŢ]', s), f'cedilla instead of comma: {s}')
     check('—' not in s or s.startswith('— '), f'dash inside a sentence: {s}')
 for s in [s for t in (text, english[0] | english[1]) for s in strings({k: v for k, v in t.items() if k not in ('start', 'file', 'last', 'credits')})]: check(len(s) <= 105, f'longer than two lines: {s}')
+def speakers(x):
+    if isinstance(x, list) and len(x) == 2 and all(isinstance(v, str) for v in x): yield x[0]
+    elif isinstance(x, (list, dict)):
+        for v in (x.values() if isinstance(x, dict) else x): yield from speakers(v)
+for t in (text, english[0] | english[1]):
+    names = {c['name'] for c in t['cast'].values()}
+    for key, part in t.items():
+        for name in speakers({k: v for k, v in part.items() if k in ('talk', 'answers', 'given', 'nib', 'quiet', 'answer', 'who', 'order', 'all', 'ana', 'plea', 'signed', 'blank', 'story', 'door', 'father', 'whispers', 'roll', 'mine', 'home', 'ask', 'men', 'law', 'dictate', 'none', 'named', 'radu') and not all(isinstance(s, str) for s in v)} if isinstance(part, dict) else []): check(not name or name in names, f'{key}: {name} is not in the cast')
 code = {p: p.read_text() for p in Path('js').rglob('*.js')}; joined = '\n'.join(code.values())
 for p, s in code.items():
     for u in re.findall(r'https?://[^\'"` ]+', s): bad.append(f'{p}: address outside the project: {u}')

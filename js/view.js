@@ -63,6 +63,10 @@ export function glow(x, y, r, colour, a = 1) {
   if (x + r < 0 || x - r > W || a <= 0) return;
   const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${colour},${a})`); g.addColorStop(.4, `rgba(${colour},${a * .3})`); g.addColorStop(1, `rgba(${colour},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
+/** Darkness everywhere except around the one who speaks. */
+export function spotlight(x, y, a) {
+  if (a <= 0) return; const g = ctx.createRadialGradient(x, y, 90, x, y, 760); g.addColorStop(0, 'rgba(4,4,6,0)'); g.addColorStop(1, `rgba(4,4,6,${.62 * a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); glow(x, y, 430, '232,226,212', .2 * a);
+}
 // ---------- weather ----------
 const drops = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .4 + Math.random() * .6 }));
 export function rain(dt, move = 0, amount = 1) {

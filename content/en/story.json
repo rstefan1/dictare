@@ -484,7 +484,11 @@
         "Neighbor",
         "Nothing. I didn't hear anything."
       ]
-    ]
+    ],
+    "from": {
+      "father": "from the hall",
+      "neighbor": "behind the door"
+    }
   },
   "search": {
     "before": [
@@ -543,16 +547,34 @@
           "Matei told no one. At home, he never brought it up again."
         ]
       ]
+    },
+    "from": {
+      "school": "at school"
     }
   },
   "supper": {
     "intro": "In the evening Father turns the radio up, on music. Only then does he start talking.",
     "whispers": [
-      "— They called Ionescu in too.",
-      "— When?",
-      "— Tuesday. He didn't say what they asked him.",
-      "— Father, don't type anything any more.",
-      "— Quieter. The children."
+      [
+        "Father",
+        "They called Ionescu in too."
+      ],
+      [
+        "Mother",
+        "When?"
+      ],
+      [
+        "Father",
+        "Tuesday. He didn't say what they asked him."
+      ],
+      [
+        "Father",
+        "Father, don't type anything any more."
+      ],
+      [
+        "Mother",
+        "Quieter. The children."
+      ]
     ],
     "above": "From above, from the corner by the lamp, you can see the whole table."
   },
@@ -703,7 +725,10 @@
       "open": "Go to the door"
     },
     "stayed": "They knocked again. Father unlocked the door.",
-    "opened": "Father moved you aside. He unlocked it himself."
+    "opened": "Father moved you aside. He unlocked it himself.",
+    "from": {
+      "voice": "behind the door"
+    }
   },
   "coat": {
     "men": [
@@ -723,7 +748,10 @@
     "none": "No one answered her.",
     "father": "Father stands by the door with his fists clenched. He says nothing.",
     "last": "The last button. Mother won't let go of the collar.",
-    "go": "On the stairs, not one light came on. Everyone was awake."
+    "go": "On the stairs, not one light came on. Everyone was awake.",
+    "from": {
+      "ana": "behind you"
+    }
   },
   "question": {
     "intro": [
@@ -785,7 +813,10 @@
       ]
     ],
     "after": "Outside, it was already day.",
-    "wall": "We want freedom!"
+    "wall": "We want freedom!",
+    "from": {
+      "officer": "behind you"
+    }
   },
   "meeting": {
     "intro": [

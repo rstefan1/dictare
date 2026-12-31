@@ -1,5 +1,5 @@
 // One street at night: walking, listening, writing on the wall, hiding. The three places share this code.
-import { W, H, PX, WORLD, GROUND, ctx, project, figure, Night, glow, rain, fog, shade, clamp, lerp, layer, sheet, k } from './view.js';
+import { W, H, PX, WORLD, GROUND, ctx, project, figure, Night, glow, rain, fog, shade, spotlight, clamp, lerp, layer, sheet, k } from './view.js';
 import { layout, chalk, accepts, typable } from './hand.js';
 import * as ui from './ui.js';
 import * as audio from './audio.js';
@@ -124,6 +124,7 @@ export class Street {
     blit(this.frontImg, mid + (cam - mid) * 1.35); if (this.wet) rain(this.dt || .016, this.camMove, this.wet);
     // fear closes the edges of the picture
     const v = this.shown * .75 + (this.mode === 'hide' ? .25 : 0) + (settings.calm ? 0 : .05 * this.shown * Math.sin(this.time * 7.2)); if (v > .02) { const g = ctx.createRadialGradient(W / 2, H * .55, H * .42, W / 2, H * .55, H * 1.12); g.addColorStop(0, 'rgba(3,3,5,0)'); g.addColorStop(1, `rgba(3,3,5,${clamp(v)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    const at = ui.speaker(); if (at) this.eye = at; this.heed = clamp((this.heed || 0) + (at ? 1 : -1) * (this.dt || .016) * 2.4); if (this.heed && this.eye) spotlight(this.sx(this.eye[0].x, this.eye[0].y), GROUND - 300, this.heed); ui.follow();
     this.last?.(); shade(this.black);
   }
   self() {

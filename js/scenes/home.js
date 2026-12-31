@@ -1,5 +1,5 @@
 // The evening at home: the homework, the choice of handwriting, the talk with Mother. And the next morning.
-import { W, H, ctx, layer, plate, glow, shade, clamp, lerp } from '../view.js';
+import { W, H, ctx, layer, plate, glow, shade, spotlight, clamp, lerp } from '../view.js';
 import { Page, sample } from '../page.js';
 import * as ui from '../ui.js';
 import * as audio from '../audio.js';
@@ -16,8 +16,7 @@ export class Room {
   voices(places) { ui.cast(places, (x, y) => this.sheetIn > .3 && this.page && !this.away ? null : this.spot(x, y)); }
   /** The light stays on the one who speaks. */
   look() {
-    const at = ui.speaker(); if (at) this.eye = at; this.heed = clamp((this.heed || 0) + (at ? 1 : -1) * (this.dt || .016) * 2.4); if (!this.heed || !this.eye) return;
-    const [x, y] = this.spot(...this.eye), g = ctx.createRadialGradient(x, y, 90, x, y, 760); g.addColorStop(0, 'rgba(4,4,6,0)'); g.addColorStop(1, `rgba(4,4,6,${.62 * this.heed})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); glow(x, y, 430, '232,226,212', .2 * this.heed);
+    const at = ui.speaker(); if (at) this.eye = at; this.heed = clamp((this.heed || 0) + (at ? 1 : -1) * (this.dt || .016) * 2.4); if (this.heed && this.eye) spotlight(...this.spot(...this.eye), this.heed); ui.follow();
   }
   key(c) {
     if (!this.page?.next) return false; const ok = this.page.key(c);
@@ -70,16 +69,16 @@ export async function home() {
     await game.wait(.35);
   }
   scene.away = true; await game.wait(.6); scene.page = null;
-  audio.play('door', { level: .35 }); await game.wait(.6); came = 1; await game.wait(1.3); scene.zoom = 1.12; await ui.talk(t.talk.slice(0, 1)); audio.music(.2); await ui.talk(t.talk.slice(1));
-  const id = await ui.choose([{ id: 'why', text: t.choices.why }, { id: 'fine', text: t.choices.fine }], t.thought); note('mother', id); await ui.talk(t.answers[id]);
+  audio.play('door', { level: .35 }); await game.wait(.6); came = 1; await game.wait(1.3); scene.zoom = 1.12; scene.voices({ matei: [962, 620], mother: [1489, 440] }); await ui.talk(t.talk.slice(0, 1)); audio.music(.2); await ui.talk(t.talk.slice(1));
+  const id = await ui.choose([{ id: 'why', text: t.choices.why, said: true }, { id: 'fine', text: t.choices.fine, said: true }], t.thought); note('mother', id); await ui.talk(t.answers[id]);
   scene.act = () => { scene.act = null; ui.button('act', null); blown(); }; let blown; const out = new Promise(r => { blown = r; }); ui.button('act', t.blow, 'E'); await out;
   audio.play('breath2', { level: .5, last: .5 }); await game.wait(.35); scene.lit = 0; audio.loop('candles', 0, .1); audio.loop('room', .1, 1); await game.wait(1.5);
   await ui.tell(t.after); audio.play('door', { level: .22, rate: .85 }); audio.loop('room', 0, 1); scene.fade = 1; await game.wait(1.6); return 'fence';
 }
 export async function dawn() {
-  const t = game.text.dawn, scene = new Room(await layer('room_dawn')); game.enter(scene);
+  const t = game.text.dawn, scene = new Room(await layer('room_dawn')); game.enter(scene); scene.voices({ matei: [1341, 500], mother: [1560, 470, 90] });
   audio.music(.12, 4); audio.loop('room', .3, 2); audio.loop('clock', .30, 2); await game.wait(1.6); await ui.say('', t.intro); scene.zoom = 1.1; await ui.talk(t.talk);
   audio.play('cloth', { level: .7 }); await game.wait(.5); audio.play('cloth', { level: .6, rate: .9 }); await ui.say('', t.act);
-  const id = await ui.choose([{ id: 'tell', text: t.choices.tell }, { id: 'quiet', text: t.choices.quiet }]); if (id === 'tell') { audio.loop('clock', 0, .1); audio.play('hit', { level: .22 }); }
+  const id = await ui.choose([{ id: 'tell', text: t.choices.tell, said: true }, { id: 'quiet', text: t.choices.quiet, said: true }]); if (id === 'tell') { audio.loop('clock', 0, .1); audio.play('hit', { level: .22 }); }
   note('dawn', id); await ui.talk(t.answers[id]); scene.fade = 1; audio.loop('clock', 0, 1); audio.loop('room', 0, 1); await game.wait(1.6); return 'morning';
 }

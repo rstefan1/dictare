@@ -10,7 +10,7 @@ import { game } from '../game.js';
 import { run, save, note } from '../store.js';
 
 export async function classroom() {
-  const t = game.text.class, scene = new Room(await layer('class')); game.enter(scene); audio.ready(['stamp', 'watch', 'page', 'hit', 'theme_low', 'door_far', 'passer', 'nib1', 'nib2', 'nib3', 'nib4']);
+  const t = game.text.class, scene = new Room(await layer('class')); game.enter(scene); scene.voices({ teacher: [845, 520, -360], pupil: [130, 660] }); audio.ready(['stamp', 'watch', 'page', 'hit', 'theme_low', 'door_far', 'passer', 'nib1', 'nib2', 'nib3', 'nib4']);
   audio.music(.16, 4); audio.loop('room', .22, 3); audio.loop('clock', .22, 3); scene.zoom = 1.03; await game.wait(1.2); audio.play('door_far', { level: .4 }); await ui.tell(t.intro); await ui.talk(t.talk);
   const way = await ui.choose([{ id: 'same', text: t.choices.same }, { id: 'other', text: t.choices.other }], t.hand); note('dictation', way);
   const mine = run.hand, other = way === 'other' ? { slant: (mine.slant + 2) % 3, a: mine.a, r: mine.r, t: mine.t } : mine;

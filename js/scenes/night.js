@@ -150,7 +150,7 @@ export const WINDOW = [.6253, -.0781, .0304, .6259, 649.4, 522.7];
 export async function morning() {
   const t = game.text.morning, s = await open('morning', { start: -12.6, exit: 9.6, night: .10, wet: 0 }); s.fogLevel = .75; await figures('pal', 'palstill', 'manstill', 'manaway');
   audio.loop('night', .22, 2); audio.music(.22, 3); audio.ready(['watch', 'walk', 'hit']); const w = run.walls.school; if (w) { s.old = new Wall(w.text, { x: 1.55, y: 2.0, z: 1.3, size: 36, colour: '#5f5b54' }, w.count); s.oldAlpha = .34; }
-  const radu = { x: -9.8, y: .5, sheet: 'palstill' }, man = { x: 11.5, y: .7, sheet: 'manstill', flip: true }; s.people.push(man, radu);
+  const radu = { x: -9.8, y: .5, sheet: 'palstill' }, man = { x: 11.5, y: .7, sheet: 'manstill', flip: true }; s.people.push(man, radu); ui.cast({ radu: [radu, 0], matei: [s, 0] }, p => [s.sx(p.x, p.y), GROUND - 300]);
   for (const [x, v, sheet, scale] of [[-6.2, 1.15, 'pal', .98], [-1.5, 1.2, 'walk', 1.02], [2.6, 1.12, 'pal', 1.05], [-15.5, 1.3, 'walk', .97]]) s.people.push({ x, y: .95, sheet, scale, frame: Math.random() * 12, update(dt, p) { if (p.x > 9.9) { p.gone = true; return; } s.stroll(p, v); } });
   await game.wait(1.4); await ui.say('', t.intro); s.locked = false; let stared = 0, looked = false, told = false;
   let joined = false; radu.update = dt => { if (!joined) return; const goal = s.x - 1.05, d = goal - radu.x; if (Math.abs(d) > .08) { radu.sheet = 'pal'; s.stroll(radu, clamp(d * 3, -2.2, 2.2)); } else radu.sheet = 'palstill'; };
@@ -160,6 +160,6 @@ export async function morning() {
   };
   await game.until(() => s.x > 6.3); s.locked = true; if (!looked) { ui.flash(t.walked); watched('gate'); await game.wait(3.2); }
   // with enough fear, the honest answer is still thought but can no longer be spoken
-  const id = await ui.choose([{ id: 'tell', text: t.choices.tell, cut: run.fear >= 4 }, { id: 'ask', text: t.choices.ask }, { id: 'go', text: t.choices.go }], t.thought); note('radu', id); if (id === 'tell') { audio.music(0, .1); await game.wait(.9); } await ui.talk(t.answers[id]); if (id === 'go') await ui.say('', t.sleeve);
+  const id = await ui.choose([{ id: 'tell', text: t.choices.tell, cut: run.fear >= 4, said: true }, { id: 'ask', text: t.choices.ask, said: true }, { id: 'go', text: t.choices.go, said: true }], t.thought); note('radu', id); if (id === 'tell') { audio.music(0, .1); await game.wait(.9); } await ui.talk(t.answers[id]); if (id === 'go') await ui.say('', t.sleeve);
   s.locked = false; await game.until(() => s.x > 9.5); s.leave(); audio.loop('night', 0, 1.5); await game.wait(1.6); return 'class';
 }

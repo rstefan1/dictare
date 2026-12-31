@@ -19,7 +19,7 @@ export async function opening() {
   ui.flash(t.stop, 'alarm', 1900); audio.loop('room', 0, .2); audio.loop('candles', .05, .4); await game.wait(1.7); audio.play('stairs', { level: .55, last: 1.6 }); ui.flash(t.steps, 'alarm', 2200); await game.wait(2.2); audio.hush(.15); await game.wait(.9); scene.lit = .35; audio.play('knock', { level: 1 }); ui.flash(t.knock, 'alarm', 1500); await game.wait(1.5); scene.black = scene.fade = 1; await game.wait(.6); await ui.say('', t.ago); return 'dictation';
 }
 export async function dictation() {
-  await title(1); const t = game.text.dictation, scene = await enter('class1'); audio.ready(['nib1', 'nib2', 'nib3', 'nib4', 'page', 'key', 'watch', 'wood']);
+  await title(1); const t = game.text.dictation, scene = await enter('class1'); scene.voices({ matei: [830, 620], radu: [1062, 620], teacher: [826, 430, -330] }); audio.ready(['nib1', 'nib2', 'nib3', 'nib4', 'page', 'key', 'watch', 'wood']);
   audio.loop('room', .12, 3); audio.loop('murmur', .10, 3); await game.wait(1.4); await ui.tell(t.intro); await chooseHand(t, scene); await away(scene);
   await ui.talk(t.nib); await press(scene, t.give); audio.play('wood', { level: .3, last: .5 }); await ui.talk(t.given);
   // the margin of the notebook: Radu asks, the player answers
@@ -32,7 +32,7 @@ export async function dictation() {
   audio.play('page', { level: .5 }); await away(scene); scene.goal = 1.10; scene.at = [.82, .5]; await ui.say('', t.collect[0]); audio.play('key', { level: .8 }); await ui.say('', t.collect[1]); watched('sheets'); await game.wait(1); await leave(scene); return 'yard';
 }
 export async function yard() {
-  const t = game.text.yard, scene = await enter('yard'); audio.ready(['watch', 'newspaper']); audio.loop('night', .16, 3); scene.goal = 1.08; scene.at = [.45, .5]; await game.wait(1.6); await ui.talk(t.talk);
+  const t = game.text.yard, scene = await enter('yard'); scene.voices({ matei: [800, 620], radu: [957, 610] }); audio.ready(['watch', 'newspaper']); audio.loop('night', .16, 3); scene.goal = 1.08; scene.at = [.45, .5]; await game.wait(1.6); await ui.talk(t.talk);
   scene.at = [.70, .49]; scene.pace = .5; scene.goal = 2.1; await game.wait(1); audio.loop('night', .05, 1); audio.play('newspaper', { level: .35 }); watched('fence'); await game.wait(.9); await ui.say('', t.man); await leave(scene); return 'card1';
 }
 

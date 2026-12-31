@@ -47,6 +47,7 @@ a { color: var(--paper); text-underline-offset: .2em; }
 #hide { right: 3%; }
 kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em; padding: 0 .35em; border: 1px solid currentColor; border-radius: 3px; text-align: center; line-height: 1.5; }
 #whispers p { position: absolute; margin: 0; translate: -50% -100%; width: max-content; max-width: 44%; font-style: italic; text-align: center; text-shadow: 0 0 10px #000, 0 0 4px #000, 0 1px 2px #000; background: rgba(6, 6, 8, .62); padding: .1em .5em; animation: come .5s ease-out; transition: opacity .6s; }
+#whispers b { display: block; font-style: normal; color: #fff; }
 #whispers p.gone { opacity: 0; }
 #gear { position: absolute; right: 1.6%; top: 2.6%; width: 44px; padding: 0; display: grid; place-items: center; background: rgba(8, 8, 10, .5); border-color: transparent; }
 

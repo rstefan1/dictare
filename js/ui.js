@@ -5,27 +5,29 @@ const caption = $('#caption'), who = $('#who'), line = $('#line'), choices = $('
 let T = null, waiting = null, timer = 0;
 export const setText = text => { T = text; next.textContent = T.advance; };
 // ---------- who speaks ----------
-let places = null, spot = null, talking = null, heard = null; const met = new Set();
-/** Where the people of a scene stand: { radu: [x, y, 'words for a voice that cannot be seen'] }, in the picture; at() tells where that is on the screen. */
+let places = null, spot = null, talking = null, heard = null, aim = 0; const met = new Set();
+/** Where the people of a scene stand: { radu: [x, y, how far aside the box stands, 'words for a voice that cannot be seen'] }, in the picture; at() tells where that is on the screen. */
 export function cast(people, at) { places = people; spot = at; heard = null; }
 /** The point of the picture where the one who speaks stands. */
-export const speaker = () => talking && places?.[talking]?.length > 1 ? places[talking] : null;
+export const speaker = () => talking && places?.[talking]?.length > 1 ? places[talking].slice(0, 2) : null;
 const known = name => name && places && Object.keys(T.cast).find(id => T.cast[id].name === name);
 const called = id => id === 'matei' ? `${T.cast.matei.name} (${T.you})` : T.cast[id].name;
 function hush() { caption.hidden = tail.hidden = true; talking = null; }
 /** The box stands on the side of the speaker, Matei's always more to the right, and its point turns towards them. */
-function stand() {
+function stand(still = false) {
   if (!talking) return; const W = stage.clientWidth, H = stage.clientHeight, right = (next.hidden ? W * .97 : next.offsetLeft - W * .015), mine = talking === 'matei', w = caption.offsetWidth, at = speaker() && spot(...speaker()), [x, y] = at ? at.map(v => v * W / 1920) : [mine ? W : 0, 0];
-  const from = W * (mine ? .36 : .03), to = mine ? right : Math.min(right, W * .66), left = Math.max(W * .03, Math.min(Math.max(from, x - w / 2), to - w)); caption.style.left = left + 'px';
+  const lean = at && typeof places[talking][2] === 'number' ? places[talking][2] * W / 1920 : 0, from = W * (mine ? .36 : .03), to = mine || lean ? right : Math.min(right, W * .66), left = still ? caption.offsetLeft : Math.max(W * .03, Math.min(Math.max(from, x + lean - w / 2), to - w)); if (!still) caption.style.left = left + 'px'; aim = x + y;
   const top = caption.offsetTop, low = top + caption.offsetHeight, up = y < top - H * .03, edge = up ? top + 2 : low - 2; tail.hidden = !at || !up && y < low + H * .03; if (tail.hidden) return;
-  const b = W * .013, base = Math.max(left + b * 1.6, Math.min(left + w - b * 1.6, x)), far = Math.hypot(x - base, y - edge), k = Math.min(.7, H * .13 / far); tail.style.clipPath = `polygon(${base - b}px ${edge}px, ${base + b}px ${edge}px, ${base + (x - base) * k}px ${edge + (y - edge) * k}px)`;
+  const b = W * .013, base = Math.max(left + b * 1.6, Math.min(left + w - b * 1.6, x + lean)), far = Math.hypot(x - base, y - edge), k = Math.min(.7, H * .13 / far); tail.style.clipPath = `polygon(${base - b}px ${edge}px, ${base + b}px ${edge}px, ${base + (x - base) * k}px ${edge + (y - edge) * k}px)`;
 }
 addEventListener('resize', () => stand());
+/** The picture moves slowly; the point of the box moves with it. */
+export function follow() { const at = speaker() && spot(...speaker()); if (!at) return; if (Math.abs((at[0] + at[1]) * stage.clientWidth / 1920 - aim) > 3) stand(true); }
 function show(name, text, kind) {
   const id = kind === 'speech' && known(name); talking = id || null; tail.hidden = true; caption.style.left = ''; before.hidden = true; who.textContent = name || '';
   if (id) {
     kind = 'speech voice'; if (heard && heard.id !== id) { before.textContent = `${called(heard.id)}: ${heard.text}`; before.hidden = false; } heard = { id, text };
-    const note = [met.has(id) ? '' : T.cast[id].role, places[id]?.at(-1)].filter(s => s && typeof s === 'string').join(', '), mark = sign(id); met.add(id); who.textContent = ''; if (mark) who.append(mark); who.append(el('b', called(id))); if (note) who.append(el('i', note));
+    const note = [met.has(id) ? '' : T.cast[id].role, places[id]?.find(v => typeof v === 'string')].filter(Boolean).join(', '), mark = sign(id); met.add(id); who.textContent = ''; if (mark) who.append(mark); who.append(el('b', called(id))); if (note) who.append(el('i', note));
   } else heard = null;
   line.textContent = text; caption.className = kind; caption.hidden = false; caption.style.animation = 'none'; void caption.offsetWidth; caption.style.animation = ''; }
 /** A line that waits for the reader. */
@@ -69,8 +71,8 @@ export function typing(text, count) {
 export function status(text) { strip.hidden = !text; strip.textContent = text || ''; }
 export function button(which, label, key) { const b = which === 'act' ? act : hide; if (!label) { b.hidden = true; return; } if (b.dataset.label !== label) { b.dataset.label = label; b.innerHTML = ''; const k = document.createElement('kbd'); k.textContent = key; b.append(k, label); } b.hidden = false; }
 /** Words overheard in the street, placed where they come from. x and y are parts of the picture, 0 to 1. */
-export function whisper(text, x, y, ms = 1500 + text.length * 70) {
-  const p = document.createElement('p'); p.textContent = text; p.style.left = Math.max(17, Math.min(83, x * 100)) + '%'; p.style.top = y * 100 + '%'; whispers.append(p);
+export function whisper(text, x, y, ms = 1500 + text.length * 70, name = '') {
+  const p = document.createElement('p'); if (name) p.append(el('b', name)); p.append(text); p.style.left = Math.max(17, Math.min(83, x * 100)) + '%'; p.style.top = y * 100 + '%'; whispers.append(p);
   setTimeout(() => p.classList.add('gone'), ms); setTimeout(() => p.remove(), ms + 700); return ms;
 }
 export const quiet = () => { whispers.textContent = ''; };

@@ -47,7 +47,7 @@ export async function bread() {
   cutting = false; ui.status(null); ui.clear(); const all = [LOAF[0] - 30, ...cuts.sort((a, b) => a - b), LOAF[1] + 24], wide = all.slice(1).map((b, i) => b - all[i]); note('bread', wide.map(Math.round));
   for (let i = 0; i < 5; i++) parts.push({ a: all[i], b: all[i + 1], to: i, t: 0, off: (i - 2) * 7, turn: (i - 2) * .16, go: false });
   for (const [i, p] of parts.entries()) { p.go = true; audio.play('cloth', { level: .35 }); await game.wait(.5); ui.whisper(t.names[i], PLATES[i][0] / W, PLATES[i][1] / H + .19, 12000); }
-  await game.wait(1.4); await ui.say('', t.small); await ui.talk(t.ana); Object.assign(parts[3], { to2: 2, u: 0 }); audio.play('cloth', { level: .4 }); await game.wait(1.9); await ui.say('', t.truth); ui.quiet(); await leave(scene); return 'article';
+  scene.voices({ ana: [960, 300], grandfather: [1309, 330] }); await game.wait(1.4); await ui.say('', t.small); await ui.talk(t.ana); Object.assign(parts[3], { to2: 2, u: 0 }); audio.play('cloth', { level: .4 }); await game.wait(1.9); await ui.say('', t.truth); ui.quiet(); await leave(scene); return 'article';
 }
 const HEADS = [[835, 600], [1060, 600], [118, 610], [1785, 610], [890, 530], [1045, 540], [1525, 520], [400, 530], [250, 540], [1690, 540]];
 /** Breath that can be seen: the class is as cold as the street. */
@@ -55,7 +55,7 @@ function breath(scene) {
   const old = scene.behind; scene.behind = () => { old?.(); HEADS.forEach(([x, y], i) => { const p = (scene.time * .28 + i * .37) % 1; if (p > .62) return; const q = p / .62, [sx, sy] = scene.spot(x + (i % 2 ? 26 : -26) * q, y - 62 * q); glow(sx, sy, 46 + 92 * q, '226,226,222', .55 * Math.sin(q * Math.PI)); }); };
 }
 export async function article() {
-  const t = game.text.article, scene = await enter('class3'); audio.ready(['nib1', 'nib2', 'nib3', 'nib4', 'breath', 'page', 'cough3', 'pen']); audio.loop('room', .16, 3); audio.loop('night', .14, 3); audio.music(.12, 4); breath(scene); scene.goal = 1.07; await game.wait(1.4); audio.play('cough3', { level: .3 }); await ui.tell(t.intro); await ui.talk(t.talk);
+  const t = game.text.article, scene = await enter('class3'); scene.voices({ matei: [830, 640], teacher: [826, 440, -330] }); audio.ready(['nib1', 'nib2', 'nib3', 'nib4', 'breath', 'page', 'cough3', 'pen']); audio.loop('room', .16, 3); audio.loop('night', .14, 3); audio.music(.12, 4); breath(scene); scene.goal = 1.07; await game.wait(1.4); audio.play('cough3', { level: .3 }); await ui.tell(t.intro); await ui.talk(t.talk);
   const page = scene.page = new Page({ x: 330, y: 120, w: 1260, h: 790, top: 170, left: 160, size: 33, gap: 108, shake: 3.4, seed: 11 }); await game.wait(.8);
   for (const [i, draft] of t.drafts.entries()) {
     const from = page.done.length; await dictate(scene, draft, run.hand); await game.wait(.9); const words = draft.slice(0, -1), last = words.lastIndexOf(' ') + 1; audio.play('page', { level: .3 }); audio.play('pen', { level: .7, last: 1.4 }); audio.music(.25 + .12 * i, 1);
@@ -70,7 +70,7 @@ export async function letter() {
   await game.wait(.6); audio.play('page', { level: .6 }); await away(scene); scene.lit = 0; await game.wait(.8); audio.play('wood', { level: .5 }); await ui.say('', t.sent[0]); watched('post'); await game.wait(2.2); await ui.say('', t.sent[1]); await leave(scene); return 'office';
 }
 export async function office() {
-  const t = game.text.office, scene = await enter('office'); audio.ready(['stamp', 'page', 'clock']); audio.loop('clock', .34, 2); audio.music(.3, 4); scene.goal = 1.1; scene.at = [.5, .6]; scene.pace = .08; await game.wait(1.8); await ui.say('', t.intro);
+  const t = game.text.office, scene = await enter('office'); scene.voices({ matei: [530, 520], principal: [966, 530] }); audio.ready(['stamp', 'page', 'clock']); audio.loop('clock', .34, 2); audio.music(.3, 4); scene.goal = 1.1; scene.at = [.5, .6]; scene.pace = .08; await game.wait(1.8); await ui.say('', t.intro);
   scene.page = new Page({ x: 380, y: 150, w: 1160, h: 640, top: 160, left: 130, size: 27, gap: 92, tilt: .03 }); const p = scene.page; await p.write(game.text.letter.head, run.hand, { own: false, speed: 400 }); await p.write(game.text.letter.own, run.hand, { own: false, speed: 400 }); if (run.pick.letter === 'signed') await p.write(game.text.letter.name, run.hand, { own: false, speed: 400 });
   p.g.strokeStyle = 'rgba(50,44,36,.35)'; p.g.lineWidth = 3; for (const y of [213, 427]) { p.g.beginPath(); p.g.moveTo(0, y); p.g.lineTo(p.w, y + 3); p.g.stroke(); } audio.play('page', { level: .5 }); await game.wait(1.6);
   await ui.talk(run.pick.letter === 'signed' ? t.signed : t.blank); await away(scene); await ui.talk(t.talk); audio.play('stamp', { level: .8 }); await ui.say('', t.end); await leave(scene); return 'card3';

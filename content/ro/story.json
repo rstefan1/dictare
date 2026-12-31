@@ -484,7 +484,11 @@
         "Vecina",
         "Nimic. Eu n-am auzit nimic."
       ]
-    ]
+    ],
+    "from": {
+      "father": "din hol",
+      "neighbor": "din spatele ușii"
+    }
   },
   "search": {
     "before": [
@@ -543,16 +547,34 @@
           "Matei n-a spus nimănui. Nici acasă n-a mai adus vorba."
         ]
       ]
+    },
+    "from": {
+      "school": "la școală"
     }
   },
   "supper": {
     "intro": "Seara, tata dă radioul tare, pe muzică. Abia apoi începe să vorbească.",
     "whispers": [
-      "— L-au chemat și pe Ionescu.",
-      "— Când?",
-      "— Marți. N-a spus ce l-au întrebat.",
-      "— Tată, să nu mai scrii nimic la mașină.",
-      "— Mai încet. Copiii."
+      [
+        "Tata",
+        "L-au chemat și pe Ionescu."
+      ],
+      [
+        "Mama",
+        "Când?"
+      ],
+      [
+        "Tata",
+        "Marți. N-a spus ce l-au întrebat."
+      ],
+      [
+        "Tata",
+        "Tată, să nu mai scrii nimic la mașină."
+      ],
+      [
+        "Mama",
+        "Mai încet. Copiii."
+      ]
     ],
     "above": "De sus, din colțul lămpii, se vede toată masa."
   },
@@ -703,7 +725,10 @@
       "open": "Te duci la ușă"
     },
     "stayed": "Au bătut iar. Tata a descuiat.",
-    "opened": "Tata te-a dat la o parte. A descuiat el."
+    "opened": "Tata te-a dat la o parte. A descuiat el.",
+    "from": {
+      "voice": "din spatele ușii"
+    }
   },
   "coat": {
     "men": [
@@ -723,7 +748,10 @@
     "none": "Nimeni nu i-a răspuns.",
     "father": "Tata stă lângă ușă cu pumnii strânși. Nu spune nimic.",
     "last": "Ultimul nasture. Mama nu dă drumul gulerului.",
-    "go": "Pe scări nu s-a aprins nicio lumină. Toți erau treji."
+    "go": "Pe scări nu s-a aprins nicio lumină. Toți erau treji.",
+    "from": {
+      "ana": "din spatele tău"
+    }
   },
   "question": {
     "intro": [
@@ -785,7 +813,10 @@
       ]
     ],
     "after": "Afară se făcuse ziuă.",
-    "wall": "Vrem libertate!"
+    "wall": "Vrem libertate!",
+    "from": {
+      "officer": "din spatele tău"
+    }
   },
   "meeting": {
     "intro": [
