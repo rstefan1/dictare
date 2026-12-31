@@ -7,8 +7,7 @@
     "begin": "Începe",
     "resume": "Continuă",
     "again": "Ia-o de la capăt",
-    "settings": "Setări",
-    "credits": "Sunete și surse"
+    "settings": "Setări"
   },
   "question": {
     "before": "Înainte să începi, răspunde sincer.",
@@ -20,9 +19,9 @@
     "now": "Acum:"
   },
   "home": {
-    "intro": ["Octombrie 1985. Matei are 15 ani.", "S-a luat iar curentul. Tema se face la lumânare."],
+    "intro": ["Octombrie 1985. Matei are 14 ani.", "S-a luat iar curentul. Tema se face la lumânare."],
     "hand": "Așa scrie Matei. Alege-i scrisul.",
-    "sample": "Matei, clasa a noua. Caiet de lucrări.",
+    "sample": "Matei, clasa a opta. Caiet de lucrări.",
     "slant": "Cum stau literele",
     "letter": "Litera",
     "done": "Acesta e scrisul meu",
@@ -128,7 +127,7 @@
     "talk": [["Profesoara", "Astăzi dăm o dictare."], ["Un elev", "Doar noi?"], ["Profesoara", "Toată școala."]],
     "hand": "Cum scrii?",
     "choices": { "same": "Scriu ca de obicei", "other": "Încerc să scriu altfel" },
-    "head": "Matei, clasa a noua",
+    "head": "Matei, clasa a opta",
     "first": { "bread": "Fiecare copil are pîine, carte și un viitor luminos.", "heat": "Fiecare copil are căldură, carte și un viitor luminos.", "light": "Fiecare copil are lumină, carte și un viitor fericit." },
     "second": { "freedom": "Noi trăim și învățăm în libertate.", "truth": "Noi spunem totdeauna numai adevărul." },
     "echo": "E cuvântul tău. De pe zid.",
@@ -144,7 +143,6 @@
     "title": "Sfârșitul capitolului de probă",
     "myth": "Se spune azi:",
     "fact": "Ce s-a întâmplat:",
-    "source": "Sursa",
     "replay": "Joacă din nou",
     "home": "Înapoi la început"
   },
