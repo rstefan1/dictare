@@ -31,21 +31,32 @@ export async function queue() {
   }
   ui.status(null); ui.whisper(t.seller, .62, .5, 3200); audio.play('door_far', { level: .3 }); await game.wait(3.4); await ui.say('', t.got); note('queue', { lost }); await leave(scene); return 'bread';
 }
-const PLATES = [[246, 306], [611, 206], [960, 177], [1309, 206], [1674, 306]], LOAF = [698, 1172];
+const PLATES = [[246, 306], [611, 206], [960, 177], [1309, 206], [1674, 306]], LOAF = [684, 1141], CUTS = [742, 1095], MID = 628;      // the loaf, from its end to the middle of the shop's cut
+const plump = x => Math.sqrt(Math.max(.05, 1 - Math.abs((x - 998) / 314) ** 2.7));                   // how high the loaf is there
 export async function bread() {
   const t = game.text.bread, scene = await enter('bread_board'), loaf = await layer('loaf'); audio.ready(['slice', 'cloth']); audio.loop('room', .2, 2); audio.loop('clock', .2, 2); scene.goal = scene.zoom = 1; const cuts = [], parts = []; let x = 935, cutting = true;
   scene.sx = v => v; scene.x = x;
-  const piece = (from, to, dx, dy, r, k = 1) => { const c = loaf.k, w = to - from; ctx.save(); ctx.translate((from + to) / 2 + dx, 628 + dy); ctx.rotate(r); ctx.scale(k, k); ctx.drawImage(loaf, from * c, 470 * c, w * c, 330 * c, -w / 2, -158, w, 330); ctx.restore(); };
-  scene.onTick = dt => { if (cutting) scene.x = x = clamp(x + game.input.dir * 260 * dt, LOAF[0] + 26, LOAF[1] - 26); for (const p of parts) p.t = Math.min(1, p.t + (p.go ? dt * .8 : 0)); };
+  const oval = (x, s) => ctx.ellipse(x, 0, 52 * s, 118 * s, .1, 0, 7);
+  /** One piece, seen a little from the right: the crust between two cuts and the crumb of the right cut. */
+  const piece = (from, to, dx, dy, r, k = 1, plate = 0) => {
+    const c = loaf.k, mid = (from + to) / 2, a = plump(from), b = plump(to), first = from === LOAF[0], last = to === LOAF[1]; ctx.save(); ctx.translate(mid + dx, MID + dy);
+    if (plate) { ctx.save(); const s = Math.min(1, .5 + (to - from) / 180); ctx.scale(s, .82 * s); const g = ctx.createRadialGradient(14, 40, 10, 14, 40, 125); g.addColorStop(0, `rgba(6,6,8,${.75 * plate})`); g.addColorStop(1, 'rgba(6,6,8,0)'); ctx.fillStyle = g; ctx.fillRect(-140, -120, 300, 300); ctx.restore(); }
+    ctx.rotate(r); ctx.scale(k, k); ctx.translate(-mid, 0); ctx.save();
+    if (!first || !last) { ctx.beginPath(); if (!first) oval(from, a); if (last) ctx.rect(from, -170, 600, 340); else ctx.rect(first ? from - 40 : from, -170, to - from + (first ? 40 : 0), 340); ctx.clip(); }
+    ctx.drawImage(loaf, 640 * c, (MID - 170) * c, 600 * c, 340 * c, 640, -170, 600, 340); ctx.restore();
+    if (!last) { ctx.save(); ctx.beginPath(); oval(to, b); ctx.clip(); ctx.drawImage(loaf, 1084 * c, 507 * c, 115 * c, 240 * c, to - 57 * b, -120 * b, 115 * b, 240 * b); ctx.restore(); ctx.beginPath(); oval(to, b); ctx.strokeStyle = 'rgba(12,11,13,.85)'; ctx.lineWidth = 4; ctx.stroke(); }
+    ctx.restore();
+  };
+  scene.onTick = dt => { if (cutting) scene.x = x = clamp(x + game.input.dir * 260 * dt, ...CUTS); for (const p of parts) p.t = Math.min(1, p.t + (p.go ? dt * .8 : 0)); };
   scene.paint = () => {
-    if (!parts.length) { const all = [LOAF[0] - 30, ...cuts.slice().sort((a, b) => a - b), LOAF[1] + 24]; for (let i = 0; i < all.length - 1; i++) piece(all[i], all[i + 1], (i - cuts.length / 2) * 7, 0, 0); }
-    for (const p of parts) { const e = ease(p.t), cx = (p.a + p.b) / 2, [px, py] = PLATES[p.to]; const shift = p.to2 === undefined ? 0 : ease(p.u); const [qx, qy] = PLATES[p.to2 ?? p.to]; piece(p.a, p.b, p.off * (1 - e) + (px + (qx + 44 - px) * shift - cx) * e, (py + (qy + 16 - py) * shift - 628) * e, p.turn * e, 1 - .22 * e); if (p.to2 !== undefined) p.u = Math.min(1, p.u + scene.dt * .7); }
+    if (!parts.length) { const all = [LOAF[0], ...cuts.slice().sort((a, b) => a - b), LOAF[1]]; for (let i = all.length - 2; i >= 0; i--) piece(all[i], all[i + 1], (i - cuts.length / 2) * 12, 0, 0); }
+    for (const p of [...parts].reverse()) { const e = ease(p.t), cx = (p.a + p.b) / 2, [px, py] = PLATES[p.to]; const shift = p.to2 === undefined ? 0 : ease(p.u); const [qx, qy] = PLATES[p.to2 ?? p.to]; piece(p.a, p.b, p.off * (1 - e) + (px + (qx + 44 - px) * shift - cx) * e, (py + (qy + 16 - py) * shift - 628) * e, p.turn * e, 1 - .3 * e, e); if (p.to2 !== undefined) p.u = Math.min(1, p.u + scene.dt * .7); }
     if (cutting) { ctx.fillStyle = 'rgba(8,8,10,.55)'; ctx.fillRect(x + 5, 474, 9, 330); ctx.fillStyle = '#cfcabd'; ctx.beginPath(); ctx.moveTo(x - 7, 452); ctx.lineTo(x + 5, 452); ctx.lineTo(x + 5, 800); ctx.quadraticCurveTo(x - 6, 780, x - 7, 740); ctx.fill(); ctx.fillStyle = '#111013'; ctx.fillRect(x - 12, 330, 22, 128); ctx.strokeStyle = '#e8e2d3'; ctx.lineWidth = 2; ctx.strokeRect(x - 12, 330, 22, 128); }
   };
   scene.aim = () => { const d = LOAF[0] + 95 * (cuts.length + 1) - x; return !cutting || Math.abs(d) < 12 ? 0 : Math.sign(d); }; await game.wait(1.2); ui.flash(t.how, 'story', 6500); const left = () => ui.status(`${t.left} ${4 - cuts.length}`); left();
-  while (cuts.length < 4) { await press(scene, t.cut); if (cuts.some(c => Math.abs(c - x) < 24)) { audio.play('cloth', { level: .3 }); continue; } cuts.push(x); audio.play('slice', { level: .8 }); left(); await game.wait(.35); }
-  cutting = false; ui.status(null); ui.clear(); const all = [LOAF[0] - 30, ...cuts.sort((a, b) => a - b), LOAF[1] + 24], wide = all.slice(1).map((b, i) => b - all[i]); note('bread', wide.map(Math.round));
-  for (let i = 0; i < 5; i++) parts.push({ a: all[i], b: all[i + 1], to: i, t: 0, off: (i - 2) * 7, turn: (i - 2) * .16, go: false });
+  while (cuts.length < 4) { await press(scene, t.cut); if (cuts.some(c => Math.abs(c - x) < 34)) { audio.play('cloth', { level: .3 }); continue; } cuts.push(x); audio.play('slice', { level: .8 }); left(); await game.wait(.35); }
+  cutting = false; ui.status(null); ui.clear(); const all = [LOAF[0], ...cuts.sort((a, b) => a - b), LOAF[1]], wide = all.slice(1).map((b, i) => b - all[i]); note('bread', wide.map(Math.round));
+  for (let i = 0; i < 5; i++) parts.push({ a: all[i], b: all[i + 1], to: i, t: 0, off: (i - 2) * 12, turn: (i - 2) * .16, go: false });
   for (const [i, p] of parts.entries()) { p.go = true; audio.play('cloth', { level: .35 }); await game.wait(.5); ui.whisper(t.names[i], PLATES[i][0] / W, PLATES[i][1] / H + .19, 12000); }
   scene.voices({ ana: [960, 300], grandfather: [1309, 330] }); await game.wait(1.4); await ui.say('', t.small); await ui.talk(t.ana); Object.assign(parts[3], { to2: 2, u: 0 }); audio.play('cloth', { level: .4 }); await game.wait(1.9); await ui.say('', t.truth); ui.quiet(); await leave(scene); return 'article';
 }

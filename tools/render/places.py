@@ -115,16 +115,34 @@ elif KIND=='bread':
     oil=mat('oilcloth',(.30,.29,.27),.45,.1,20,0,.12); box(0,0,-.02,3,2.4,.04,oil)
     for i in range(-9,10): box(i*.16,0,.0012,.006,2.4,.0006,wallm); box(0,i*.16,.0012,3,.006,.0006,wallm)
     box(0,.02,.012,.56,.30,.024,desk,.01)
-    if VAR!='board': b=bmesh.new(); bmesh.ops.create_uvsphere(b,u_segments=40,v_segments=24,radius=1); bmesh.ops.scale(b,vec=(.21,.095,.075),verts=b.verts); bmesh.ops.translate(b,vec=(0,.02,.075),verts=b.verts)
     if VAR!='board':
-        crust=mat('crust',(.30,.19,.10),.85,.9,26,0,.45); o=finish(b,'loaf',crust,None,.005,.006,3,.3); crumb=mat('crumb',(.60,.55,.45),.95,.8,60,0,.12)
-        for v in o.data.vertices:
-            if v.co.x>.16: v.co.x=.16                          # the shop cut it in two
-        box(.158,.02,.078,.006,.118,.088,crumb,.003)
+        crust=mat('crust',(.40,.215,.095),.62,.22,70,0,.22); crumb=mat('crumb',(.80,.74,.62),1,1,75,0,.16)
+        nt=crust.node_tree; bs=nt.nodes['Principled BSDF']; mx=nt.nodes.new('ShaderNodeMixRGB'); at=nt.nodes.new('ShaderNodeAttribute'); at.attribute_name='pale'; old=bs.inputs['Base Color'].links[0].from_socket       # paler where the crust opened
+        nt.links.new(old,mx.inputs[1]); mx.inputs[2].default_value=(.58,.38,.20,1); nt.links.new(at.outputs['Fac'],mx.inputs[0]); nt.links.new(mx.outputs[0],bs.inputs['Base Color'])
+        b=bmesh.new(); bmesh.ops.create_uvsphere(b,u_segments=260,v_segments=150,radius=1)
+        for v in b.verts:
+            x,y,z=v.co; x,z=z,-x; q=(1-abs(x)**2.7)**.5 if abs(x)<1 else 0; r=math.hypot(y,z) or 1; X=x*.245; Y=y/r*q*.098; Z=z/r*q*.080           # a long loaf, full almost to the ends
+            if Z<-.045: Z=-.045+(Z+.045)*.12
+            n=noise.noise(Vector((X*9,Y*9,Z*9)))*.006+noise.noise(Vector((X*28,Y*28,Z*28)))*.0016; k=0
+            if Z>.0:
+                for c in(-.165,-.085,-.005,.075):                                                                                                # the baker's cuts, which opened in the oven
+                    u=(X-c)*.86-Y*.50; w=(X-c)*.50+Y*.86; f=max(0,1-(w/.062)**2); d=abs(u); k+=f*(-.0055*math.exp(-(d/.010)**2)+.004*math.exp(-((d-.0175)/.008)**2))
+            s=1+(n+k)/max(.03,math.sqrt(Y*Y+Z*Z)); v.co=(X+.03,Y*s+.02,Z*s+.069)
+        b.faces.ensure_lookup_table()
+        pale=b.verts.layers.float.new('pale')
+        for v in b.verts:
+            X,Y=v.co.x-.03,v.co.y-.02; v[pale]=max([max(0,1-(((X-q)*.86-Y*.50)/.017)**4)*max(0,1-(((X-q)*.50+Y*.86)/.056)**4) for q in(-.165,-.085,-.005,.075)]) if v.co.z>.075 else 0
+        for f in b.faces: f.smooth=True
+        g=bmesh.ops.bisect_plane(b,geom=b.verts[:]+b.edges[:]+b.faces[:],plane_co=(.150,.02,.07),plane_no=(.80,-.20,.56),clear_outer=True)     # the shop cut it in two
+        e=[x for x in g['geom_cut'] if isinstance(x,bmesh.types.BMEdge)]; cap=bmesh.ops.contextual_create(b,geom=e)['faces']
+        for f in cap: f.material_index=1; f.smooth=False
+        me=bpy.data.meshes.new('loaf'); b.to_mesh(me); b.free(); o=obj('loaf',me); [me.materials.append(m) for m in(crust,crumb)]
     for i,(x,y) in enumerate(((-.62,.33),(-.31,.43),(0,.46),(.31,.43),(.62,.33))): cyl(x,y,.006,.10,.012,enamel,.125,48); cyl(x,y,.0135,.082,.003,tin,.08,48); mark('p%d'%i,(x,y,.02))
     for x in(-.21,.16): mark('l%.2f'%x,(x,.02,.075))
     mark('top',(0,.115,.075)); mark('bottom',(0,-.075,.075))
-    world((.6,.66,.76),.06); area(-1.3,.9,1.1,.5,.5,26,(rad(-38),rad(-50),0),(1,.86,.62)); expo=.6; camera((0,-.42,1.42),(0,.12,0),lens=34)
+    world((.6,.66,.76),.06); area(-1.3,.9,1.1,.5,.5,26,(rad(-38),rad(-50),0),(1,.86,.62)); area(1.0,-.3,.9,.7,.7,7,(rad(18),rad(48),0),(1,.88,.68)); expo=.5; camera((0,-.42,1.42),(0,.12,0),lens=34)
+    if VAR=='mask':                                                                    # the same loaf, white on black, for cutting it out
+        white=mat('white',(0,0,0),1,emit=(1,1,1),es=5); [me.materials.__setitem__(i,white) for i in range(2)]; world((0,0,0),0); [setattr(x,'hide_render',True) for x in bpy.data.objects if x.type in('MESH','LIGHT') and x!=o]
 
 elif WHERE=='queue':
     Y=6; inner=mat('inner',(.55,.5,.42),.9,.1,6,0,.2)
