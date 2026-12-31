@@ -2,6 +2,8 @@
 
   coal.py page  far.png near.png out_far.webp out_near.webp   scenery in two layers
   coal.py one   in.png out.webp [snow]                        a single picture
+  coal.py lift  with.png without.png out.webp                  one object lifted from its place (alpha)
+  coal.py photo in.png out.webp                               not a drawing: a grainy photograph taken from far away
   coal.py cut   in.png out.webp                               a cut-out layer (alpha)
   coal.py sheet dir name out.webp                             the frames of one figure, side by side
 """
@@ -59,6 +61,13 @@ if __name__=='__main__':
         L=comp@np.array([.3,.59,.11],np.float32); lohi=(np.percentile(L,1),np.percentile(L,99.5))
         f,_,_=draw(far,lohi=lohi); save(f,a[2],q=70); n,t,_=draw(comp,lohi=lohi); save(n,a[3],rough(al[...,0],t),q=72)
     elif m=='one': img,_,_=draw(load(a[0])[...,:3],vignette=.5); save(img,a[1],q=80)
+    elif m=='lift':
+        from scipy.ndimage import label, binary_fill_holes, binary_opening
+        w=load(a[0])[...,:3]; d=np.abs(G(w,(1.2,1.2,0))-G(load(a[1])[...,:3],(1.2,1.2,0))).max(-1)>.035; d=binary_opening(d,iterations=3); lb,n=label(d); d=binary_fill_holes(lb==1+np.argmax([(lb==i).sum() for i in range(1,n+1)]))
+        img,t,_=draw(w,vignette=.5); save(img,a[2],np.clip(G(d.astype(np.float32),1.2)*2-.6,0,1))
+    elif m=='photo':
+        w=load(a[0])[...,:3]; im=Image.fromarray((w*255).astype(np.uint8)).resize((960,540),Image.LANCZOS); L=np.asarray(im,np.float32)@np.array([.3,.59,.11],np.float32)/255; h,q=L.shape; L=G(L,.9); lo,hi=np.percentile(L,.5),np.percentile(L,99.7); L=np.clip((L-lo)/(hi-lo),0,1)**.82; L=L*L*(3-2*L)*.5+L*.5
+        L+=G(rng.standard_normal((h,q)),.7)*.075; v=((np.arange(q)/q-.5)[None,:]**2+(np.arange(h)/h-.5)[:,None]**2); L*=1-1.1*v; save(np.stack([L*.93+.05,L*.90+.045,L*.84+.04],-1),a[1],q=70)
     elif m=='cut': im=load(a[0]); img,t,_=draw(im[...,:3]*im[...,3:],lohi=(0,.6)); save(img,a[1],rough(im[...,3],t))
     elif m=='sheet':
         fr=[load(p) for p in sorted(glob.glob(f'{a[0]}/{a[1]}_[0-9][0-9].png'))]; out=[];al=[]
