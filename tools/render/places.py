@@ -22,6 +22,22 @@ def raised(o,Hm,sleeve,lean=0,palm=None,up=0,big=1):
     for i in range(4): x=-.026+.017*i; s=(i-1.5)*fan; f=h(x,.105); tube(b,[f,h(x+s*.004,.14),h(x+s*.008,.171-.008*abs(i-1.5))],[.0105*k*big,.0095*k*big,.007*k*big],8)
     if big>1: tube(b,[h(-.03,.04),h(-.058,.075),h(-.072,.105)],[.012*k*big,.011*k*big,.008*k*big],8)
     finish(b,'palm',palm or skin,o,.0065); return o
+def vote(o,Hm,sleeve,cuff,palm,seed=0,up=.17):
+    """A right arm raised to vote: a full school sleeve with its folds, a white cuff, a flat hand with the fingers together."""
+    r=random.Random(seed*7+1); k=Hm/1.55; p=lambda x,y,z:Vector((x*k,y*k,z*k)); lean=r.uniform(-.025,.035); up+=r.uniform(-.05,.015); out=r.uniform(.025,.075); turn=r.uniform(-.16,.12); roll=r.uniform(-.45,.35)
+    top=Vector((.222+lean,.105,1.60+up)); E_=Vector((.222+lean+out,.045,1.37+up*.5)); S_=Vector((.15,.0,1.19+up*.1)); q=smooth_path([p(.10,-.01,1.15),p(*S_),p(*S_.lerp(E_,.55)),p(*S_.lerp(E_,.90)),p(*(E_+Vector((-.004,.006,.022)))),p(*E_.lerp(top,.30)),p(*E_.lerp(top,.65)),p(*top)],5); n=len(q)
+    rad_=lambda t:(.070-.013*t if t<.55 else .063-.020*(t-.55)/.45)*(1+.045*math.sin(t*34+seed))
+    b=bmesh.new(); tube(b,q,[rad_(i/(n-1))*k for i in range(n)],20); finish(b,'sleeve',sleeve,o,.009,.010,3+seed,Hm)
+    d=(q[-1]-q[-3]).normalized(); base=q[-1]; b=bmesh.new(); tube(b,[base-d*.012*k,base+d*.016*k],[.037*k,.0365*k],20); finish(b,'cuff',cuff,o,.005)
+    M=Matrix.Translation(base+d*.010*k)@Matrix.Rotation(turn,4,'Y')@Matrix.Rotation(roll,4,'Z')@Matrix.Scale(k*1.2,4); h=lambda x,y,z:M@Vector((x,y,z)); s=k*1.2; b=bmesh.new()
+    loft(b,[(h(c,0,z),x*s,y*s) for z,x,y,c in((-.02,.0235,.018,0),(.010,.0235,.017,0),(.030,.0290,.017,.001),(.055,.0385,.017,.001),(.078,.0415,.0155,.001),(.092,.0400,.0135,.001),(.099,.0350,.0100,.001))],28)
+    spread=r.uniform(.75,1.25)
+    def finger(x,z,l,a,w,curl):                                                                           # three bones, thinner towards the tip, a little forward
+        pts=[h(x-math.sin(a)*.02,0,z-.02)]; q_,b_=Vector((x,0,z)),0.
+        for part in(.47,.30,.23): pts.append(M@q_); b_+=curl; q_=q_+Vector((math.sin(a)*math.cos(b_),math.sin(b_),math.cos(a)*math.cos(b_)))*l*part
+        pts.append(M@q_); tube(b,smooth_path(pts,4),[w*s*(1-.20*i_/16)*(1+.05*math.sin(i_*.9)) for i_ in range(17)],14); bmesh.ops.create_uvsphere(b,u_segments=12,v_segments=8,radius=w*.80*s,matrix=Matrix.Translation(pts[-1]))
+    for x,z,l,a in((-.0300,.090,.073,-.12),(-.0095,.096,.081,-.03),(.0115,.094,.075,.065),(.0318,.083,.058,.20)): finger(x,z,l,a*spread,.0104 if l>.07 else .0092,r.uniform(.02,.14))
+    finger(-.0235,.034,.066,-.50*spread,.0138,.06); finish(b,'palm',palm,o,.0026); return o
 def mark(name,p): MARKS.append((name,Vector(p)))
 def frame(x,y,z,w,h,m,inner): box(x,y,z,w+.08,.04,h+.08,m,.008); return box(x,y-.024,z,w,.01,h,inner)
 def lamp_cord(x,y,z,top,e,col=(1,.8,.5),shade=True):
@@ -212,7 +228,7 @@ elif KIND=='meeting':
         for c in range(9):
             n+=1; x=-4.0+c*1.0+(.45 if r%2 else 0)+R.uniform(-.06,.06); y=2.6+r*1.15; g=(n*7)%3
             if r==4 or (r==3 and c in(1,6)): o=person(200+n,1.74,1.05,g==0,'hair',(0,1,4)[g],'desk',.05,sit=True,vox=1.6); z=-.30; hh=1.74
-            else: o=person(200+n,1.5+.03*g,1,g==1,'braids' if g==1 else 'hair',(0,1,3)[g],('desk','front') if VAR else 'desk',.05,boy=True,sit=True,vox=1.5); z=-.31; hh=1.5; VAR and (n*5)%11 and raised(o,1.5,lit_s,.02*g,lit_p,.17,1.35)
+            else: o=person(200+n,1.5+.03*g,1,g==1,'braids' if g==1 else 'hair',(0,1,3)[g],('desk','front') if VAR else 'desk',.05,boy=True,sit=True,vox=1.5); z=-.31; hh=1.5; VAR and (n*5)%11 and vote(o,1.5,lit_s,shirt,lit_p,n)
             place(o,x,y,math.pi,1,z+.05*r); box(x,y+.18,.62+.05*r,.42,.03,.35,desk,.01)
             if hh<1.7: mark('%d%d'%(r,c),(x-.23,y-.10,1.60+.05*r))
     ma=person(31,1.55,1,hat='hair',m=5,boy=True,arms='down',hunch=.10); place(ma,-.12,.25,-.04); tied(ma,1.55)
