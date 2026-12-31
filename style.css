@@ -103,3 +103,6 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 .calm * { animation-duration: .01s !important; transition-duration: .01s !important; }
 #panel { touch-action: pan-y; }
 @media (max-height: 480px) { .leaf { padding: .8em 1.6em; font-size: calc(var(--fs) * .84); } .leaf .photo { width: calc(var(--h) * .74); } .leaf.final { padding-top: 6em; } .leaf.covered { padding-top: 3em; } }
+.big #panel.card { gap: .45em; padding-block: 2%; } .big #panel.card .myth { font-size: 1.3em; margin-bottom: .2em; } .big #panel.card .fact { font-size: 1em; }
+.big #panel.write { background: linear-gradient(transparent 48%, rgba(6, 6, 8, .92) 57%); }
+#panel.long .main { position: sticky; bottom: 0; }
