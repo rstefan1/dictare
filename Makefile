@@ -1,4 +1,6 @@
 PORT ?= 8000
+WAYS = careful careless middle touch
+PARTS = 1 2 3 4 5 6
 QUIET = nice -n 19 taskset -c 0,1
 PY = bin/venv/bin/python
 
@@ -11,7 +13,7 @@ content:
 	python3 tests/content.py
 
 play:
-	PLAYWRIGHT_BROWSERS_PATH=$(CURDIR)/bin/browsers $(QUIET) $(PY) tests/play.py
+	PLAYWRIGHT_BROWSERS_PATH=$(CURDIR)/bin/browsers sh -ec 'for w in $(WAYS); do $(QUIET) $(PY) tests/play.py $$w $(PARTS); done'
 
 tools:
 	python3 -m venv bin/venv
