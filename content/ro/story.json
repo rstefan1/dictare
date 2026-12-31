@@ -42,6 +42,10 @@
   },
   "opening": {
     "note": "Radu, îmi pare rău că",
+    "lift": "Cineva urcă cu liftul.",
+    "stop": "S-a oprit la noi.",
+    "steps": "Pași. Se apropie de ușă.",
+    "knock": "Bat la ușă.",
     "ago": "Cu 14 luni înainte."
   },
   "dictation": {
@@ -100,7 +104,12 @@
     "spelling": "Pe atunci se scria cu î și în mijlocul cuvintelor: cuvîntului, pîine.",
     "ask": "Tovarășa dirigintă, asta înseamnă că putem spune orice?",
     "silence": "Nu mai scârțâie nicio peniță.",
-    "answer": "Înseamnă că scrii frumos și fără greșeli.",
+    "answer": [
+      [
+        "Diriginta",
+        "Înseamnă că scrii frumos și fără greșeli."
+      ]
+    ],
     "collect": [
       "Diriginta strânge foile. Pe a lui Matei o pune deasupra.",
       "Apoi încuie dulapul. Până azi, dulapul acela a stat mereu descuiat."
@@ -234,7 +243,7 @@
     ],
     "lost": "Cineva a intrat în fața ta.",
     "man": "A trecut omul cu ziarul. Nu mai vorbește nimeni.",
-    "seller": "— Câte o jumătate de pâine de om!",
+    "seller": "— Atât a venit. Câte o jumătate de om!",
     "got": "O jumătate de pâine. Acasă sunt cinci."
   },
   "bread": {
@@ -713,7 +722,8 @@
         "Vezi? Nu era greu."
       ]
     ],
-    "after": "Afară se făcuse ziuă."
+    "after": "Afară se făcuse ziuă.",
+    "wall": "Vrem libertate!"
   },
   "meeting": {
     "intro": [

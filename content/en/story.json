@@ -1,0 +1,917 @@
+{
+  "chapters": {
+    "1": {
+      "title": "The dictation",
+      "when": "September 17, 1984"
+    },
+    "2": {
+      "title": "To choose",
+      "when": "October 1984"
+    },
+    "3": {
+      "title": "The cold",
+      "when": "January 1985"
+    },
+    "4": {
+      "title": "The volume",
+      "when": "March 17, 1985"
+    },
+    "5": {
+      "title": "The principal's office",
+      "when": "September 1985"
+    },
+    "6": {
+      "title": "Chalk",
+      "when": "October 1985"
+    },
+    "7": {
+      "title": "The last dictation",
+      "when": "November 1985"
+    },
+    "8": {
+      "title": "The file",
+      "when": "Today"
+    }
+  },
+  "card": {
+    "myth": "People say today:",
+    "fact": "Fact:",
+    "next": "Go on",
+    "pause": "You can stop here. The game remembers where you were.",
+    "stop": "I'll stop here"
+  },
+  "opening": {
+    "note": "Radu, I am sorry that",
+    "lift": "Someone is coming up in the elevator.",
+    "stop": "It stopped on our floor.",
+    "steps": "Footsteps. Coming to the door.",
+    "knock": "They are knocking.",
+    "ago": "Fourteen months earlier."
+  },
+  "dictation": {
+    "intro": [
+      "Matei is 13 and has a new notebook. He is in seventh grade.",
+      "The windows are open. It smells of ink and wet chalk."
+    ],
+    "hand": "This is how Matei writes. Choose his handwriting.",
+    "sample": "Matei, seventh grade. Dictation book.",
+    "slant": "Slant",
+    "letter": "Letter",
+    "done": "This is my handwriting",
+    "warning": "Your handwriting stays the same until the end.",
+    "nib": [
+      [
+        "Radu",
+        "My nib broke. Today of all days."
+      ]
+    ],
+    "give": "Give him your spare nib",
+    "given": [
+      [
+        "Radu",
+        "I'll give it back tomorrow."
+      ],
+      [
+        "Matei",
+        "Keep it. I have another one."
+      ]
+    ],
+    "margin": "Radu writes in the margin of your notebook. He puts little circles on his “i” instead of dots.",
+    "radu": "Will you visit me after school?",
+    "reply": "I will be there at four.",
+    "hint": "Type on the keyboard. No keyboard? Press and hold the page.",
+    "quiet": [
+      [
+        "Teacher",
+        "Quiet, please. Today we write from the Constitution. Article 28."
+      ]
+    ],
+    "head": "Dictation",
+    "lines": [
+      {
+        "own": false,
+        "text": "Citizens of the Socialist Republic of Romania are guaranteed"
+      },
+      {
+        "own": true,
+        "text": "freedom of speech, of the press,"
+      },
+      {
+        "own": false,
+        "text": "of assembly, of meetings and demonstrations."
+      }
+    ],
+    "spelling": "",
+    "ask": "Comrade Teacher, does that mean we can say anything?",
+    "silence": "Not one nib is scratching any more.",
+    "answer": [
+      [
+        "Teacher",
+        "It means you write neatly and without mistakes."
+      ]
+    ],
+    "collect": [
+      "The teacher gathers the sheets. She puts Matei's on top.",
+      "Then she locks the cupboard. Until today, that cupboard was always unlocked."
+    ]
+  },
+  "yard": {
+    "talk": [
+      [
+        "Radu",
+        "Did you see? She locked our sheets away."
+      ],
+      [
+        "Matei",
+        "They're only dictations."
+      ],
+      [
+        "Radu",
+        "Then why did she lock them up?"
+      ]
+    ],
+    "man": "Beyond the fence, a man is reading a newspaper. He hasn't turned a single page."
+  },
+  "vote": {
+    "intro": "The class is electing its Pioneer leader. The winner wears the yellow cord.",
+    "talk": [
+      [
+        "Matei",
+        "The Pioneers' Statute says we have the right “to elect and to be elected”."
+      ],
+      [
+        "Matei",
+        "Let's use paper ballots. Like a real vote."
+      ],
+      [
+        "Radu",
+        "I have a shoe box."
+      ]
+    ],
+    "pick": "Who do you choose?",
+    "edith": "Edith",
+    "sorin": "Sorin",
+    "why": {
+      "edith": "helps everyone with math",
+      "sorin": "speaks well at school celebrations"
+    },
+    "write": "Write the name on the ballot.",
+    "box": "The box goes from desk to desk. Matei takes out the ballots one by one.",
+    "whose": "The ballots have no names on them. Who wrote this one?",
+    "names": {
+      "radu": "Radu",
+      "sorin": "Sorin",
+      "me": "Me"
+    },
+    "right": {
+      "radu": "Little circles on the “i”. It's Radu.",
+      "sorin": "Only capital letters. Sorin writes like that everywhere.",
+      "me": "It's your ballot. You recognize your own letters."
+    },
+    "wrong": {
+      "radu": "Look at the dot on the “i”.",
+      "sorin": "Radu makes little circles. You don't write like that.",
+      "me": "Look closely at the “t” and the “r”. You chose them."
+    },
+    "learned": "A ballot with no name still tells you who wrote it.",
+    "result": "Edith 19, Sorin 15. The class claps.",
+    "door": "The door opened. The clapping stopped.",
+    "who": [
+      [
+        "Principal",
+        "Whose idea was the box?"
+      ]
+    ],
+    "choices": {
+      "me": "Mine.",
+      "silent": "(Say nothing)"
+    },
+    "answers": {
+      "me": [
+        [
+          "Principal",
+          "Yours. I'll remember that."
+        ]
+      ],
+      "silent": [
+        [
+          "Radu",
+          "Ours."
+        ],
+        [
+          "Principal",
+          "All of you, then. I'll remember that."
+        ]
+      ]
+    },
+    "order": [
+      [
+        "Principal",
+        "The leader is Sorin. We vote. Who is in favor?"
+      ]
+    ],
+    "edithHand": "Edith raises her hand too.",
+    "raise": "Raise your hand",
+    "wait": [
+      "Everyone is waiting.",
+      "The principal is looking at you.",
+      "No one lowers a hand until you raise yours."
+    ],
+    "all": [
+      [
+        "Principal",
+        "Unanimous."
+      ]
+    ],
+    "taken": "The principal left with the box under his arm. With all the ballots.",
+    "struck": "It isn't fair."
+  },
+  "queue": {
+    "intro": [
+      "Five in the morning. The sign says “pîine”: bread. The shop opens at seven.",
+      "Matei holds the place. Mother will take over before school."
+    ],
+    "step": "Step forward",
+    "how": "When the line moves, take a step. Otherwise someone takes your place.",
+    "ahead": "Ahead of you:",
+    "talk": [
+      "— How long have you been here?",
+      "— Since three.",
+      "— Yesterday there wasn't enough for everyone.",
+      "— They say the truck is coming today.",
+      "— That's what they said yesterday."
+    ],
+    "lost": "Someone stepped in front of you.",
+    "man": "The man with the newspaper walked by. No one is talking any more.",
+    "seller": "— This is all that came. Half a loaf each!",
+    "got": "Half a loaf. There are five at home."
+  },
+  "bread": {
+    "how": "Move the knife with ← → or with your finger. Then cut.",
+    "cut": "Cut",
+    "left": "Cuts left:",
+    "names": [
+      "Father",
+      "Mother",
+      "Ana",
+      "Grandfather",
+      "Matei"
+    ],
+    "small": "However you cut it, it isn't enough.",
+    "ana": [
+      [
+        "Ana",
+        "Is mine the biggest?"
+      ],
+      [
+        "Grandfather",
+        "Take mine too. I've eaten."
+      ]
+    ],
+    "truth": "Grandfather hasn't eaten. The bread has only just come."
+  },
+  "article": {
+    "intro": [
+      "At school the radiators are cold. Everyone writes in gloves.",
+      "When someone breathes, you can see it."
+    ],
+    "talk": [
+      [
+        "Teacher",
+        "Matei, we need an article for the wall newspaper. How our class learns."
+      ],
+      [
+        "Matei",
+        "Do I write it the way it is?"
+      ],
+      [
+        "Teacher",
+        "Write."
+      ]
+    ],
+    "drafts": [
+      "Our classroom is cold.",
+      "It is four degrees in class.",
+      "We write with gloves."
+    ],
+    "red": [
+      "bright",
+      "Our classroom is bright.",
+      "love"
+    ],
+    "after": [
+      "The teacher crossed out one word. “Try again.”",
+      "She crossed out the whole line. She didn't look at you.",
+      "The red ink bleeds through to the next page."
+    ],
+    "copy": "Copy the corrected version.",
+    "final": "Our classroom is bright. We write with love.",
+    "plea": [
+      [
+        "Matei",
+        "But it isn't true."
+      ],
+      [
+        "Teacher",
+        "Please. I have a child too."
+      ]
+    ]
+  },
+  "letter": {
+    "intro": [
+      "There is another article in the Constitution. Article 34.",
+      "“The right to petition is guaranteed.” Anyone may send a request."
+    ],
+    "head": "To the People's Council",
+    "own": "Our school is cold. Please give us heat.",
+    "ask": "Do you sign the letter?",
+    "choices": {
+      "signed": "I sign: Matei, seventh grade",
+      "blank": "I send it without a name"
+    },
+    "name": "Matei, seventh grade",
+    "sent": [
+      "The envelope dropped into the mailbox.",
+      "Two weeks later, the principal sends for Matei."
+    ]
+  },
+  "office": {
+    "intro": "Your letter is on the desk. The envelope has been opened.",
+    "signed": [
+      [
+        "Principal",
+        "You signed it. That's something, at least."
+      ]
+    ],
+    "blank": [
+      [
+        "Principal",
+        "You didn't sign it. You didn't have to."
+      ],
+      [
+        "Principal",
+        "I recognized your handwriting."
+      ]
+    ],
+    "talk": [
+      [
+        "Matei",
+        "The letter wasn't for you."
+      ],
+      [
+        "Principal",
+        "Everything gets where it has to go."
+      ]
+    ],
+    "end": "The radiators stayed cold."
+  },
+  "radio": {
+    "intro": "Today was election day. Father came back quickly.",
+    "talk": [
+      [
+        "Matei",
+        "Who did you choose?"
+      ],
+      [
+        "Father",
+        "There was only one list."
+      ]
+    ],
+    "night": "At night, Grandfather turns on the radio. He gets Radio Free Europe. No one must hear.",
+    "how": "Set the volume with ← →. Too low: you hear nothing. Too loud: the neighbor below hears it.",
+    "low": "low",
+    "high": "loud",
+    "words": [
+      "...cold...",
+      "...people...",
+      "...light...",
+      "...Romania...",
+      "...letters...",
+      "...the truth..."
+    ],
+    "story": [
+      [
+        [
+          "Grandfather",
+          "In '52 I wrote a letter. I did four years for it."
+        ]
+      ],
+      [
+        [
+          "Matei",
+          "What did it say?"
+        ],
+        [
+          "Grandfather",
+          "That we were hungry."
+        ]
+      ]
+    ],
+    "loud": "The neighbor's steps stopped under the floor.",
+    "knock": "Grandfather switched off the radio. No one moves.",
+    "door": [
+      [
+        "Neighbor",
+        "Turn it down. I can hear it in my apartment."
+      ],
+      [
+        "Mother",
+        "Hear what?"
+      ],
+      [
+        "Neighbor",
+        "Nothing. I didn't hear anything."
+      ]
+    ]
+  },
+  "search": {
+    "before": [
+      "In the morning Matei is the last to leave. The room is tidy.",
+      "The cover on the typewriter. Grandfather's photograph on the left. The drawers closed."
+    ],
+    "look": "Take a good look around.",
+    "after": [
+      "At noon the door is locked, just as he left it.",
+      "But something is not the same."
+    ],
+    "how": "Find three things that changed. Choose with ← → or tap.",
+    "check": "Look here",
+    "spots": {
+      "books": "The books are in their place.",
+      "radio": "The radio is where you left it.",
+      "photo": "The photograph was on the left. Someone has picked it up.",
+      "drawer": "The drawer was closed. The papers in it are too neat.",
+      "cover": "The cover was on the typewriter. Grandfather never takes it off.",
+      "window": "The window is closed."
+    },
+    "found": "Nothing is missing. The door wasn't forced.",
+    "father": [
+      [
+        "Father",
+        "No one was in here. Understood?"
+      ],
+      [
+        "Father",
+        "No one was in here."
+      ]
+    ],
+    "quieter": "The second time, he said it more quietly.",
+    "ask": "Who do you tell?",
+    "choices": {
+      "radu": "Radu",
+      "teacher": "The teacher",
+      "nobody": "No one"
+    },
+    "answers": {
+      "radu": [
+        [
+          "Radu",
+          "You can tell me. No one else."
+        ]
+      ],
+      "teacher": [
+        [
+          "Teacher",
+          "It would have been better not to tell me."
+        ]
+      ],
+      "nobody": [
+        [
+          "",
+          "Matei told no one. At home, he never brought it up again."
+        ]
+      ]
+    }
+  },
+  "supper": {
+    "intro": "In the evening Father turns the radio up, on music. Only then does he start talking.",
+    "whispers": [
+      "— They called Ionescu in too.",
+      "— When?",
+      "— Tuesday. He didn't say what they asked him.",
+      "— Father, don't type anything any more.",
+      "— Quieter. The children."
+    ],
+    "above": "From above, from the corner by the lamp, you can see the whole table."
+  },
+  "empty": {
+    "intro": [
+      "Eighth grade. Same room, same desks.",
+      "Edith no longer sits at the desk in front of you."
+    ],
+    "roll": [
+      [
+        "Teacher",
+        "Dumitrescu."
+      ],
+      [
+        "A student",
+        "Here."
+      ]
+    ],
+    "skip": "The teacher skipped a name. She didn't look up from the register.",
+    "ask": [
+      "Where is Edith?",
+      "Did Edith move away?",
+      "Someone is missing."
+    ],
+    "here": "Here.",
+    "called": [
+      "In second period, the principal sends for Radu.",
+      "He is gone for twenty minutes."
+    ],
+    "back": "He's back. He looks only at his notebook.",
+    "talk": [
+      [
+        "Matei",
+        "What did he want?"
+      ],
+      [
+        "Radu",
+        "Nothing. Write."
+      ]
+    ],
+    "mine": [
+      [
+        "Teacher",
+        "Matei. They want you too."
+      ]
+    ]
+  },
+  "man": {
+    "talk": [
+      [
+        "Principal",
+        "The comrade would like to meet you."
+      ],
+      [
+        "The man",
+        "You're friends with Radu."
+      ],
+      [
+        "Matei",
+        "Yes."
+      ],
+      [
+        "The man",
+        "Then you know what he talks about. Write."
+      ]
+    ],
+    "ready": "The sheet was already on the desk. One line was already written on it.",
+    "printed": "I will report what Radu says and whom he meets.",
+    "choices": {
+      "sign": "Sign the sheet",
+      "little": "Write only: “Radu is a good student.”",
+      "refuse": "Refuse"
+    },
+    "little": "Radu is a good student.",
+    "refuse": "I refuse to write.",
+    "name": "Matei",
+    "answers": {
+      "sign": [
+        [
+          "The man",
+          "See how quickly that went?"
+        ]
+      ],
+      "little": [
+        [
+          "The man",
+          "I knew that. But you have nice handwriting."
+        ]
+      ],
+      "refuse": [
+        [
+          "The man",
+          "Fine. Write that you refuse. And sign it."
+        ]
+      ]
+    },
+    "took": "He folded the sheet and put it in his pocket. Your handwriting leaves with him.",
+    "home": [
+      [
+        "The man",
+        "You don't tell them at home. Not even your mother."
+      ]
+    ]
+  },
+  "nothing": {
+    "ask": [
+      [
+        "Mother",
+        "What did you do at school today?"
+      ]
+    ],
+    "cut": [
+      "They made me write about Radu.",
+      "A man came."
+    ],
+    "say": "Nothing.",
+    "father": [
+      "Father came home late. He didn't take off his coat.",
+      "He sits on the chair in the hall and watches the door."
+    ],
+    "chalk": "In his pocket, Matei found a piece of chalk."
+  },
+  "lift": {
+    "intro": "You write to the one you didn't get to tell.",
+    "to": "Radu,",
+    "own": "I am sorry that",
+    "floors": [
+      "The elevator.",
+      "First floor.",
+      "Second floor.",
+      "Third floor.",
+      "Fourth floor."
+    ],
+    "stop": "It stopped on our floor.",
+    "door": [
+      [
+        "A voice",
+        "Open up. It's the neighbor from the second floor."
+      ],
+      [
+        "Mother",
+        "No one lives on the second floor."
+      ]
+    ],
+    "open": "What do you do?",
+    "choices": {
+      "stay": "Stay perfectly still",
+      "open": "Go to the door"
+    },
+    "stayed": "They knocked again. Father unlocked the door.",
+    "opened": "Father moved you aside. He unlocked it himself."
+  },
+  "coat": {
+    "men": [
+      [
+        "The man",
+        "Just a few questions. The boy is coming with us."
+      ]
+    ],
+    "coat": "Mother takes the coat off its hook.",
+    "button": "Fasten a button",
+    "ana": [
+      [
+        "Ana",
+        "Where is Matei going?"
+      ]
+    ],
+    "none": "No one answered her.",
+    "father": "Father stands by the door with his fists clenched. He says nothing.",
+    "last": "The last button. Mother won't let go of the collar.",
+    "go": "On the stairs, not one light came on. Everyone was awake."
+  },
+  "question": {
+    "intro": [
+      "One bulb. One table. One sheet of paper.",
+      "The officer stands behind you. You see only the shadow."
+    ],
+    "file": "Lay the sheets on the table, one by one.",
+    "sheets": [
+      "September 1984. A dictation.",
+      "October 1984. A ballot.",
+      "January 1985. A letter.",
+      "September 1985. The sheet from the office.",
+      "October 1985. The wall."
+    ],
+    "match": "The same",
+    "press": "Press any key or touch the screen",
+    "law": [
+      [
+        "Matei",
+        "The Constitution says we're allowed."
+      ],
+      [
+        "Officer",
+        "Turn the page. Read Article 29."
+      ]
+    ],
+    "article": "“...may not be used for purposes hostile to the socialist system...”",
+    "dictate": [
+      [
+        "Officer",
+        "Now I dictate. You write."
+      ]
+    ],
+    "first": "I, Matei, a student in eighth grade,",
+    "second": "admit that I wrote on the walls:",
+    "jump": "You stopped. The clock moved on another hour.",
+    "again": "— Write.",
+    "third": "I was put up to it by",
+    "ask": "Just one word.",
+    "choices": {
+      "grandfather": "Grandfather",
+      "radu": "Radu",
+      "none": "Write nothing more"
+    },
+    "blame": {
+      "grandfather": "Grandfather.",
+      "radu": "Radu."
+    },
+    "none": [
+      [
+        "Officer",
+        "You won't write? Then we will."
+      ]
+    ],
+    "named": [
+      [
+        "Officer",
+        "See? That wasn't hard."
+      ]
+    ],
+    "after": "Outside, it was already day.",
+    "wall": "We want freedom!"
+  },
+  "meeting": {
+    "intro": [
+      "The hall is full. The teachers stand in the back rows.",
+      "Matei stands, facing everyone."
+    ],
+    "talk": [
+      [
+        "Teacher",
+        "I hardly know him."
+      ],
+      [
+        "Sorin",
+        "He has shamed us."
+      ],
+      [
+        "Principal",
+        "Who condemns what your classmate did? Raise your hands."
+      ]
+    ],
+    "radu": "Radu did not raise his hand.",
+    "wait": [
+      "The principal is looking at Radu.",
+      "Everyone is looking at Radu."
+    ],
+    "last": "Now he has raised it too.",
+    "all": [
+      [
+        "Principal",
+        "Unanimous."
+      ]
+    ],
+    "tie": [
+      "On the way out, Mother straightens his scarf.",
+      "Her hands are shaking."
+    ]
+  },
+  "desk": {
+    "intro": "The next day.",
+    "end": [
+      "The desk beside him is empty.",
+      "At roll call, the teacher skipped a name."
+    ]
+  },
+  "file": {
+    "intro": [
+      "The CNSAS reading room. Here you can read the files of the Securitate, the former secret police.",
+      "The man at the table is over 50. He is Matei."
+    ],
+    "ask": "Who do you think wrote about you?",
+    "guess": {
+      "radu": "Radu",
+      "teacher": "The teacher",
+      "neighbour": "The neighbor",
+      "father": "Father",
+      "nobody": "No one"
+    },
+    "open": "Untie the string",
+    "turn": "Turn the page",
+    "copy": "reconstruction",
+    "page": "Page",
+    "pages": {
+      "cover": {
+        "title": "Surveillance file",
+        "lines": [
+          "Code name: “THE STUDENT”.",
+          "Opened on September 3, 1984, two weeks before the first dictation.",
+          "Reason: the grandfather, sentenced in 1952 for a letter."
+        ]
+      },
+      "dictation": {
+        "title": "September 17, 1984",
+        "lines": [
+          "Handwriting sample, taken from the school. To be kept."
+        ]
+      },
+      "yard": {
+        "title": "September 17, 1984, 12:40",
+        "lines": [
+          "The student leaves with the boy who shares his desk."
+        ]
+      },
+      "vote": {
+        "title": "October 1984",
+        "lines": [
+          "The student proposed a vote with ballots. The ballots were taken and kept."
+        ],
+        "me": "Asked by the principal, he answered: “Mine.”",
+        "silent": "Asked by the principal, he said nothing. The boy at his desk answered: “Ours.”",
+        "hand": "In the open vote, the student raised his hand. The last to do so."
+      },
+      "queue": {
+        "title": "January 1985, 5:50",
+        "lines": [
+          "The student stands in line for bread. He listened to what people were saying."
+        ]
+      },
+      "letter": {
+        "title": "January 1985",
+        "lines": [
+          "Letter to the People's Council, opened at the post office."
+        ],
+        "signed": "The author signed it.",
+        "blank": "The author did not sign it. Identified by handwriting.",
+        "article": "Article for the wall newspaper, first version: “Our classroom is cold.”"
+      },
+      "home": {
+        "title": "March 18, 1985",
+        "lines": [
+          "The home was entered while the family was out. Listening devices were installed.",
+          "The grandfather listens to Radio Free Europe together with the student."
+        ]
+      },
+      "edith": {
+        "title": "September 1985",
+        "lines": [
+          "Student Edith: the family has applied to leave the country.",
+          "Her classmates did not ask about her."
+        ]
+      },
+      "office": {
+        "title": "September 1985, in the principal's office",
+        "sign": "The student signed that he will inform on Radu.",
+        "little": "The student wrote a single sentence. He is careful.",
+        "refuse": "The student refused in writing."
+      },
+      "walls": {
+        "title": "October 1985",
+        "lines": [
+          "Three inscriptions in chalk. Handwriting samples were collected from the whole school.",
+          "The author was already known from the file."
+        ]
+      },
+      "confession": {
+        "title": "November 1985",
+        "lines": [
+          "Statement in the student's own hand."
+        ],
+        "grandfather": "He said his grandfather put him up to it. The grandfather was called in the next day.",
+        "radu": "He said Radu put him up to it. Radu was called in the next day.",
+        "none": "He named no one."
+      },
+      "note": {
+        "title": "An unsigned note",
+        "lines": [],
+        "margin": "The source is hiding something."
+      },
+      "circle": {
+        "title": "March 1985",
+        "radu": "The student told Radu about the apartment. A student in the desk behind heard it. Radu said nothing.",
+        "teacher": "The student told his teacher. She was called in too. She wrote one page.",
+        "nobody": "The student told no one. The devices in the home recorded everything.",
+        "all": "The handwriting was enough in any case."
+      },
+      "last": {
+        "title": "Last page",
+        "lines": [
+          "Surveillance continues."
+        ]
+      }
+    },
+    "note": "Matei is a good student. He likes to read. I know nothing else.",
+    "rings": "There are little circles on the “i”.",
+    "wrote": [
+      "Radu wrote it. Three sentences. Nothing bad.",
+      "Matei found out decades later."
+    ],
+    "guessed": "You thought it was written by:"
+  },
+  "last": {
+    "ask": "Write whatever you like.",
+    "small": "Anything you think. The page isn't saved and no one sees it.",
+    "done": "I've written it",
+    "stamp": "In 1985, a page like this could end up in a file.",
+    "real": "Real children",
+    "people": [
+      "Botoșani, 1981. A 16-year-old student wrote in chalk on walls: “We want freedom!” He was caught, interrogated and called to account at a meeting at his high school.",
+      "Brăila. A ninth-grade girl scattered leaflets in disguised handwriting. Several underage classmates were recruited as informers. She was condemned at a public meeting.",
+      "Aiud, 1981. Some students listened to Radio Free Europe in their dormitory. A file was opened on them. One was expelled."
+    ],
+    "next": "Go on",
+    "silence": "Turn off the light. Listen."
+  },
+  "credits": {
+    "open": "About the game",
+    "title": "About the game",
+    "invented": "Matei, his family, classmates, town and file are invented. The documents in the game are reconstructions. The facts after each chapter are real.",
+    "sound": "The music, drawings and photographs were made for this game. Some sounds are free recordings, used with thanks:",
+    "back": "Back"
+  }
+}

@@ -4,7 +4,10 @@ from pathlib import Path
 bad = []
 def check(ok, what):
     if not ok: bad.append(what)
-text = json.loads(Path('content/creta.json').read_text()) | json.loads(Path('content/story.json').read_text()); facts = json.loads(Path('content/facts.json').read_text())
+def load(lang): return [json.loads(Path(f'content/{lang}/{n}.json').read_text()) for n in ('creta', 'story', 'facts')]
+def shape(x): return {k: shape(v) for k, v in x.items()} if isinstance(x, dict) else [shape(v) for v in x] if isinstance(x, list) else type(x).__name__
+(walls, story, facts), english = load('ro'), load('en'); text = walls | story
+for name, a, b in zip(('creta', 'story', 'facts'), (walls, story, facts), english): check(shape(a) == shape(b), f'the two languages differ in {name}')
 def strings(x):
     if isinstance(x, str): yield x
     elif isinstance(x, dict):
@@ -15,12 +18,16 @@ sources = json.loads(Path('tests/sources.json').read_text())       # kept out of
 for name, said in [*((n, c['facts']) for n, c in facts.items()), ('oameni', text['last']['people'])]:
     known = sources.get(name, []); check(len(known) == len(said), f'facts without a source in {name}')
     for f in known: check(f.get('source') and f.get('url', '').startswith('https://'), f'incomplete source in {name}: {f}')
-everything = list(strings(text)) + list(strings(facts))
+everything = list(strings(text)) + list(strings(facts)); translated = list(strings(english))
+for s in translated:
+    check(not re.search(r'cigar|smok|alcohol|\bwine\b|\bbeer\b|vodka|brandy|drunk', s, re.I), f'forbidden: {s}')
+    check('—' not in s or s.startswith('— '), f'dash inside a sentence: {s}'); check('„' not in s, f'Romanian quotes: {s}')
+for ro, en in zip(everything, translated): check(not ro or en or ro.startswith('Pe atunci se scria'), f'not translated: {ro}')
 for s in everything:
     check(not re.search(r'țigar|tigar|fumat|fumea|scrumier|alcool|vodc|țuic|\bvin\b|\bbere\b|coniac', s, re.I), f'forbidden: {s}')
     check(not re.search('[şţŞŢ]', s), f'cedilla instead of comma: {s}')
     check('—' not in s or s.startswith('— '), f'dash inside a sentence: {s}')
-for s in strings({k: v for k, v in text.items() if k not in ('start', 'file', 'last', 'credits')}): check(len(s) <= 105, f'longer than two lines: {s}')
+for s in [s for t in (text, english[0] | english[1]) for s in strings({k: v for k, v in t.items() if k not in ('start', 'file', 'last', 'credits')})]: check(len(s) <= 105, f'longer than two lines: {s}')
 code = {p: p.read_text() for p in Path('js').rglob('*.js')}; joined = '\n'.join(code.values())
 for p, s in code.items():
     for u in re.findall(r'https?://[^\'"` ]+', s): bad.append(f'{p}: address outside the project: {u}')
@@ -36,4 +43,4 @@ for name in re.findall(r"photo: '(\w+)'", joined): check(Path(f'assets/img/photo
 for names in re.findall(r'audio\.ready\(\[([^\]]+)\]', joined):
     for name in re.findall(r"'(\w+)'", names): check(Path(f'assets/audio/{name}.mp3').exists(), f'missing sound {name}')
 size = sum(p.stat().st_size for p in Path('assets').rglob('*') if p.is_file()) / 1e6; check(size < 20, f'assets weigh {size:.1f} MB')
-print('\n'.join(bad) or f'content ok: {len(everything)} texts, assets {size:.1f} MB'); sys.exit(bool(bad))
+print('\n'.join(bad) or f'content ok: {len(everything)} texts in two languages, assets {size:.1f} MB'); sys.exit(bool(bad))

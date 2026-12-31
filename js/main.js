@@ -50,9 +50,14 @@ function closeMenu() { document.querySelector('#menu').close(); game.paused = fa
 document.querySelector('#menu').addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
 document.querySelector('#gear').onclick = () => { audio.unlock(); game.menu(); };
 if (location.hostname === 'localhost') Object.assign(window, { game, stats, play, run: () => run });      // for the tests
-const [wallText, story, facts] = await Promise.all(['creta', 'story', 'facts'].map(n => json(`content/${n}.json`))); game.text = { ...wallText, ...story }; game.facts = facts;
-ui.setText(game.text); document.querySelector('#rotate').textContent = game.text.menu.rotate; loading.textContent = game.text.menu.loading; document.querySelector('#gear').setAttribute('aria-label', game.text.menu.open);
+/** Load every text of the game in one language. What is already on the walls is translated too. */
+game.language = async lang => {
+  const [wallText, story, facts] = await Promise.all(['creta', 'story', 'facts'].map(n => json(`content/${lang}/${n}.json`))); game.text = { ...wallText, ...story }; game.facts = facts; settings.lang = lang;
+  for (const [place, w] of Object.entries(run?.walls || {})) { const text = game.text[place].slogans[w.id], whole = w.count >= w.text.length; w.count = whole ? text.length : Math.min(w.count, text.length); w.text = text; }
+  const t = game.text.menu; document.documentElement.lang = lang; document.title = game.text.title; ui.setText(game.text); document.querySelector('#rotate').textContent = t.rotate; loading.textContent = t.loading; document.querySelector('#gear').setAttribute('aria-label', t.open); save();
+};
+const asked = new URLSearchParams(location.search).get('lang'); await game.language(['ro', 'en'].includes(asked) ? asked : settings.lang === 'en' ? 'en' : 'ro');
 applySettings(); start();
 const wanted = location.hostname === 'localhost' && new URLSearchParams(location.search).get('scene');
-if (wanted) { const { fresh } = await import('./store.js'); if (!run || !new URLSearchParams(location.search).has('keep')) { const r = fresh(), late = Object.keys(SCENES).indexOf(wanted); r.before = 'yes'; r.words = ['bread', 'heat', 'light', 'fear', 'lies']; if (late > 5) Object.assign(r.pick, { vote: 'edith', box: 'me', letter: 'signed', told: 'radu', sheet: 'little', blame: 'none' }); if (late > Object.keys(SCENES).indexOf('square')) r.walls = { fence: { id: 'heat', text: 'Vrem căldură!', count: 13 }, school: { id: 'fear', text: 'Nu mai vrem frică!', count: 18 }, square: { id: 'freedom', text: 'Vrem libertate!', count: 15 } }; } }
+if (wanted) { const { fresh } = await import('./store.js'); if (!run || !new URLSearchParams(location.search).has('keep')) { const r = fresh(), late = Object.keys(SCENES).indexOf(wanted); r.before = 'yes'; r.words = ['bread', 'heat', 'light', 'fear', 'lies']; if (late > 5) Object.assign(r.pick, { vote: 'edith', box: 'me', letter: 'signed', told: 'radu', sheet: 'little', blame: 'none' }); if (late > Object.keys(SCENES).indexOf('square')) r.walls = Object.fromEntries([['fence', 'heat'], ['school', 'fear'], ['square', 'freedom']].map(([k, id]) => { const text = game.text[k].slogans[id]; return [k, { id, text, count: text.length }]; })); } }
 play(wanted || 'cover');

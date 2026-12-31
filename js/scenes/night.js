@@ -14,7 +14,7 @@ function windows(scene, t, places) {
     scene.window(x);
     scene.spots.push({ x: x * .9, label: game.text.street.listen, async go() {
       let wait = 0; for (const [i, line] of t.windows[id].lines.entries()) { await game.wait(wait / 1000 * .62); audio.play('murmur', { level: .28, from: 2 + i * 3, last: 1.1, rate: i % 2 ? 1.18 : .88, pan: scene.pan(x * .9) }); wait = scene.say(line, x, 3.05 + (t.windows[id].lines.length > 2 ? .5 : .25) - i * .40); }
-      if (!run.words.includes(id)) run.words.push(id); note('heard', id); save(); scene.heard = (scene.heard || 0) + 1; await game.wait(wait / 1000 * .5); ui.flash(`„${t.windows[id].word}”`, 'word', 2200);
+      if (!run.words.includes(id)) run.words.push(id); note('heard', id); save(); scene.heard = (scene.heard || 0) + 1; await game.wait(wait / 1000 * .5); ui.flash(game.text.quotes.join(t.windows[id].word), 'word', 2200);
     } });
   }
 }

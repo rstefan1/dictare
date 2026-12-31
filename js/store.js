@@ -2,7 +2,7 @@
 const KEY = 'dictare.v2';
 let memory = {};
 try { memory = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { memory = {}; }
-export const settings = Object.assign({ volume: .8, big: false, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false }, memory.settings);
+export const settings = Object.assign({ volume: .8, big: false, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, lang: 'ro' }, memory.settings);
 export let run = memory.run || null;
 export function fresh() {
   run = { scene: 'opening', pick: {}, hand: { slant: 1, a: 0, r: 0, t: 0 }, words: [], walls: {}, fear: 0, before: null, after: null, file: [] };

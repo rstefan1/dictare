@@ -1,0 +1,48 @@
+{
+  "dictarea": {
+    "myth": "“We had rights. It was in the Constitution.”",
+    "facts": [
+      "Article 28 guaranteed freedom of speech. Article 29 said it could not be used “for purposes hostile to the socialist system”."
+    ]
+  },
+  "vot": {
+    "myth": "“People voted back then, too.”",
+    "facts": [
+      "Only one organization took part in the elections of March 17, 1985. Officially, it received 97.73% of the votes and all 369 seats."
+    ]
+  },
+  "frig": {
+    "myth": "“It was hard, but nothing important was missing.”",
+    "facts": [
+      "In January 1985, Ceaușescu decided that homes would receive half as much energy. He asked that people not be told.",
+      "That winter, some students wrote in class with gloves on."
+    ]
+  },
+  "volum": {
+    "myth": "“At home you could say whatever you wanted.”",
+    "facts": [
+      "Surveillance equipment was installed in the home of a 16-year-old student in Botoșani.",
+      "In every county, an office of the Securitate, the secret police, opened letters."
+    ]
+  },
+  "birou": {
+    "myth": "“The Securitate dealt with spies, not children.”",
+    "facts": [
+      "Researchers have identified 6,121 students recruited as informers. One was 12 years and 5 months old."
+    ]
+  },
+  "creta": {
+    "myth": "“If you minded your own business, you had nothing to fear.”",
+    "facts": [
+      "In the autumn of 1981, in Botoșani, a 16-year-old student wrote on walls in chalk. According to one witness, more than 47,000 handwriting samples were examined to find him.",
+      "A meeting was held at his high school. He was called to account in front of the teachers, with two Securitate officers in the room.",
+      "In a case in Brăila, about 1,000 handwriting samples were taken from students."
+    ]
+  },
+  "ultima": {
+    "myth": "“They left children alone.”",
+    "facts": [
+      "Between 1948 and 1989, the Securitate's records listed 338 students for texts written against the regime."
+    ]
+  }
+}

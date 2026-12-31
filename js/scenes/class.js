@@ -23,10 +23,10 @@ export async function classroom() {
   scene.onTick = dt => { if (page.now?.own && goal && !ui.busy()) { idle += dt; if (idle > 7 && warned < 2) { idle = 0; warned++; ui.flash(t.write, 'alarm', 2200); audio.play('stamp', { level: .25 }); } } };
   await game.wait(.8); await page.write(t.head, other, { own: false, speed: 22 }); page.row += .35; await game.wait(.3);
   const dictate = async text => { const p = page.write(text, other); ui.typing(text, page.asked); await p; ui.typing(null); };
-  const a = run.walls.fence?.id || 'bread', b = run.walls.square?.id || 'freedom'; let told = false;
-  const onGlyph = scene.onGlyph; scene.onGlyph = g => { onGlyph(g); if (!told && !page.now?.text.includes('Noi') && g.index > 24) { told = true; audio.music(.4, 2); ui.flash(t.echo, 'thought', 3600); } };
+  const a = run.walls.fence?.id || 'bread', b = run.walls.square?.id || 'freedom'; let told = false, second = false;
+  const onGlyph = scene.onGlyph; scene.onGlyph = g => { onGlyph(g); if (!told && !second && g.index > 24) { told = true; audio.music(.4, 2); ui.flash(t.echo, 'thought', 3600); } };
   await dictate(t.first[a]); await game.wait(.4); audio.loop('clock', 0, .3); const steps = audio.play('passer', { level: .55, rate: .82 }); await ui.say('', t.steps); (await steps)?.stop(.3);
-  goal = 1; audio.music(.7, 1); audio.play('breath', { level: .35 }); ui.flash(t.behind, 'alarm', 3000); await game.wait(1.2); await dictate(t.second[b]); await game.wait(.6);
+  goal = 1; audio.music(.7, 1); audio.play('breath', { level: .35 }); ui.flash(t.behind, 'alarm', 3000); await game.wait(1.2); second = true; await dictate(t.second[b]); await game.wait(.6);
   run.sheet = { way }; save(); audio.play('page', { level: .5 }); scene.away = true; audio.music(.4, 2); await ui.tell(t.last); audio.play('theme_low', { level: .4 }); scene.fade = 1; audio.hush(2); await game.wait(1.7); return 'card6';
 }
 /** The shadow of a man in a hat. Drawn very small, so that it comes out soft when enlarged. */
@@ -54,7 +54,7 @@ export async function match(t, before) {
     const [on, w] = make((p, gl) => chalk(p, gl)), [off] = make((p, gl) => ink(p, gl)), [red] = make((p, gl) => ink(p, gl, 1, '#b3161b'));
     Object.assign(scene, { letter: { on, off, red, w }, slide: 0, goal: 0 }); ui.flash(t.press, 'hint', 60000);
     await new Promise(done => { scene.any = e => { if (e.key && ['Tab', 'Shift', 'Escape'].includes(e.key)) return; scene.any = null; done(); }; });
-    ui.clear(); scene.goal = 1; audio.play('page', { level: .35 }); await game.wait(1.45); watched('letter'); audio.play('stamp', { level: .8 }); ui.flash(`${t.match} „${c}”.`, 'word', 2200); await game.wait(2.1);
+    ui.clear(); scene.goal = 1; audio.play('page', { level: .35 }); await game.wait(1.45); watched('letter'); audio.play('stamp', { level: .8 }); ui.flash(`${t.match} ${game.text.quotes.join(c)}.`, 'word', 2200); await game.wait(2.1);
   }
   scene.fade = 1; await game.wait(1.2);
 }

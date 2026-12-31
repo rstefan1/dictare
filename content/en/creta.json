@@ -1,0 +1,327 @@
+{
+  "title": "Dictation",
+  "start": {
+    "place": "Romania, 1984–1985",
+    "begin": "Begin",
+    "resume": "Continue",
+    "again": "Start over",
+    "settings": "Settings",
+    "language": "Română"
+  },
+  "poll": {
+    "before": "Before you begin, answer honestly.",
+    "ask": "Would you have wanted to live back then?",
+    "answers": {
+      "yes": "Yes",
+      "no": "No",
+      "unsure": "I don't know"
+    },
+    "private": "Your answer stays on this computer only.",
+    "after": "The same question, once more.",
+    "first": "At the start:",
+    "now": "Now:"
+  },
+  "home": {
+    "intro": [
+      "The power is out again. Matei lights the candle.",
+      "On the shelf he found his Constitution textbook from seventh grade."
+    ],
+    "task": "Copy Article 28 once more. He wants to be sure it really says that.",
+    "hint": "Type on the keyboard. No keyboard? Press and hold the page.",
+    "lines": [
+      {
+        "own": false,
+        "text": "Citizens of the Socialist Republic of Romania are guaranteed"
+      },
+      {
+        "own": true,
+        "text": "freedom of speech, of the press,"
+      },
+      {
+        "own": false,
+        "text": "of assembly, of meetings and demonstrations."
+      }
+    ],
+    "talk": [
+      [
+        "Matei",
+        "Mother, it says here we're allowed to say what we think."
+      ],
+      [
+        "Mother",
+        "Speak more quietly. People can hear through the wall."
+      ],
+      [
+        "Matei",
+        "But it's in the Constitution."
+      ],
+      [
+        "Mother",
+        "I stood in line for four hours. The bread ran out right in front of me. Where does it say that?"
+      ]
+    ],
+    "thought": "If everyone keeps quiet, nothing changes.",
+    "choices": {
+      "why": "Why are you afraid?",
+      "fine": "All right, Mother."
+    },
+    "answers": {
+      "why": [
+        [
+          "Mother",
+          "I'm afraid for you."
+        ],
+        [
+          "Mother",
+          "What we say at home stays at home. Blow out the candle."
+        ]
+      ],
+      "fine": [
+        [
+          "Mother",
+          "What we say at home stays at home. Blow out the candle."
+        ]
+      ]
+    },
+    "blow": "Blow out the candle",
+    "after": [
+      "Matei didn't go to bed.",
+      "The piece of chalk was still in his pocket.",
+      "What you're not allowed to say, you can write."
+    ]
+  },
+  "street": {
+    "walk": "Walk with the arrow keys ← → or press and hold the side you want to walk to.",
+    "listen": "Listen",
+    "write": "Write on the wall",
+    "hide": "Press and hold: hide",
+    "leave": "Go on, to the right.",
+    "pocket": "The chalk is still in your pocket.",
+    "pick": "What do you write?",
+    "typing": "Type the words. If you make a mistake, the chalk squeaks."
+  },
+  "fence": {
+    "intro": "The fence of a building site, 11 p.m. You can hear everything through the windows.",
+    "windows": {
+      "bread": {
+        "lines": [
+          "— Didn't any more bread come?",
+          "— It did. Not enough for everyone."
+        ],
+        "word": "bread"
+      },
+      "heat": {
+        "lines": [
+          "— I'm cold, Mom.",
+          "— Go to bed with your coat on."
+        ],
+        "word": "heat"
+      },
+      "light": {
+        "lines": [
+          "— How long will the candle last?",
+          "— Until the child finishes the homework."
+        ],
+        "word": "light"
+      }
+    },
+    "slogans": {
+      "bread": "We want bread!",
+      "heat": "We want heat!",
+      "light": "We want light!"
+    },
+    "need": "Listen at the windows first. You want to write what people only whisper.",
+    "car": "A car is coming. Finish the word or hide?",
+    "safe": "The headlights swept over the wall. Over the letters.",
+    "seen": [
+      "The car slowed down. It stopped.",
+      "No one got out. Then it drove away, slowly."
+    ],
+    "done": "Tomorrow the whole street will read it."
+  },
+  "school": {
+    "intro": "The school wall. There's a dog in the yard on the left.",
+    "dog": "The dog growls. Stand still until it stops.",
+    "bark": "A window lit up. Someone is looking from behind the curtain.",
+    "windows": {
+      "fear": {
+        "lines": [
+          "— Don't tell them at kindergarten what we say at home.",
+          "— Why?",
+          "— So they don't take Daddy away."
+        ],
+        "word": "fear"
+      },
+      "lies": {
+        "lines": [
+          "— The radio said we have everything we need.",
+          "— Turn it off. The child has had nothing but potatoes."
+        ],
+        "word": "lies"
+      }
+    },
+    "slogans": {
+      "fear": "No more fear!",
+      "lies": "No more lies!"
+    },
+    "need": "Listen at the windows first.",
+    "guard": "Someone is opening the gate. Hide behind the column.",
+    "still": "Don't let go. Don't breathe.",
+    "ask": "— Is someone there?",
+    "safe": "The guard turned back. He didn't see the letters. Not yet.",
+    "seen": [
+      "— Stop!",
+      "You ran until you could no longer hear the footsteps."
+    ],
+    "done": "In the morning, every student walks past here."
+  },
+  "square": {
+    "intro": "The square. One street lamp is lit, and a man stands under it.",
+    "man": "You can't write while he's here. Hide and wait.",
+    "passed": "The man didn't look at you. He looked at his watch.",
+    "gone": "He's gone. The square is empty.",
+    "slogans": {
+      "freedom": "We want freedom!",
+      "truth": "We want the truth!"
+    },
+    "window": "Keep writing.",
+    "phone": [
+      "Somewhere above, a telephone rang.",
+      "It rang only once. Then a light went out."
+    ],
+    "done": "Go home. Don't run."
+  },
+  "dawn": {
+    "intro": "Morning, before school.",
+    "talk": [
+      [
+        "Mother",
+        "There's chalk on your sleeve."
+      ]
+    ],
+    "act": "Mother wipes your sleeve with a wet cloth. She asks nothing.",
+    "choices": {
+      "tell": "Mother, it was me. I wrote it.",
+      "quiet": "I don't have any left."
+    },
+    "answers": {
+      "tell": [
+        [
+          "Mother",
+          "I didn't hear that. Never say it again. Not even to me."
+        ]
+      ],
+      "quiet": [
+        [
+          "Mother",
+          "Make sure you don't."
+        ]
+      ]
+    }
+  },
+  "morning": {
+    "intro": "The same street, half past seven. No one is talking.",
+    "radu": [
+      [
+        "Radu",
+        "Walk normally. Don't look at the wall."
+      ]
+    ],
+    "wall": "They painted over it before dawn. The paint is still wet.",
+    "looked": "At the gate, a man is looking at who looks.",
+    "walked": "At the gate, a man is looking at every student who passes.",
+    "thought": "I wrote that. Me.",
+    "choices": {
+      "tell": "Radu, I wrote it.",
+      "ask": "Who do you think wrote it?",
+      "go": "Come on, we'll be late."
+    },
+    "answers": {
+      "tell": [
+        [
+          "Radu",
+          "I didn't hear anything. And you didn't say anything."
+        ]
+      ],
+      "ask": [
+        [
+          "Radu",
+          "I don't want to know. If I know, they can ask me."
+        ]
+      ],
+      "go": [
+        [
+          "Radu",
+          "There's chalk under your nails."
+        ]
+      ]
+    },
+    "sleeve": "Radu pulls your sleeve down over your hand."
+  },
+  "class": {
+    "intro": [
+      "First period. The door opened without a knock.",
+      "The man stayed standing, at the back. No one turns around."
+    ],
+    "talk": [
+      [
+        "Teacher",
+        "Today we have a dictation."
+      ],
+      [
+        "A student",
+        "Just us?"
+      ],
+      [
+        "Teacher",
+        "The whole school."
+      ]
+    ],
+    "hand": "How do you write?",
+    "choices": {
+      "same": "The way I always do",
+      "other": "I try to write differently"
+    },
+    "head": "Matei, eighth grade",
+    "first": {
+      "bread": "Every child has bread, books and a bright future.",
+      "heat": "Every child has heat, books and a bright future.",
+      "light": "Every child has light, books and a happy future."
+    },
+    "second": {
+      "freedom": "We live and learn in freedom.",
+      "truth": "We always tell only the truth."
+    },
+    "echo": "It's your word. From the wall.",
+    "steps": "The man has started walking between the desks.",
+    "behind": "He stopped behind you.",
+    "write": "— Write.",
+    "slip": "You slant the letters differently. But your hand knows only one way to make this letter.",
+    "last": [
+      "They gathered the sheets. One single pile.",
+      "They put yours aside."
+    ]
+  },
+  "end": {
+    "title": "The end",
+    "replay": "Play again",
+    "home": "Back to start"
+  },
+  "menu": {
+    "title": "Paused",
+    "volume": "Volume",
+    "big": "Large text",
+    "calm": "Reduced motion",
+    "contrast": "High contrast",
+    "close": "Back to the game",
+    "exit": "Exit to start",
+    "open": "Settings",
+    "rotate": "Turn your phone sideways.",
+    "loading": "Loading"
+  },
+  "advance": "Continue",
+  "quotes": [
+    "“",
+    "”"
+  ]
+}

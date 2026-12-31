@@ -18,7 +18,8 @@ export async function cover(play) {
     const go = (label, cls, fn) => { const b = ui.el('button', label, cls); b.onclick = () => { audio.unlock(); fn(); }; box.append(b); return b; };
     const saved = run && run.scene && run.scene !== 'opening' && run.scene !== 'end';
     if (saved) go(t.resume, 'main', () => { ui.closePanel(); done(run.scene); }); go(saved ? t.again : t.begin, saved ? '' : 'main', () => { fresh(); ask(done); }); go(t.settings, '', () => game.menu()); go(game.text.credits.open, '', () => { ui.closePanel(); done('credits'); });
-    p.append(box, ui.el('p', t.note, 'small'), ui.el('p', t.sound, 'small'));
+    go(t.language, '', async () => { await game.language(settings.lang === 'en' ? 'ro' : 'en'); done('cover'); }).lang = settings.lang === 'en' ? 'ro' : 'en';
+    p.append(box);
   }, 'cover'));
 }
 function ask(done) {
@@ -33,6 +34,6 @@ export async function end() {
 }
 /** What is invented, what is real, and whose recordings are heard. */
 export async function credits() {
-  const t = game.text.credits, sounds = await fetch('assets/audio/CREDITS.md').then(r => r.text()), scene = { update() {}, draw() { ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, W, H); } }; game.enter(scene); const names = new Set(); for (const m of sounds.matchAll(/\[([^\]]+)\]\((https:[^)]+)\), ([^,|<]+), (CC[^|<]+?)(?= \||<)/g)) names.add(`„${m[1]}”, ${m[3]}, ${m[4].trim()}`);
+  const t = game.text.credits, sounds = await fetch('assets/audio/CREDITS.md').then(r => r.text()), scene = { update() {}, draw() { ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, W, H); } }; game.enter(scene); const names = new Set(); for (const m of sounds.matchAll(/\[([^\]]+)\]\((https:[^)]+)\), ([^,|<]+), (CC[^|<]+?)(?= \||<)/g)) names.add(`${game.text.quotes.join(m[1])}, ${m[3]}, ${m[4].trim()}`);
   return new Promise(done => ui.openPanel(p => { p.append(ui.el('h2', t.title), ui.el('p', t.invented), ui.el('p', t.sound)); const list = ui.el('ul', '', 'sounds'); for (const n of names) list.append(ui.el('li', n)); const back = ui.el('button', t.back, 'main'); back.onclick = () => done('cover'); p.append(list, back); }, 'end long'));
 }

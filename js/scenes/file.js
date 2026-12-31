@@ -23,7 +23,7 @@ async function photo(name, wall) {
 export async function file() {
   await title(8); const t = game.text.file, p = t.pages, pick = run.pick, scene = await enter('archive'); audio.ready(['page', 'watch', 'shutter', 'cloth', 'stamp', 'theme_low']); audio.loop('room', .16, 3); scene.goal = 1.14; scene.at = [.47, .6]; scene.pace = .07; await game.wait(1.8); await ui.tell(t.intro);
   pick.guess = await ui.choose(Object.entries(t.guess).map(([id, text]) => ({ id, text })), t.ask); note('guess', pick.guess); audio.play('cloth', { level: .5 }); await press(scene, t.open); audio.music(.08, 4);
-  const ownSheet = pick.sheet === 'little' ? game.text.man.little : pick.sheet === 'refuse' ? game.text.man.refuse : 'Matei', wall = run.walls.square || { text: 'Vrem libertate!' }, letter = pick.letter || 'blank', sheet = pick.sheet || 'little', blame = pick.blame || 'none', told = pick.told || 'nobody';
+  const ownSheet = pick.sheet === 'little' ? game.text.man.little : pick.sheet === 'refuse' ? game.text.man.refuse : 'Matei', wall = run.walls.square || { text: game.text.question.wall }, letter = pick.letter || 'blank', sheet = pick.sheet || 'little', blame = pick.blame || 'none', told = pick.told || 'nobody';
   const pages = [
     { ...p.cover, cover: true }, { ...p.dictation, script: [game.text.dictation.lines[1].text, run.hand] }, { ...p.yard, photo: 'yard' },
     { ...p.vote, photo: 'class', lines: [...p.vote.lines, p.vote[pick.box || 'silent'], p.vote.hand] }, { ...p.queue, photo: 'queue' },

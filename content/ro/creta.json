@@ -2,12 +2,11 @@
   "title": "Dictare",
   "start": {
     "place": "România, 1984–1985",
-    "note": "Povestea lui Matei este inventată. Lipsurile, frica și supravegherea au fost adevărate.",
-    "sound": "Pune-ți căștile, dacă ai.",
     "begin": "Începe",
     "resume": "Continuă",
     "again": "Ia-o de la capăt",
-    "settings": "Setări"
+    "settings": "Setări",
+    "language": "English"
   },
   "poll": {
     "before": "Înainte să începi, răspunde sincer.",
@@ -320,5 +319,9 @@
     "rotate": "Întoarce telefonul pe lat.",
     "loading": "Se încarcă"
   },
-  "advance": "Continuă"
+  "advance": "Continuă",
+  "quotes": [
+    "„",
+    "”"
+  ]
 }
