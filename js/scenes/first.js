@@ -33,7 +33,7 @@ export async function dictation() {
 }
 export async function yard() {
   const t = game.text.yard, scene = await enter('yard'); audio.ready(['watch', 'newspaper']); audio.loop('night', .16, 3); scene.goal = 1.08; scene.at = [.45, .5]; await game.wait(1.6); await ui.talk(t.talk);
-  scene.at = [.70, .49]; scene.pace = .5; scene.goal = 2.1; await game.wait(1.6); audio.loop('night', .05, 1); audio.play('newspaper', { level: .35 }); watched('fence'); await game.wait(1.4); await ui.say('', t.man); await leave(scene); return 'card1';
+  scene.at = [.70, .49]; scene.pace = .5; scene.goal = 2.1; await game.wait(1); audio.loop('night', .05, 1); audio.play('newspaper', { level: .35 }); watched('fence'); await game.wait(.9); await ui.say('', t.man); await leave(scene); return 'card1';
 }
 
 // the raised hands, in the order in which they go up: [x, y, size of the piece]; Edith and the player come last

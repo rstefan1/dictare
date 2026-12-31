@@ -43,10 +43,10 @@ function car(scene, t) {
   scene.over = () => {
     old?.(); if (!state.on) return; const c = scene.cam, b = state.x - c, f = state.front - c;
     const g = ctx.createLinearGradient(b, 0, f, 0); g.addColorStop(0, `rgba(255,244,220,${.34 * state.on})`); g.addColorStop(1, 'rgba(255,244,220,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(b, 826); ctx.lineTo(f, 640); ctx.lineTo(f, 1010); ctx.lineTo(b, 862); ctx.fill();
-    if (carImg) ctx.drawImage(carImg, b - 998, 637, 1062, 350); glow(b - 14, 842, 130, '255,248,228', .9 * state.on); glow(b - 930, 842, state.stop ? 230 : 130, '214,20,18', state.stop ? .85 : .5);
+    if (carImg) ctx.drawImage(carImg, b - 998, 637, 1062, 366); glow(b - 14, 842, 130, '255,248,228', .9 * state.on); glow(b - 930, 842, state.stop ? 230 : 130, '214,20,18', state.stop ? .85 : .5);
   };
   return async () => {
-    carImg = carImg || await layer('car', 330); ui.flash(t.car, 'alarm', 4200); note('car'); const roar = audio.play('passing_car', { level: .95, pan: -.7, from: .6 }), rise = audio.play('riser', { level: .5 }); audio.music(.85, 1.4); scene.tension = .8;
+    carImg = carImg || await layer('car', 345); ui.flash(t.car, 'alarm', 4200); note('car'); const roar = audio.play('passing_car', { level: .95, pan: -.7, from: .6 }), rise = audio.play('riser', { level: .5 }); audio.music(.85, 1.4); scene.tension = .8;
     scene.lights.push(scene.dawnLight = { x: 40, y: 800, r: 700, a: 0, still: true });
     for (let i = 0; i < 40; i++) { scene.dawnLight.a = i / 40 * .8; await game.wait(.105); }
     state = Object.assign(state, { on: 1, x: scene.cam - 900, front: scene.cam - 60, v: 1350 }); scene.dawnLight.a = 0; let judged = false, caught = false;
@@ -133,8 +133,8 @@ export async function square() {
   s.draw = () => {
     if (cut !== 1) return draw(); plate(view, 1.02 + (settings.calm ? 0 : .012 * Math.sin(s.time * .3)), .5, .5); const w = s.wall, m = WINDOW; ctx.save(); ctx.transform(...m); ctx.drawImage(w.canvas, 0, 0); if (w.part > 0 && !w.full) chalk(ctx, w.glyphs[w.count], w.part); ctx.restore(); rain(s.dt, 0, .5); shade(s.black);
   };
-  await full; await game.wait(1.6); audio.play('lift', { level: .9 }); await game.wait(2.2); cut = 2; s.locked = true; audio.loop('clock', 0, .4); audio.loop('room', 0, .4); ambience(.35); s.tension = .55;
-  await game.wait(1.8); audio.play('phone', { level: .20, last: 2.1, pan: .5, rate: .97 }); await game.wait(1.6); await ui.say('', t.phone[0]); lit.a = 0; s.dead = true; audio.play('door_far', { level: .3, pan: .4 }); watched('phone'); await ui.say('', t.phone[1]);
+  await full; await game.wait(.4); audio.play('lift', { level: .9 }); ui.flash(t.call, 'alarm', 2600); await game.wait(2.4); cut = 2; s.locked = true; audio.loop('clock', 0, .4); audio.loop('room', 0, .4); ambience(.35); s.tension = .55;
+  await game.wait(.4); audio.play('phone', { level: .20, last: 2.1, pan: .5, rate: .97 }); await game.wait(.7); await ui.say('', t.phone[0]); lit.a = 0; s.dead = true; audio.play('door_far', { level: .3, pan: .4 }); watched('phone'); await ui.say('', t.phone[1]);
   s.locked = false; ui.flash(t.done); const [px, py] = project(9, 13, 6.5); s.over = () => { ctx.fillStyle = 'rgba(8,8,10,.9)'; ctx.fillRect(px - 82 - 1440 - (s.cam - 1440) * s.farRate, py - 120, 164, 240); };
   await exitWhen(s, () => true, ''); await s.walkTo(14.1); s.leave(); audio.loop('night', 0, 2); audio.loop('rain', 0, 2); await game.wait(1.8); return 'dawn';
 }
