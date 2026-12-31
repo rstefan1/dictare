@@ -2,7 +2,7 @@
 import { layout, chalk, HANDS } from './hand.js';
 import { run, settings } from './store.js';
 
-const CHALK = '#f3efe4', sharp = () => Math.min(2, devicePixelRatio || 1);
+const CHALK = '#f3e4bd', sharp = () => Math.min(2, devicePixelRatio || 1);
 function dice(seed) { let s = (seed * 7919 + 13) % 2147483647; return a => { s = (s * 16807) % 2147483647; return (s / 2147483647 - .5) * 2 * a; }; }
 /** box: [x, y, w, h] of the words; from, to: the ends of the line, in CSS pixels; u: the size of the picture. */
 export function smudge(canvas, box, from, to, u) {
@@ -13,7 +13,7 @@ export function smudge(canvas, box, from, to, u) {
   // the coal is rubbed in with a finger: dark behind the words, with no edge anywhere
   g.save(); g.shadowColor = `rgba(5,5,7,${settings.contrast ? 1 : .86})`; g.shadowBlur = 46 * u * k; g.shadowOffsetX = 9000; g.fillStyle = '#000'; g.fillRect(x - 9000 / k + 4 * u, y + 2 * u, w - 8 * u, h - 4 * u); if (settings.contrast) g.fillRect(x - 9000 / k, y, w, h); g.restore();
   if (!end) return;
-  const fade = g.createLinearGradient(...from, ...end); fade.addColorStop(0, 'rgba(243,239,228,.85)'); fade.addColorStop(.7, 'rgba(243,239,228,.6)'); fade.addColorStop(1, 'rgba(243,239,228,0)'); g.strokeStyle = fade;
+  const fade = g.createLinearGradient(...from, ...end); fade.addColorStop(0, 'rgba(243,228,189,.85)'); fade.addColorStop(.7, 'rgba(243,228,189,.6)'); fade.addColorStop(1, 'rgba(243,228,189,0)'); g.strokeStyle = fade;
   const bend = Math.min(26 * u, far * .08) * Math.sign(to[0] - from[0] || 1), n = 26, line = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, b = Math.sin(t * Math.PI) * bend; return [from[0] + (end[0] - from[0]) * t - b * .4, from[1] + (end[1] - from[1]) * t + b * .25]; });
   for (const [a, s] of [[.8, 1.5], [.45, 2.6], [.35, 1]]) for (let i = 0; i < n; i++) { g.globalAlpha = a * (.62 + Math.abs(off(.38))); g.lineWidth = s * u; g.beginPath(); g.moveTo(line[i][0] + off(.5) * u, line[i][1] + off(.5) * u); g.lineTo(line[i + 1][0] + off(.5) * u, line[i + 1][1] + off(.5) * u); g.stroke(); }
   g.globalAlpha = 1;
