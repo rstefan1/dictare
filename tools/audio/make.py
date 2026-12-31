@@ -131,5 +131,37 @@ def lift():
     for at,g in((0,1),(.055,.6),(.5,.5),(.56,.25)):
         t=t_(.09); i=int(at*SR); x[i:i+len(t)]+=(bp(noise(.09),700,4200)*np.exp(-t*90)+np.sin(2*np.pi*410*t)*np.exp(-t*70)*.6)*g
     save('lift',hall(bp(x,250,3400),1.2,.4,1600),.6,'64k')
+@make
+def knock():
+    x=np.zeros(int(2.2*SR))
+    for at,g in((.02,1),(.58,.92),(1.16,1.08)):
+        t=t_(.32); y=(np.sin(2*np.pi*98*t)*np.exp(-t*24)+.7*np.sin(2*np.pi*171*t)*np.exp(-t*34)+.35*np.sin(2*np.pi*330*t)*np.exp(-t*60)+bp(noise(.32),250,1500)*np.exp(-t*85)*1.1)*g; i=int(at*SR); x[i:i+len(t)]+=y
+    save('knock',hall(x,1.1,.22,2200),.95)
+@make
+def elevator():
+    """The lift of a block of flats, heard through a wall: relay, motor, the clack of each floor, stop."""
+    d=9; t=t_(d); run=np.clip((t-.5)/.5,0,1)*np.clip((8-t)/.35,0,1); f=49*(.7+.3*np.clip((t-.5)/.9,0,1)); ph=2*np.pi*np.cumsum(f)/SR
+    x=(np.sin(ph)+.5*np.sin(2*ph+1)+.3*np.sin(4*ph)+.14*np.sin(9*ph))*run*.35+lp(noise(d),260)*run*.9+bp(noise(d),300,900)*run*slow(d,7)*.12
+    for at,g in((.35,1),(2.2,.45),(3.9,.45),(5.6,.45),(7.3,.45),(8.05,1.2)):
+        q=t_(.16); i=int(at*SR); x[i:i+len(q)]+=(bp(noise(.16),300,2600)*np.exp(-q*70)*1.6+np.sin(2*np.pi*130*q)*np.exp(-q*38))*g
+    save('elevator',hall(lp(x,1500),1.6,.3,1100),.8)
+@make
+def key():
+    x=np.zeros(int(1.1*SR))
+    for at,f,g in((0,2900,.4),(.07,2300,.35),(.34,900,1),(.41,1500,.5),(.74,2600,.3)):
+        t=t_(.12); i=int(at*SR); x[i:i+len(t)]+=(bp(noise(.12),f*.5,min(9000,f*2.2))*np.exp(-t*75)+np.sin(2*np.pi*f*t)*np.exp(-t*60)*.4)*g
+    save('key',room(x,.22),.6,'64k')
+@make
+def slice():
+    d=.9; x=np.concatenate([friction(d/3,500,3600,48)*np.hanning(int(d/3*SR))*g for g in(.8,1,.7)]); q=t_(.12); save('slice',room(np.r_[x,(np.sin(2*np.pi*150*q)*np.exp(-q*40))*2],.12),.5,'64k')
+@make
+def claps():
+    """A classroom that claps, and stops."""
+    d=4.2; b=np.zeros((2,int(d*SR)))
+    for who in range(30):
+        at=rng.uniform(0,.5); gap=rng.uniform(.19,.27); f=rng.uniform(900,2100); pan=rng.random(); g=rng.uniform(.3,1)
+        while at<d-.6:
+            q=t_(.05); place(b,bp(noise(.05),f*.6,f*2)*np.exp(-q*rng.uniform(90,150)),at,g,pan); at+=gap*rng.uniform(.93,1.07)
+    save('claps',hall(b,.9,.22,3600),.75)
 want=sys.argv[1:] or list(M)
 for w in want: M[w]()

@@ -4,7 +4,7 @@
 
 The music and these effects are computed by `tools/audio/make.py`, without any recording. Licence: CC BY 4.0.
 
-`drone.mp3`, `strings.mp3`, `pulse.mp3`, `theme.mp3`, `theme_low.mp3`, `watch.mp3`, `hit.mp3`, `riser.mp3`, `chalk1.mp3`, `chalk2.mp3`, `chalk3.mp3`, `chalk4.mp3`, `chalk5.mp3`, `squeal.mp3`, `nib1.mp3`, `nib2.mp3`, `nib3.mp3`, `nib4.mp3`, `rain.mp3`, `growl.mp3`, `chain.mp3`, `stamp.mp3`, `lift.mp3`.
+`drone.mp3`, `strings.mp3`, `pulse.mp3`, `theme.mp3`, `theme_low.mp3`, `watch.mp3`, `hit.mp3`, `riser.mp3`, `chalk1.mp3`, `chalk2.mp3`, `chalk3.mp3`, `chalk4.mp3`, `chalk5.mp3`, `squeal.mp3`, `nib1.mp3`, `nib2.mp3`, `nib3.mp3`, `nib4.mp3`, `rain.mp3`, `growl.mp3`, `chain.mp3`, `stamp.mp3`, `lift.mp3`, `knock.mp3`, `elevator.mp3`, `key.mp3`, `slice.mp3`, `claps.mp3`.
 
 ## Recordings
 
@@ -34,3 +34,11 @@ Licences: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 
 | `room.mp3` | A quiet room, an old fridge | [Buzzing old fridge](https://freesound.org/s/434344/), draftcraft, CC0 1.0 |
 | `running.mp3` | People running past | [RunningPast.wav](https://freesound.org/s/250940/), edwar64896, CC BY 3.0 |
 | `walk.mp3` | A few steps | [walking on wet road.wav](https://freesound.org/s/404472/), Ethanred1, CC0 1.0 |
+| `radio.mp3` | Radio turned low, unintelligible | [Limits of science and technology](https://freesound.org/s/400726/), Fynixx, CC0 1.0<br>[New home in the stars](https://freesound.org/s/400727/), Fynixx, CC0 1.0 |
+| `static.mp3` | Television without a programme | Synthetic, made for this project |
+| `cough3.mp3` | A cough in a room | [Man Coughing #2.MP3](https://freesound.org/s/399624/), SoundsForHim, CC0 1.0 |
+| `newspaper.mp3` | A newspaper | [Crumpling Newspaper.aif](https://freesound.org/s/429508/), settings, CC0 1.0 |
+| `shutter.mp3` | Mechanical film camera: shutter and film advance | Synthetic, made for this project |
+| `stairs.mp3` | Steps on a staircase | [Stairs.wav](https://freesound.org/s/138462/), campl, CC BY 3.0 |
+| `wood.mp3` | A wooden drawer | [Drawer Open and Close](https://freesound.org/s/413284/), Timmeh515, CC0 1.0 |
+| `pen.mp3` | Pen on paper | [Writing on paper](https://freesound.org/s/396879/), pugaeme, CC BY 3.0 |
