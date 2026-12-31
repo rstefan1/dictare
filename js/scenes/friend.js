@@ -12,7 +12,7 @@ import { run, note, save } from '../store.js';
 export async function empty() {
   await title(5); const t = game.text.empty, scene = await enter('class5', { over: 'class5_alone' }); scene.voices({ matei: [830, 640], radu: [1062, 640], teacher: [1150, 440, 330], pupil: [250, 560] }); audio.ready(['door', 'door_far', 'walk', 'clock', 'pen']); audio.loop('room', .16, 3); audio.loop('clock', .16, 3); audio.music(.18, 4); scene.goal = 1.2; scene.at = [.49, .55]; scene.pace = .12; await game.wait(1.7); await ui.tell(t.intro); await ui.talk(t.roll); await ui.say('', t.skip);
   // every question crosses itself out; one word is left
-  await ui.choose([...t.ask.map((text, i) => ({ id: i, text, cut: true })), { id: 'here', text: t.here, said: true }]); note('edith', 'silent'); audio.loop('clock', .3, 1); await game.wait(.5);
+  await ui.choose([...t.ask.map((text, i) => ({ id: i, text, cut: true })), { id: 'here', text: t.here }]); note('edith', 'silent'); audio.loop('clock', .3, 1); await game.wait(.5);
   audio.play('door_far', { level: .5 }); await ui.say('', t.called[0]); scene.mixTo = 1; audio.play('walk', { level: .3, last: 1.6 }); await game.wait(2); await ui.say('', t.called[1]); audio.play('door', { level: .5 }); scene.mixTo = 0; await game.wait(1.6); await ui.say('', t.back); await ui.talk(t.talk); audio.play('door_far', { level: .5 }); audio.music(.4, 1); await ui.talk(t.mine); await leave(scene); return 'man';
 }
 export async function man() {

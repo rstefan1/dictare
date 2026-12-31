@@ -1,62 +1,20 @@
 {
   "you": "tu",
   "cast": {
-    "matei": {
-      "name": "Matei",
-      "role": ""
-    },
-    "radu": {
-      "name": "Radu",
-      "role": "colegul de bancă"
-    },
-    "sorin": {
-      "name": "Sorin",
-      "role": "coleg de clasă"
-    },
-    "teacher": {
-      "name": "Diriginta",
-      "role": ""
-    },
-    "principal": {
-      "name": "Directorul",
-      "role": ""
-    },
-    "man": {
-      "name": "Omul",
-      "role": ""
-    },
-    "officer": {
-      "name": "Ofițerul",
-      "role": "de la Securitate"
-    },
-    "mother": {
-      "name": "Mama",
-      "role": ""
-    },
-    "father": {
-      "name": "Tata",
-      "role": ""
-    },
-    "grandfather": {
-      "name": "Bunicul",
-      "role": ""
-    },
-    "ana": {
-      "name": "Ana",
-      "role": "sora ta"
-    },
-    "neighbor": {
-      "name": "Vecina",
-      "role": "de la etajul de jos"
-    },
-    "pupil": {
-      "name": "Un elev",
-      "role": ""
-    },
-    "voice": {
-      "name": "O voce",
-      "role": ""
-    }
+    "matei": "Matei",
+    "radu": "Radu",
+    "sorin": "Sorin",
+    "teacher": "Diriginta",
+    "principal": "Directorul",
+    "man": "Omul",
+    "officer": "Ofițerul",
+    "mother": "Mama",
+    "father": "Tata",
+    "grandfather": "Bunicul",
+    "ana": "Ana",
+    "neighbor": "Vecina",
+    "pupil": "Un elev",
+    "voice": "O voce"
   },
   "chapters": {
     "1": {
@@ -283,10 +241,7 @@
       ]
     ],
     "taken": "Directorul a plecat cu cutia sub braț. Cu toate biletele.",
-    "struck": "Nu e drept.",
-    "from": {
-      "principal": "din ușă"
-    }
+    "struck": "Nu e drept."
   },
   "queue": {
     "intro": [
@@ -484,11 +439,7 @@
         "Vecina",
         "Nimic. Eu n-am auzit nimic."
       ]
-    ],
-    "from": {
-      "father": "din hol",
-      "neighbor": "din spatele ușii"
-    }
+    ]
   },
   "search": {
     "before": [
@@ -547,9 +498,6 @@
           "Matei n-a spus nimănui. Nici acasă n-a mai adus vorba."
         ]
       ]
-    },
-    "from": {
-      "school": "la școală"
     }
   },
   "supper": {
@@ -725,10 +673,7 @@
       "open": "Te duci la ușă"
     },
     "stayed": "Au bătut iar. Tata a descuiat.",
-    "opened": "Tata te-a dat la o parte. A descuiat el.",
-    "from": {
-      "voice": "din spatele ușii"
-    }
+    "opened": "Tata te-a dat la o parte. A descuiat el."
   },
   "coat": {
     "men": [
@@ -748,10 +693,7 @@
     "none": "Nimeni nu i-a răspuns.",
     "father": "Tata stă lângă ușă cu pumnii strânși. Nu spune nimic.",
     "last": "Ultimul nasture. Mama nu dă drumul gulerului.",
-    "go": "Pe scări nu s-a aprins nicio lumină. Toți erau treji.",
-    "from": {
-      "ana": "din spatele tău"
-    }
+    "go": "Pe scări nu s-a aprins nicio lumină. Toți erau treji."
   },
   "question": {
     "intro": [
@@ -813,10 +755,7 @@
       ]
     ],
     "after": "Afară se făcuse ziuă.",
-    "wall": "Vrem libertate!",
-    "from": {
-      "officer": "din spatele tău"
-    }
+    "wall": "Vrem libertate!"
   },
   "meeting": {
     "intro": [

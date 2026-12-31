@@ -1,35 +1,33 @@
 // Everything that is read or pressed is HTML above the drawing, so it stays sharp and reachable by keyboard.
-import { sign } from './cast.js';
-import { scrap, signature } from './paper.js';
+import { smudge, signature } from './voice.js';
 const $ = s => document.querySelector(s);
-const caption = $('#caption'), who = $('#who'), line = $('#line'), choices = $('#choices'), strip = $('#strip'), act = $('#act'), hide = $('#hide'), whispers = $('#whispers'), panel = $('#panel'), next = $('#next'), before = $('#before'), tail = $('#tail'), stage = $('#stage');
+const caption = $('#caption'), who = $('#who'), line = $('#line'), choices = $('#choices'), strip = $('#strip'), act = $('#act'), hide = $('#hide'), whispers = $('#whispers'), panel = $('#panel'), next = $('#next'), tail = $('#tail'), stage = $('#stage');
 let T = null, waiting = null, timer = 0;
 export const setText = text => { T = text; next.textContent = T.advance; };
 // ---------- who speaks ----------
-let places = null, spot = null, talking = null, heard = null, aim = 0; const met = new Set();
-/** Where the people of a scene stand: { radu: [x, y, how far aside the box stands, 'words for a voice that cannot be seen'] }, in the picture; at() tells where that is on the screen. */
-export function cast(people, at) { places = people; spot = at; heard = null; }
+let places = null, spot = null, talking = null, aim = 0; const met = new Set();
+/** Where the people of a scene stand, in the picture: { radu: [x, y, how far aside the words stand] }, or [] for someone who is not seen; at() tells where that is on the screen. */
+export function cast(people, at) { places = people; spot = at; }
 /** The point of the picture where the one who speaks stands. */
 export const speaker = () => talking && places?.[talking]?.length > 1 ? places[talking].slice(0, 2) : null;
-const known = name => name && places && Object.keys(T.cast).find(id => T.cast[id].name === name);
-const called = id => id === 'matei' ? `${T.cast.matei.name} (${T.you})` : T.cast[id].name;
+const known = name => name && places && Object.keys(T.cast).find(id => T.cast[id] === name);
 function hush() { caption.hidden = tail.hidden = true; talking = null; }
-/** The box stands on the side of the speaker, Matei's always more to the right, and its point turns towards them. */
+/** The words stand near the speaker, Matei's always more to the right, and a line of chalk goes from the name to the one who speaks. */
 function stand(still = false) {
-  if (!talking) return; const W = stage.clientWidth, H = stage.clientHeight, right = (next.hidden ? W * .97 : next.offsetLeft - W * .015), mine = talking === 'matei', w = caption.offsetWidth, at = speaker() && spot(...speaker()), [x, y] = at ? at.map(v => v * W / 1920) : [mine ? W : 0, 0];
-  const lean = at && typeof places[talking][2] === 'number' ? places[talking][2] * W / 1920 : 0, from = W * (mine ? .36 : .03), to = mine || lean ? right : Math.min(right, W * .66), left = still ? caption.offsetLeft : Math.max(W * .03, Math.min(Math.max(from, x + lean - w / 2), to - w)); if (!still) caption.style.left = left + 'px'; aim = x + y;
-  const top = caption.offsetTop, low = top + caption.offsetHeight, up = y < top - H * .03, edge = up ? top : low, b = W * .013, base = Math.max(left + b * 2.6, Math.min(left + w - b * 2.2, x + lean)), far = Math.hypot(x - base, y - edge) || 1, k = Math.min(.7, H * .13 / far);
-  tail.hidden = false; scrap(tail, [left, top, w, low - top], at && (up || y > low + H * .03) ? [base + (x - base) * k, edge + (y - edge) * k] : null, base, H / 768, line.textContent.length, before.hidden ? 0 : top + before.offsetTop + before.offsetHeight);
+  if (!talking) return; const W = stage.clientWidth, H = stage.clientHeight, right = (next.hidden ? W * .97 : next.offsetLeft - W * .015), mine = talking === 'matei', w = caption.offsetWidth, at = speaker() && spot(...speaker()), [x, y] = at ? at.map(v => v * W / 1920) : [W / 2, 0];
+  const lean = at && places[talking][2] || 0, to = mine || lean ? right : Math.min(right, W * .74), want = x + lean * W / 1920 - w / 2, left = still ? caption.offsetLeft : Math.max(W * .03, Math.min(Math.max(W * (mine ? .3 : .03), want), to - w)); if (!still) caption.style.left = left + 'px'; aim = x + y;
+  const top = caption.offsetTop, low = top + caption.offsetHeight, up = y < top, name = who.firstElementChild, mid = left + name.offsetLeft + name.offsetWidth / 2, from = up ? [mid, top + H * .004] : [mid, low + H * .01];
+  tail.hidden = false; smudge(tail, [left, top, w, low - top], from, at && (up ? y < top - H * .06 : y > low + H * .06) ? [x, y] : null, H / 768);
 }
 addEventListener('resize', () => stand());
-/** The picture moves slowly; the point of the box moves with it. */
+/** The picture moves slowly; the line moves with it. */
 export function follow() { const at = speaker() && spot(...speaker()); if (!at) return; if (Math.abs((at[0] + at[1]) * stage.clientWidth / 1920 - aim) > 3) stand(true); }
 function show(name, text, kind) {
-  const id = kind === 'speech' && known(name); talking = id || null; tail.hidden = true; caption.style.left = ''; before.hidden = true; who.textContent = name || '';
+  const id = kind === 'speech' && known(name); talking = id || null; tail.hidden = true; caption.style.left = ''; who.textContent = id ? '' : name || '';
   if (id) {
-    kind = 'speech voice'; if (heard && heard.id !== id) { before.textContent = `${called(heard.id)}: ${heard.text}`; before.hidden = false; } heard = { id, text };
-    const note = [met.has(id) ? '' : T.cast[id].role, places[id]?.find(v => typeof v === 'string')].filter(Boolean).join(', '), mark = sign(id); met.add(id); who.textContent = ''; if (mark) who.append(mark); const own = signature(id, T.cast[id].name, parseFloat(getComputedStyle(caption).fontSize)); if (own) { who.append(own, el('span', T.cast[id].name, 'unseen')); if (id === 'matei') who.append(el('span', `(${T.you})`)); } else who.append(el('b', called(id), 'typed')); if (note) who.append(el('i', note));
-  } else heard = null;
+    kind = 'speech voice'; const own = signature(id, name, parseFloat(getComputedStyle(stage).fontSize)); if (own) who.append(own, el('span', name, 'unseen')); else who.append(el('b', name, 'typed'));
+    if (id === 'matei' && !met.has(id)) who.append(el('i', `(${T.you})`)); met.add(id);
+  }
   line.textContent = text; caption.className = kind; caption.hidden = false; caption.style.animation = 'none'; void caption.offsetWidth; caption.style.animation = ''; }
 /** A line that waits for the reader. */
 export function say(name, text, kind = name ? 'speech' : 'story') {
@@ -48,15 +46,15 @@ export const advance = () => { if (!waiting) return false; waiting(); return tru
 export const busy = () => !!waiting || !choices.hidden || !panel.hidden;
 /** Lines at the top of the picture, when what matters is on the floor. */
 export const high = on => { document.querySelector('#stage').classList.toggle('high', on); };
-export function clear() { high(false); clearTimeout(timer); waiting = null; heard = null; hush(); caption.hidden = choices.hidden = strip.hidden = act.hidden = hide.hidden = panel.hidden = true; next.hidden = true; whispers.textContent = ''; panel.className = ''; }
-/** Options: [{ id, text, cut, said }]. A cut option was thought, but can no longer be said. A said one is an answer spoken aloud. */
+export function clear() { high(false); clearTimeout(timer); waiting = null; hush(); caption.hidden = choices.hidden = strip.hidden = act.hidden = hide.hidden = panel.hidden = true; next.hidden = true; whispers.textContent = ''; panel.className = ''; }
+/** Options: [{ id, text, cut }]. A cut option was thought, but can no longer be said. */
 export function choose(options, thought = '', kind = '') {
   clearTimeout(timer); if (thought) { show('', thought, 'thought'); next.hidden = true; } else hush();
   choices.textContent = ''; choices.className = kind; choices.hidden = false;
   return new Promise(done => {
     options.forEach((o, i) => {
       const b = document.createElement('button'); b.textContent = o.text; b.className = 'choice'; b.style.setProperty('--i', i);
-      if (o.cut) { b.classList.add('cut'); b.disabled = true; } else b.onclick = () => { choices.hidden = true; hush(); heard = o.said && places ? { id: 'matei', text: o.text } : null; done(o.id); };
+      if (o.cut) { b.classList.add('cut'); b.disabled = true; } else b.onclick = () => { choices.hidden = true; hush(); done(o.id); };
       if (o.draw) { b.textContent = ''; b.append(o.draw); b.setAttribute('aria-label', o.text); }
       choices.append(b);
     });

@@ -18,12 +18,10 @@ a { color: var(--paper); text-underline-offset: .2em; }
 #caption p { margin: 0; text-wrap: balance; }
 #who { display: block; font-size: .78em; color: var(--dim); }
 #who:empty { display: none; }
-/* a voice stands on paper, the story on coal */
-#caption.voice { translate: none; max-width: 54%; padding: .55em 1.35em .75em 1.6em; background: none; color: #141316; text-align: left; font-size: 1.1em; }
-#caption.voice p { text-wrap: pretty; }
-#caption.voice #who { display: flex; align-items: center; gap: .45em; font-size: 1.08em; line-height: 1.2; color: #17161a; margin-bottom: .2em; }
-#who canvas:not(.signed) { width: 1.9em; height: 1.9em; margin-left: -.2em; } #who .signed { margin: -.5em 0 -.42em -.2em; } #who .typed { font-size: 1.12em; font-family: 'Courier New', 'Liberation Mono', monospace; letter-spacing: .02em; } #who i { font-size: .8em; color: #4b4536; white-space: nowrap; } #who i::before { content: '· '; }
-#caption.voice #before { font-size: .8em; color: #50493a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32em; margin-bottom: .5em; padding-bottom: .3em; }
+/* a voice: a name in chalk over the words, and no frame */
+#caption.voice { translate: none; max-width: 56%; padding: 0 .3em; background: none; font-size: 1.16em; line-height: 1.34; text-shadow: 0 0 9px #050507, 0 0 3px #050507; }
+#caption.voice #who { display: flex; justify-content: center; align-items: center; gap: .3em; margin-bottom: -.1em; color: #f3efe4; }
+#who .signed { margin: -.3em 0 -.35em; } #who .typed { font: bold 1.15em/1.9 'Courier New', 'Liberation Mono', monospace; } #who i { font-style: normal; }
 #tail { position: absolute; pointer-events: none; animation: come .35s ease-out; }
 #caption.thought p { font-style: italic; }
 #caption.word { background: none; font-size: 1.5em; font-style: italic; text-shadow: 0 0 12px #000, 0 0 4px #000; }
@@ -111,7 +109,7 @@ kbd { font: inherit; display: inline-block; min-width: 1.7em; margin-right: .6em
 #menu label { display: flex; justify-content: space-between; align-items: center; gap: 1em; min-height: 44px; }
 #menu input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--paper); }
 #menu input[type=range] { flex: 1; max-width: 11em; height: 44px; accent-color: var(--paper); }
-.big #caption.voice { max-width: 62%; }
+.big #caption.voice { max-width: 66%; }
 .contrast #caption, .contrast #strip, .contrast #whispers p { background: #000; }
 .contrast #caption.voice { background: none; } .contrast { --dim: #d5cfc2; }
 #rotate { display: none; }

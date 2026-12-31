@@ -9,7 +9,7 @@ import { game } from '../game.js';
 import { run, note, settings } from '../store.js';
 
 export async function radio() {
-  await title(4); const t = game.text.radio, scene = await enter('living_night'); scene.voices({ matei: [870, 580], grandfather: [585, 500], father: [t.from.father] }); audio.ready(['static', 'radio', 'passer', 'knock', 'wood', 'door_far', 'knob']); audio.loop('room', .2, 3); audio.music(.1, 4); scene.goal = 1.08; scene.at = [.40, .66];
+  await title(4); const t = game.text.radio, scene = await enter('living_night'); scene.voices({ matei: [870, 580], grandfather: [585, 500], father: [] }); audio.ready(['static', 'radio', 'passer', 'knock', 'wood', 'door_far', 'knob']); audio.loop('room', .2, 3); audio.music(.1, 4); scene.goal = 1.08; scene.at = [.40, .66];
   await game.wait(1.6); await ui.say('', t.intro); await ui.talk(t.talk); await ui.say('', t.night); audio.play('knob', { level: .8 });
   // the volume must stay between what cannot be heard and what the neighbour hears
   let vol = .12, heard = 0, near = 0, word = 0, told = 0, time = 0, over = false, steps = 0, stopped = 0; const safe = () => .50 + .10 * Math.sin(time * .37) + .05 * Math.sin(time * .83), width = .105;
@@ -30,11 +30,11 @@ export async function radio() {
   scene.sx = v => v; scene.aim = () => { const d = safe() - vol; return over || Math.abs(d) < .03 ? 0 : Math.sign(d); }; ui.flash(t.how, 'story', 7000);
   while (word < t.words.length && near < 4.2) { await game.until(() => word >= 2 * (told + 1) || near >= 4.2); if (told < 2 && near < 4.2) { await game.wait(1.2); show = false; await ui.talk(t.story[told]); show = true; } told++; }
   over = true; show = false; note('radio', { words: word, loud: near >= 4.2 }); audio.loop('static', 0, .05); audio.loop('radio', 0, .05); audio.music(0, .1); await game.wait(1.4); audio.play('knock', { level: 1 }); await game.wait(2); audio.loop('pulse', .5, .4); await ui.say('', t.knock);
-  scene.fade = 1; await game.wait(1.5); scene.img = await layer('door'); scene.voices({ neighbor: [960, 520, t.from.neighbor], mother: [''] }); scene.at = [.5, .6]; scene.zoom = 1.02; scene.goal = 1.12; scene.pace = .1; scene.behind = null; scene.fade = 0; await game.wait(1.7); await ui.talk(t.door); await leave(scene); return 'search';
+  scene.fade = 1; await game.wait(1.5); scene.img = await layer('door'); scene.voices({ neighbor: [960, 520], mother: [] }); scene.at = [.5, .6]; scene.zoom = 1.02; scene.goal = 1.12; scene.pace = .1; scene.behind = null; scene.fade = 0; await game.wait(1.7); await ui.talk(t.door); await leave(scene); return 'search';
 }
 const SPOTS = { photo: [1060, 547], radio: [532, 735], drawer: [1128, 790], cover: [1623, 645], books: [1735, 300], window: [365, 330] }, ORDER = ['window', 'radio', 'photo', 'drawer', 'cover', 'books'], MOVED = ['photo', 'drawer', 'cover'];
 export async function search() {
-  const t = game.text.search, scene = await enter('living_a'), after = await layer('living_b'); scene.voices({ father: [''], radu: [t.from.school], teacher: [t.from.school] }); audio.ready(['wood', 'door', 'watch', 'cloth', 'hit', 'clock', 'key']); audio.loop('room', .22, 3); audio.loop('clock', .2, 3); await game.wait(1.4); await ui.say('', t.before[0]); await ui.say('', t.before[1]); ui.flash(t.look, 'thought', 4600); await game.wait(5);
+  const t = game.text.search, scene = await enter('living_a'), after = await layer('living_b'); scene.voices({ father: [], radu: [], teacher: [] }); audio.ready(['wood', 'door', 'watch', 'cloth', 'hit', 'clock', 'key']); audio.loop('room', .22, 3); audio.loop('clock', .2, 3); await game.wait(1.4); await ui.say('', t.before[0]); await ui.say('', t.before[1]); ui.flash(t.look, 'thought', 4600); await game.wait(5);
   audio.play('door', { level: .6 }); scene.fade = 1; await game.wait(1.8); scene.img = after; audio.loop('clock', .34, 1); audio.music(.25, 6); audio.play('key', { level: .6 }); await game.wait(.9); scene.fade = 0; await game.wait(1.6); await ui.tell(t.after);
   let at = 1, checking = false; const found = new Set(), seen = new Set(); ui.flash(t.how, 'story', 6500);
   scene.paint = () => {

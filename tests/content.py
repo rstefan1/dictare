@@ -33,7 +33,7 @@ def speakers(x):
     elif isinstance(x, (list, dict)):
         for v in (x.values() if isinstance(x, dict) else x): yield from speakers(v)
 for t in (text, english[0] | english[1]):
-    names = {c['name'] for c in t['cast'].values()}
+    names = set(t['cast'].values())
     for key, part in t.items():
         for name in speakers({k: v for k, v in part.items() if k in ('talk', 'answers', 'given', 'nib', 'quiet', 'answer', 'who', 'order', 'all', 'ana', 'plea', 'signed', 'blank', 'story', 'door', 'father', 'whispers', 'roll', 'mine', 'home', 'ask', 'men', 'law', 'dictate', 'none', 'named', 'radu') and not all(isinstance(s, str) for s in v)} if isinstance(part, dict) else []): check(not name or name in names, f'{key}: {name} is not in the cast')
 code = {p: p.read_text() for p in Path('js').rglob('*.js')}; joined = '\n'.join(code.values())

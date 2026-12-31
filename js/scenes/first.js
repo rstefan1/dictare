@@ -39,7 +39,7 @@ export async function yard() {
 // the raised hands, in the order in which they go up: [x, y, size of the piece]; Edith and the player come last
 const HANDS_UP = [[1059, 447, 80], [1465, 448, 90], [561, 446, 90], [1773, 495, 120], [953, 456, 80], [1365, 448, 90], [658, 447, 90], [1457, 465, 100], [446, 493, 120], [1075, 465, 90], [578, 464, 100], [1581, 466, 100], [182, 548, 230], [1607, 495, 120], [457, 464, 100], [1102, 494, 110], [288, 492, 120], [1134, 551, 230]];
 export async function vote() {
-  await title(2); const t = game.text.vote, scene = await enter('class1'), up = await layer('class1_hands'), pick = run.pick; scene.over = up; scene.voices({ matei: [830, 620], radu: [1062, 620], principal: [1520, 450, t.from.principal] }); audio.ready(['claps', 'door', 'cloth', 'clock', 'page', 'stamp', 'chalk1', 'chalk2', 'chalk3']); audio.loop('room', .12, 3); audio.loop('murmur', .08, 3);
+  await title(2); const t = game.text.vote, scene = await enter('class1'), up = await layer('class1_hands'), pick = run.pick; scene.over = up; scene.voices({ matei: [830, 620], radu: [1062, 620], principal: [1520, 450] }); audio.ready(['claps', 'door', 'cloth', 'clock', 'page', 'stamp', 'chalk1', 'chalk2', 'chalk3']); audio.loop('room', .12, 3); audio.loop('murmur', .08, 3);
   await game.wait(1.3); await ui.say('', t.intro); await ui.talk(t.talk);
   pick.vote = await ui.choose([{ id: 'edith', text: `${t.edith}: ${t.why.edith}` }, { id: 'sorin', text: `${t.sorin}: ${t.why.sorin}` }], t.pick);
   const ballot = () => new Page({ x: 560, y: 300, w: 800, h: 430, ruled: false, top: 250, left: 190, size: 62, tilt: -.03, seed: 7 });
@@ -55,7 +55,7 @@ export async function vote() {
   const board = document.createElement('canvas'); board.width = W; board.height = H; const g = board.getContext('2d'); scene.paint = () => { const [x, y] = scene.spot(0, 0); ctx.drawImage(board, x, y, W * scene.seen, H * scene.seen); };
   for (const [i, line] of [`${t.edith} 19`, `${t.sorin} 15`].entries()) for (const [n, q] of layout(line, HANDS.teacher, 20, { x: 960, y: 375 + i * 70, seed: 3 }).entries()) { chalk(g, q); if (n % 3 === 0) audio.play(audio.pick('chalk', 3), { level: .3 }); await game.wait(.09); }
   audio.play('claps', { level: .8 }).then(c => { scene.claps = c; }); await ui.say('', t.result); scene.claps?.stop(.06); audio.loop('murmur', 0, .1); audio.loop('room', 0, .1); audio.play('door', { level: .8 }); audio.music(.3, 1); await game.wait(.9); await ui.say('', t.door); await ui.talk(t.who);
-  pick.box = await ui.choose([{ id: 'me', text: t.choices.me, said: true }, { id: 'silent', text: t.choices.silent }]); if (pick.box === 'silent') run.fear++; note('box', pick.box); await ui.talk(t.answers[pick.box]);
+  pick.box = await ui.choose([{ id: 'me', text: t.choices.me }, { id: 'silent', text: t.choices.silent }]); if (pick.box === 'silent') run.fear++; note('box', pick.box); await ui.talk(t.answers[pick.box]);
   audio.play('cloth', { level: .5 }); scene.paint = null; await ui.talk(t.order); audio.music(0, .3); audio.loop('clock', .5, .4); let gap = .55;
   for (const [x, y, w] of HANDS_UP) { audio.play('cloth', { level: .32, rate: .9 + Math.random() * .3 }); scene.show(up, x, y, w, w * 1.9); await game.wait(gap); gap = Math.max(.22, gap * .9); }
   await game.wait(1.4); audio.play('cloth', { level: .5 }); scene.show(up, 940, 494, 130, 240); ui.flash(t.edithHand); await game.wait(2.6);

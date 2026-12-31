@@ -160,6 +160,6 @@ export async function morning() {
   };
   await game.until(() => s.x > 6.3); s.locked = true; if (!looked) { ui.flash(t.walked); watched('gate'); await game.wait(3.2); }
   // with enough fear, the honest answer is still thought but can no longer be spoken
-  const id = await ui.choose([{ id: 'tell', text: t.choices.tell, cut: run.fear >= 4, said: true }, { id: 'ask', text: t.choices.ask, said: true }, { id: 'go', text: t.choices.go, said: true }], t.thought); note('radu', id); if (id === 'tell') { audio.music(0, .1); await game.wait(.9); } await ui.talk(t.answers[id]); if (id === 'go') await ui.say('', t.sleeve);
+  const id = await ui.choose([{ id: 'tell', text: t.choices.tell, cut: run.fear >= 4 }, { id: 'ask', text: t.choices.ask }, { id: 'go', text: t.choices.go }], t.thought); note('radu', id); if (id === 'tell') { audio.music(0, .1); await game.wait(.9); } await ui.talk(t.answers[id]); if (id === 'go') await ui.say('', t.sleeve);
   s.locked = false; await game.until(() => s.x > 9.5); s.leave(); audio.loop('night', 0, 1.5); await game.wait(1.6); return 'class';
 }
