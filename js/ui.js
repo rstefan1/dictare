@@ -72,8 +72,12 @@ export function button(which, label, key) { const b = which === 'act' ? act : hi
 /** Words overheard in the street, placed where they come from. x and y are parts of the picture, 0 to 1. */
 export function whisper(text, x, y, ms = 1500 + text.length * 70, name = '') {
   const p = document.createElement('p'); if (name) p.append(el('b', name)); p.append(text); p.style.left = Math.max(17, Math.min(83, x * 100)) + '%'; p.style.top = y * 100 + '%'; whispers.append(p);
+  // words never cover words: a new line goes under the ones that are still there
+  const box = stage.getBoundingClientRect(); for (const q of [...whispers.children].filter(q => q !== p && !q.classList.contains('gone')).map(q => q.getBoundingClientRect()).sort((a, b) => a.top - b.top)) { const r = p.getBoundingClientRect(); if (r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom) p.style.top = q.bottom - box.top + r.height + 2 + 'px'; }
   setTimeout(() => p.classList.add('gone'), ms); setTimeout(() => p.remove(), ms + 700); return ms;
 }
+/** The words that are still in the air fade, because the ear has turned to others. */
+export const fade = () => { for (const p of whispers.children) p.classList.add('gone'); };
 export const quiet = () => { whispers.textContent = ''; };
 export function openPanel(build, kind = '') { panel.textContent = ''; panel.className = kind; build(panel); panel.hidden = false; panel.scrollTop = 0; panel.querySelector('button,input')?.focus({ preventScroll: true }); }
 export function closePanel() { panel.hidden = true; panel.className = ''; }
