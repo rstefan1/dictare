@@ -3,7 +3,7 @@ import * as view from './view.js';
 import * as ui from './ui.js';
 import * as audio from './audio.js';
 import { settings } from './store.js';
-export const game = { scene: null, text: null, facts: null, input: { dir: 0, hide: false, hold: false }, paused: false, rate: 1, timers: [], token: 0 };
+export const game = { scene: null, text: null, facts: null, input: { dir: 0, hide: false, hold: false }, paused: false, upright: false, rate: 1, timers: [], token: 0 };
 /** A pause measured by the clock of the game: it stands still while the menu is open, and dies with its scene. */
 game.wait = seconds => new Promise(done => game.timers.push({ left: seconds, done }));
 game.until = test => new Promise(done => game.timers.push({ test, done }));
@@ -49,7 +49,7 @@ addEventListener('contextmenu', e => e.preventDefault());
 ui.buttons.next.onclick = () => ui.advance();
 ui.buttons.act.onclick = () => { game.scene?.act?.(); ui.buttons.act.blur(); };
 ui.buttons.hide.addEventListener('pointerdown', e => { game.input.hide = true; thumb = e.pointerId; e.preventDefault(); });
-document.addEventListener('visibilitychange', () => { audio.pause(document.hidden || game.paused); last = 0; });
+document.addEventListener('visibilitychange', () => { audio.pause(document.hidden || game.paused || game.upright); last = 0; });
 
 /** One slice of time. The tests run several per frame. */
 function step(s, dt) {
@@ -62,7 +62,7 @@ let last = 0, slow = 0, frames = 0;
 export const stats = { frames: [], quality: 1 };
 function tick(now) {
   requestAnimationFrame(tick);
-  const raw = last ? (now - last) / 1000 : .016; last = now; const s = game.scene; if (!s || game.paused || document.hidden) return;
+  const raw = last ? (now - last) / 1000 : .016; last = now; const s = game.scene; if (!s || game.paused || game.upright || document.hidden) return;
   const dt = Math.min(.05, raw); s.dt = dt;
   for (let i = 0; i < game.rate; i++) if (!step(s, dt)) return;
   const c = view.ctx; c.setTransform(view.k, 0, 0, view.k, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; s.draw?.();

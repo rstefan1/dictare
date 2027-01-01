@@ -1,9 +1,10 @@
 // Loops, single sounds and the three layers of music. Everything stays silent until the first press.
 import { settings } from './store.js';
-let ctx = null, master = null, room = null, score = null, floor = 0;
+let resting = 0, still = false, ctx = null, master = null, room = null, score = null, floor = 0;
 const SCORE = ['drone', 'strings'], STING = ['theme', 'theme_low', 'hit', 'riser', 'watch'];
 const buffers = new Map(), loops = new Map();
 export function unlock() {
+  if (still) return;
   if (!ctx) {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     ctx = new C(); master = ctx.createGain(); const limit = ctx.createDynamicsCompressor(); limit.threshold.value = -10; limit.ratio.value = 6;
@@ -15,10 +16,9 @@ export function unlock() {
 /** Browsers keep a page silent until the first press. */
 export const open = () => ctx?.state === 'running';
 export function volume() { if (master) master.gain.setTargetAtTime(settings.volume, ctx.currentTime, .05); }
-let resting = 0;
-/** The menu opens or the page is hidden: the sound sinks first and only then stops. */
+/** The menu opens, the page is hidden or the phone is held upright: the sound sinks first and only then stops. */
 export function pause(on) {
-  if (!ctx) return; clearTimeout(resting); if (!on) { ctx.resume().then(volume).catch(() => {}); return; }
+  still = on; if (!ctx) return; clearTimeout(resting); if (!on) { ctx.resume().then(volume).catch(() => {}); return; }
   master.gain.setTargetAtTime(0, ctx.currentTime, .05); resting = setTimeout(() => ctx.suspend().catch(() => {}), 260);
 }
 function fetchSound(name) {

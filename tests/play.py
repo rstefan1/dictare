@@ -83,8 +83,23 @@ def play(browser, way, part):
     assert not wrong, wrong; assert ev('document.documentElement.lang') == LANG
     long = {k: v for k, v in ev('gaps').items() if v > 5}; print(way, part, 'longest silences', sorted(ev('gaps').items(), key=lambda g: -g[1])[:6]); assert not long, f'nothing happens on the screen: {long}'
     page.goto(URL); page.wait_for_selector('#panel.cover'); print(way, part, 'ok, fear', r['fear'], r['pick']); page.close()
+def upright(browser):
+    """A phone held upright shows only the request to turn it; the game waits, and goes on when it is turned."""
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); page = context.new_page(); wrong = []; page.on('pageerror', lambda e: wrong.append(str(e)))
+    for lang in ('ro', 'en'):
+        page.set_viewport_size({'width': 390, 'height': 844}); page.goto(f'{URL}?scene=fence&lang={lang}'); page.wait_for_function('window.game?.scene?.spots?.length')
+        clock = lambda: (page.wait_for_timeout(600), page.evaluate('game.scene.time'))[1]
+        over = "() => [[5, 5], [195, 420], [385, 839]].every(([x, y]) => document.elementFromPoint(x, y).id === 'rotate')"
+        assert page.evaluate(over) and page.locator('#rotate').inner_text(), 'the game is not covered'; at = clock(); page.touchscreen.tap(195, 420); assert clock() == at, 'the game goes on behind the cover'
+        page.set_viewport_size({'width': 844, 'height': 390}); page.wait_for_selector('#rotate', state='hidden'); assert clock() > at, 'the game does not go on'
+        page.locator('#gear').tap(); page.wait_for_selector('#menu', state='visible'); page.set_viewport_size({'width': 390, 'height': 844}); page.wait_for_selector('#menu', state='hidden'); assert page.locator('#rotate').is_visible()
+        if os.getenv('QA_DIR'): page.screenshot(path=f"{os.environ['QA_DIR']}/upright-{lang}.png")
+        page.set_viewport_size({'width': 844, 'height': 390}); page.wait_for_selector('#menu', state='visible'); page.locator('#menu .main').tap(); at = page.evaluate('game.scene.time'); assert clock() > at
+    page.set_viewport_size({'width': 390, 'height': 844}); page.goto(URL); page.wait_for_function("document.documentElement.classList.contains('upright')"); page.wait_for_timeout(800); page.touchscreen.tap(195, 420); page.set_viewport_size({'width': 844, 'height': 390}); page.wait_for_selector('.gate'); assert not wrong, wrong; context.close()
+    page = browser.new_page(viewport={'width': 390, 'height': 844}); page.goto(URL); page.wait_for_selector('#panel button'); assert not page.evaluate('game.upright'), 'a narrow window on a computer is not a phone'; page.close(); print('held upright ok')
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--disable-gpu', '--mute-audio'])
+    if sys.argv[1:2] in ([], ['touch']): upright(b)
     for way in sys.argv[1:2] or ['careful', 'careless', 'middle', 'touch']:
         for part in sys.argv[2:] or PARTS: play(b, way, part)
     b.close()

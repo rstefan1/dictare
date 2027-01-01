@@ -50,8 +50,13 @@ game.menu = () => {
   for (const key of ['big', 'calm', 'contrast']) { const l = ui.el('label', t[key]), c = document.createElement('input'); c.type = 'checkbox'; c.checked = settings[key]; c.onchange = () => { settings[key] = c.checked; change(); }; l.append(c); box.append(l); }
   const row = ui.el('div', '', 'buttons'), back = ui.el('button', t.close, 'main'), out = ui.el('button', t.exit); back.onclick = closeMenu; out.onclick = () => { closeMenu(); audio.hush(.5); play('cover'); }; row.append(back, out); box.append(row); box.showModal(); back.focus();
 };
+// a phone held upright: the picture would be too small, so everything stands still until it is turned
+const upright = matchMedia('(orientation: portrait) and (max-width: 700px) and (pointer: coarse)');
+function turned() { game.upright = upright.matches; document.documentElement.classList.toggle('upright', game.upright); document.querySelector('#stage').inert = game.upright; audio.pause(game.upright || game.paused || document.hidden); }
+upright.addEventListener('change', turned); turned();
+for (const n of ['pointerdown', 'keydown']) addEventListener(n, e => { if (game.upright) e.stopImmediatePropagation(); }, true);
 const change = () => { applySettings(); save(); };
-function closeMenu() { document.querySelector('#menu').close(); game.paused = false; audio.pause(false); document.activeElement?.blur?.(); document.querySelector('#choices:not([hidden]) button:not(:disabled), #panel:not([hidden]) button')?.focus({ preventScroll: true }); }
+function closeMenu() { document.querySelector('#menu').close(); game.paused = false; audio.pause(game.upright); document.activeElement?.blur?.(); document.querySelector('#choices:not([hidden]) button:not(:disabled), #panel:not([hidden]) button')?.focus({ preventScroll: true }); }
 document.querySelector('#menu').addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
 document.querySelector('#gear').onclick = () => { audio.unlock(); game.menu(); };
 if (location.hostname === 'localhost') Object.assign(window, { game, stats, play, run: () => run });      // for the tests
