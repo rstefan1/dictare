@@ -31,7 +31,7 @@ def mat(name,col,rough=.95,bump=0,bs=40,sheen=0,var=0,emit=None,es=0):
             n.links.new(t.outputs['Fac'],r.inputs['Fac']); n.links.new(r.outputs['Color'],b.inputs['Base Color'])
     return m
 wool=[mat('w%d'%i,(g,g,g*1.03),1,.5,90,.25,.3) for i,g in enumerate((.022,.04,.065,.03,.09))]
-fur=mat('fur',(.035,.033,.032),1,1,120,.6,.5); scarfm=[mat('kc%d'%i,(g,g,g),.9,.3,25,.2,.45) for i,g in enumerate((.16,.09,.24))]
+fur=mat('fur',(.035,.033,.032),1,1,120,.6,.5); scarfm=[mat('kc%d'%i,(g,g,g),.9,.3,95,.2,.2) for i,g in enumerate((.16,.09,.24))]
 leather=mat('leather',(.035,.028,.022),.45,.25,60); boot=mat('boot',(.012,.012,.012),.5)
 red=mat('red',(.62,.012,.012),.7,.2,60,.3,emit=(1,.02,.02),es=.16); skin=mat('skin',(.2,.16,.13),.7)
 plaster=mat('plaster',(.17,.165,.155),.95,.7,7,0,.45); conc=mat('conc',(.075,.077,.082),.95,.4,3,0,.3); dark=mat('dark',(.004,.004,.005),.25)
